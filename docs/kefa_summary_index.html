@@ -314,7 +314,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const WEEKDAYS = ['', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota', 'neděle'];
   const CONFIG_PATH = 'docs/data/config.json';
-  const WORKFLOW = 'kefova_summary.yml';
+  const WORKFLOW = 'kefa_summary.yml';
 
   let config = null, configSha = null, topicId = null, digests = [], digest = null, items = [];
 

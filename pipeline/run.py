@@ -249,7 +249,7 @@ def send_email(topic, digest):
         return
     repo = os.environ.get("GITHUB_REPOSITORY", "")  # "vlastnik/repo", nastavuje GitHub Actions
     site = os.environ.get("SITE_URL") or (
-        f"https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/kefova_summary_index.html" if "/" in repo else "")
+        f"https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/kefa_summary_index.html" if "/" in repo else "")
     link = f'<p><a href="{site}#{topic["id"]}/{digest["id"]}">Otevřít v Kefově Summary</a></p>' if site else ""
     msg = MIMEMultipart("alternative")
     msg["Subject"] = f"[{topic['name']}] {digest['title']}"
