@@ -1,0 +1,95 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "digest_model": "gemini-3.5-flash-lite",
+  "initial_days": 7,
+  "topics": [
+    {
+      "id": "akcie",
+      "name": "Akcie",
+      "schedule": {
+        "frequency": "weekly",
+        "weekday": 7
+      },
+      "email": true,
+      "sources": [
+        {
+          "type": "youtube",
+          "handle": "@Bulios_com",
+          "name": "Bulios",
+          "channel_id": "UCok-BVoOUAcYzurvXPxVA2Q",
+          "enabled": true
+        },
+        {
+          "type": "youtube",
+          "handle": "@FinancialInsiderDividend-zs3rn",
+          "name": "Financial Insider Dividend",
+          "channel_id": "UC58gw9JwAVGmhOAXDzGheGg",
+          "enabled": true
+        },
+        {
+          "type": "youtube",
+          "handle": "@obycejnyinvestor",
+          "name": "Obyčejný investor",
+          "channel_id": "UCByH_izT-7okx_u9erg5dqg",
+          "enabled": true
+        },
+        {
+          "type": "youtube",
+          "handle": "@daniel_kostelecky",
+          "name": "Daniel Kostelecký",
+          "channel_id": "UC0EBuQ_HB8ZWUGH_2Fk7ZwQ",
+          "enabled": true
+        },
+        {
+          "type": "youtube",
+          "handle": "@Investicniweb",
+          "name": "Investiční web",
+          "channel_id": "UCGJqxx4q0scG6VLfXNbd1Fw",
+          "enabled": true
+        },
+        {
+          "type": "youtube",
+          "handle": "@chytra_opice",
+          "name": "Chytrá opice",
+          "channel_id": "UClL446FRnhtxXPFh_eN8KVA",
+          "enabled": true
+        },
+        {
+          "type": "youtube",
+          "handle": "@smartmoney_nfa",
+          "name": "Smart Money NFA",
+          "channel_id": "UCJRyLzpKxfXpkD03QzNvkqw",
+          "enabled": true
+        },
+        {
+          "type": "youtube",
+          "handle": "@hobbyinvestor",
+          "name": "Hobby investor",
+          "channel_id": "UCsVa7b4l-9FKIthGYW0E7Sg",
+          "enabled": true
+        },
+        {
+          "type": "youtube",
+          "handle": "@lukasinvestor",
+          "name": "Lukáš investor",
+          "channel_id": "UCyu1cEHlkvQ5pHTMPV7fXaA",
+          "enabled": true
+        },
+        {
+          "type": "youtube",
+          "handle": "@kapitalistaYT",
+          "name": "Kapitalista",
+          "channel_id": "UClxBXSrIGEgkJaPxDtoJx7Q",
+          "enabled": true
+        },
+        {
+          "type": "youtube",
+          "handle": "@Kroky_Investora",
+          "name": "Kroky investora",
+          "channel_id": "UCgzWy5zvyeYlO3xVLVRQjCQ",
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

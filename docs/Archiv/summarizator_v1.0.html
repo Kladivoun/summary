@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summarizátor</title>
+<style>
+  /* === BAREVNÉ SCHÉMATA ===================================== */
+  :root {
+    --bg: #ffffff;
+    --surface: #f6f7f9;
+    --text: #1a1a1a;
+    --text-muted: #5a5a5a;
+    --border: #d8dce1;
+    --accent: #2563eb;
+    --accent-text: #ffffff;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  html[data-theme="dark"] {
+    --bg: #14171c;
+    --surface: #1d2128;
+    --text: #e8eaed;
+    --text-muted: #9aa0a6;
+    --border: #2c313a;
+    --accent: #5b8def;
+    --accent-text: #0b0d10;
+    --shadow: 0 1px 3px rgba(0,0,0,0.5);
+  }
+
+  /* === ZÁKLAD =============================================== */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  /* === HLAVIČKA ============================================= */
+  .app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .app-header h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  /* === THEME TOGGLE (jedno tlačítko, cykluje Auto -> Den -> Noc) === */
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 0.85rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    user-select: none;
+  }
+  .theme-toggle:hover {
+    border-color: var(--accent);
+  }
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .theme-toggle-icon {
+    font-size: 1rem;
+    line-height: 1;
+  }
+  .theme-toggle-hint {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+  /* Stavy podle aktuálního módu (mód kontroluje JS přes data-mode) */
+  .theme-toggle[data-mode="day"] {
+    background: #fff7d6;
+    color: #5a4400;
+    border-color: #e8d27a;
+  }
+  .theme-toggle[data-mode="night"] {
+    background: #1d2128;
+    color: #e8eaed;
+    border-color: #3a4150;
+  }
+
+  /* === HLAVNÍ OBSAH ======================================== */
+  main {
+    flex: 1;
+    padding: 24px;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* === ZÁPATÍ ============================================== */
+  .app-footer {
+    padding: 12px 24px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  /* === SUMMARIZÁTOR ======================================== */
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+  .btn {
+    font: inherit; font-size: 0.85rem; padding: 6px 14px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  .btn.danger { color: #c0392b; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab { padding: 6px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; font: inherit; color: var(--text); }
+  .tab.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .card h2 { margin: 0 0 12px; font-size: 1.05rem; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .muted { color: var(--text-muted); font-size: 0.85rem; }
+  select, input[type=text], input[type=password] {
+    font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); max-width: 100%;
+  }
+  .article { line-height: 1.6; }
+  .article h1 { font-size: 1.4rem; margin: 8px 0 12px; }
+  .article h2 { font-size: 1.1rem; margin: 20px 0 8px; }
+  .article table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; font-size: 0.9rem; }
+  .article th, .article td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .article a, .item a { color: var(--accent); }
+  details.item { border-top: 1px solid var(--border); padding: 10px 0; }
+  details.item summary { cursor: pointer; }
+  details.item .src { font-weight: 600; }
+  .pill { display: inline-block; font-size: 0.75rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); margin-right: 4px; }
+  .pill.err { color: #c0392b; border-color: #c0392b; }
+  .src-list { list-style: none; padding: 0; margin: 8px 0; }
+  .src-list li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); align-items: center; }
+  .toast { position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 8px; font-size: 0.9rem; display: none; z-index: 10; }
+  .hidden { display: none !important; }
+  @media (max-width: 600px) {
+    .app-header { padding: 10px 12px; }
+    main { padding: 12px; }
+    .card { padding: 12px 14px; }
+    #btnSettings { padding: 6px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <h1>Summarizátor</h1>
+  <div class="header-actions">
+  <button class="btn" id="btnSettings" type="button" title="Nastavení témat a zdrojů">⚙ Nastavení</button>
+  <button
+    class="theme-toggle"
+    id="themeToggle"
+    type="button"
+    data-mode="auto"
+    aria-label="Přepnout režim zobrazení"
+    title="Klikni pro přepnutí režimu (Auto → Den → Noc)"
+  >
+    <span class="theme-toggle-icon" id="themeIcon" aria-hidden="true">◐</span>
+    <span class="theme-toggle-label" id="themeLabel">Auto</span>
+    <span class="theme-toggle-hint" id="themeHint">(noc)</span>
+  </button>
+  </div>
+</header>
+
+<main>
+  <div class="tabs" id="tabs"></div>
+
+  <!-- POHLED: TÉMA -->
+  <section id="viewTopic">
+    <div class="card">
+      <div class="row" style="justify-content: space-between">
+        <h2 style="margin:0">Souhrnný článek</h2>
+        <div class="row">
+          <select id="digestSelect" aria-label="Vybrat článek"></select>
+        </div>
+      </div>
+      <p class="muted" id="digestMeta"></p>
+      <div class="row" id="digestActions" style="margin-bottom: 8px">
+        <button class="btn" id="btnCopyNotebook" type="button" title="Zkopíruje odkazy na videa a článek pro vložení do Gemini Notebooku">📋 Podklady pro Gemini Notebook</button>
+        <a class="btn" href="https://notebook.google.com/" target="_blank" rel="noopener">🎧 Otevřít Gemini Notebook</a>
+        <button class="btn" id="btnRunNow" type="button" title="Spustí zpracování na GitHubu a vytvoří nový článek">▶ Vytvořit článek teď</button>
+      </div>
+      <div class="article" id="article"></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content: space-between">
+        <h2 style="margin:0">Zpracovaná videa</h2>
+        <select id="sourceFilter" aria-label="Filtr kanálu"></select>
+      </div>
+      <div id="items"></div>
+    </div>
+  </section>
+
+  <!-- POHLED: NASTAVENÍ -->
+  <section id="viewSettings" class="hidden">
+    <div class="card">
+      <h2>Přístup ke GitHubu</h2>
+      <p class="muted">Token je potřeba jen pro ukládání nastavení a ruční spuštění. Ulož ho jen v tomto prohlížeči. Vytvoř „Fine-grained token“ jen pro tento repozitář s oprávněním Contents a Actions: Read and write.</p>
+      <div class="row">
+        <input type="text" id="repoInput" placeholder="vlastník/repozitář" style="width: 220px">
+        <input type="password" id="tokenInput" placeholder="GitHub token" style="width: 260px">
+        <button class="btn" id="btnSaveToken" type="button">Uložit</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content: space-between">
+        <h2 style="margin:0">Témata</h2>
+        <button class="btn" id="btnAddTopic" type="button">＋ Přidat téma</button>
+      </div>
+      <div id="topicsEditor"></div>
+    </div>
+
+    <div class="row">
+      <button class="btn primary" id="btnSaveConfig" type="button">💾 Uložit nastavení na GitHub</button>
+      <button class="btn" id="btnCloseSettings" type="button">Zpět</button>
+      <span class="muted" id="saveStatus"></span>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<footer class="app-footer">
+  (c) 2026 KeCl v1.0
+</footer>
+
+<script>
+  // === THEME TOGGLE LOGIKA ===================================
+  // Jedno tlačítko, kliknutí cykluje: auto -> day -> night -> auto
+  // - auto:  podle denní doby (den 6:00-18:59, noc 19:00-5:59),
+  //          tlačítko ukazuje "Auto (den)" nebo "Auto (noc)" podle aktuálně použitého schématu
+  // - day:   vynucený světlý režim, tlačítko "Den" se sluníčkem
+  // - night: vynucený tmavý režim, tlačítko "Noc" s měsícem
+  // Bez persistence - při každém otevření startuje v auto.
+
+  (function() {
+    const html    = document.documentElement;
+    const btn     = document.getElementById('themeToggle');
+    const iconEl  = document.getElementById('themeIcon');
+    const labelEl = document.getElementById('themeLabel');
+    const hintEl  = document.getElementById('themeHint');
+
+    const ORDER = ['auto', 'day', 'night'];
+    let currentMode = 'auto';
+
+    function isDayNow() {
+      const h = new Date().getHours();
+      return h >= 6 && h < 19;
+    }
+
+    function render() {
+      btn.dataset.mode = currentMode;
+      if (currentMode === 'auto') {
+        const day = isDayNow();
+        html.setAttribute('data-theme', day ? 'light' : 'dark');
+        iconEl.textContent  = '◐';                 // půl slunce / půl měsíc
+        labelEl.textContent = 'Auto';
+        hintEl.textContent  = day ? '(den)' : '(noc)';
+        hintEl.style.display = '';
+      } else if (currentMode === 'day') {
+        html.setAttribute('data-theme', 'light');
+        iconEl.textContent  = '☀';
+        labelEl.textContent = 'Den';
+        hintEl.style.display = 'none';
+      } else { // night
+        html.setAttribute('data-theme', 'dark');
+        iconEl.textContent  = '☾';
+        labelEl.textContent = 'Noc';
+        hintEl.style.display = 'none';
+      }
+    }
+
+    btn.addEventListener('click', () => {
+      const i = ORDER.indexOf(currentMode);
+      currentMode = ORDER[(i + 1) % ORDER.length];
+      render();
+    });
+
+    // Inicializace
+    render();
+
+    // V auto režimu obnovuj theme každou minutu (kvůli přechodu den/noc u dlouho otevřené appky)
+    setInterval(() => { if (currentMode === 'auto') render(); }, 60000);
+  })();
+</script>
+
+<script>
+  // === SUMMARIZÁTOR LOGIKA ===================================
+  const APP_VERSION = 'v1.0';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const WEEKDAYS = ['', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota', 'neděle'];
+  const CONFIG_PATH = 'docs/data/config.json';
+  const WORKFLOW = 'summarizator.yml';
+
+  let config = null, configSha = null, topicId = null, digests = [], digest = null, items = [];
+
+  function toast(msg) {
+    const t = $('toast'); t.textContent = msg; t.style.display = 'block';
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = 'none', 3500);
+  }
+
+  async function getJSON(path) {
+    const r = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error(path + ': ' + r.status);
+    return r.json();
+  }
+
+  // --- Jednoduchý Markdown -> HTML (nadpisy, odrážky, tabulky, tučné, odkazy) ---
+  function inline(t) {
+    return esc(t)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  }
+  function md(src) {
+    const lines = String(src || '').split('\n'); let out = '', list = null, i = 0;
+    const closeList = () => { if (list) { out += `</${list}>`; list = null; } };
+    while (i < lines.length) {
+      const l = lines[i];
+      if (/^\s*\|.*\|\s*$/.test(l) && i + 1 < lines.length && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1])) {
+        closeList();
+        const cells = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+        out += '<table><thead><tr>' + cells(l).map(c => `<th>${inline(c)}</th>`).join('') + '</tr></thead><tbody>';
+        i += 2;
+        while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) { out += '<tr>' + cells(lines[i]).map(c => `<td>${inline(c)}</td>`).join('') + '</tr>'; i++; }
+        out += '</tbody></table>'; continue;
+      }
+      let m;
+      if ((m = l.match(/^(#{1,4})\s+(.*)/))) { closeList(); out += `<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`; }
+      else if ((m = l.match(/^\s*[-*]\s+(.*)/))) { if (list !== 'ul') { closeList(); out += '<ul>'; list = 'ul'; } out += `<li>${inline(m[1])}</li>`; }
+      else if ((m = l.match(/^\s*\d+\.\s+(.*)/))) { if (list !== 'ol') { closeList(); out += '<ol>'; list = 'ol'; } out += `<li>${inline(m[1])}</li>`; }
+      else if (l.trim() === '') { closeList(); }
+      else { closeList(); out += `<p>${inline(l)}</p>`; }
+      i++;
+    }
+    closeList(); return out;
+  }
+
+  // --- Načtení dat ---
+  async function loadConfig() {
+    config = await getJSON('data/config.json');
+    renderTabs();
+  }
+
+  function renderTabs() {
+    const tabs = $('tabs'); tabs.innerHTML = '';
+    config.topics.forEach(t => {
+      const b = document.createElement('button');
+      b.className = 'tab' + (t.id === topicId ? ' active' : '');
+      b.type = 'button'; b.textContent = t.name;
+      b.addEventListener('click', () => { location.hash = t.id; });
+      tabs.appendChild(b);
+    });
+  }
+
+  async function openTopic(id, digestId) {
+    const t = config.topics.find(x => x.id === id) || config.topics[0];
+    if (!t) return;
+    topicId = t.id; renderTabs();
+    try { digests = await getJSON(`data/digests/${t.id}/index.json`); } catch { digests = []; }
+    try { items = await getJSON(`data/items/${t.id}.json`); } catch { items = []; }
+    const sel = $('digestSelect'); sel.innerHTML = '';
+    digests.forEach(d => { const o = document.createElement('option'); o.value = d.id; o.textContent = `${d.id} – ${d.title}`; sel.appendChild(o); });
+    const pick = digests.find(d => d.id === digestId) || digests[0];
+    if (pick) { sel.value = pick.id; await showDigest(pick.id); }
+    else { digest = null; $('article').innerHTML = '<p class="muted">Zatím tu není žádný článek. Vznikne podle plánu, nebo klikni na „Vytvořit článek teď“.</p>'; $('digestMeta').textContent = scheduleText(t); }
+    renderFilter(); renderItems();
+  }
+
+  function scheduleText(t) {
+    const s = t.schedule || {};
+    if (s.frequency === 'daily') return 'Článek vzniká každý den ráno.';
+    if (s.frequency === 'weekly') return `Článek vzniká každý týden (${WEEKDAYS[s.weekday || 7]}) ráno.`;
+    return 'Článek vzniká jen na vyžádání.';
+  }
+
+  async function showDigest(id) {
+    digest = await getJSON(`data/digests/${topicId}/${id}.json`);
+    $('digestMeta').textContent = `Období ${digest.period_from} – ${digest.period_to} · ${digest.count} videí · ${scheduleText(config.topics.find(x => x.id === topicId))}`;
+    $('article').innerHTML = md(digest.markdown);
+  }
+
+  function renderFilter() {
+    const f = $('sourceFilter'); const cur = f.value; f.innerHTML = '<option value="">Všechny kanály</option>';
+    [...new Set(items.map(i => i.source))].sort().forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; f.appendChild(o); });
+    f.value = cur;
+  }
+
+  function renderItems() {
+    const f = $('sourceFilter').value; const box = $('items');
+    const list = items.filter(i => !f || i.source === f);
+    if (!list.length) { box.innerHTML = '<p class="muted">Zatím žádná zpracovaná videa.</p>'; return; }
+    box.innerHTML = list.map(i => {
+      const s = i.summary_data || {};
+      const tick = (s.tickers || []).map(t => `<span class="pill" title="${esc(t.note)}">${esc(t.ticker)} · ${esc(t.view)}</span>`).join('');
+      const body = i.status === 'ok'
+        ? `<p>${esc(s.summary)}</p>${(s.key_points || []).length ? '<ul>' + s.key_points.map(p => `<li>${esc(p)}</li>`).join('') + '</ul>' : ''}${s.takeaway ? `<p><strong>Odnést si:</strong> ${esc(s.takeaway)}</p>` : ''}<p>${tick}</p>`
+        : `<p class="muted">Video se nepodařilo zpracovat: ${esc(i.error)}</p>`;
+      return `<details class="item"><summary><span class="src">${esc(i.source)}</span> · ${esc(i.title)} <span class="muted">${esc(i.published.slice(0, 10))}</span>${i.status !== 'ok' ? ' <span class="pill err">chyba</span>' : ''}</summary>${body}<p><a href="${esc(i.url)}" target="_blank" rel="noopener">Přehrát na YouTube</a></p></details>`;
+    }).join('');
+  }
+
+  // --- Podklady pro Gemini Notebook ---
+  $('btnCopyNotebook').addEventListener('click', async () => {
+    if (!digest) { toast('Zatím není žádný článek.'); return; }
+    const urls = items.filter(i => digest.items.includes(i.id)).map(i => i.url);
+    const text = `ODKAZY NA VIDEA (vlož jako zdroje „YouTube“):\n${urls.join('\n')}\n\nSOUHRNNÝ ČLÁNEK (vlož jako zdroj „Text“):\n\n${digest.markdown}\n\nZADÁNÍ PRO AUDIO PŘEHLED:\nVytvoř česky asi 15minutový podcast, který shrne hlavní témata a zmíněné akcie za období ${digest.period_from} až ${digest.period_to}.`;
+    try { await navigator.clipboard.writeText(text); toast('Zkopírováno. Vlož do Gemini Notebooku.'); }
+    catch { toast('Kopírování se nepodařilo.'); }
+  });
+
+  // --- GitHub API ---
+  function repoName() {
+    const saved = localStorage.getItem('summ_repo');
+    if (saved) return saved;
+    const host = location.hostname.match(/^([^.]+)\.github\.io$/);
+    const path = location.pathname.split('/').filter(Boolean)[0];
+    return host && path ? `${host[1]}/${path}` : '';
+  }
+  async function gh(path, opts = {}) {
+    const token = localStorage.getItem('summ_token');
+    if (!token) throw new Error('Chybí GitHub token (Nastavení).');
+    const r = await fetch(`https://api.github.com/repos/${repoName()}/${path}`, {
+      ...opts, headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', ...(opts.headers || {}) }
+    });
+    if (!r.ok) throw new Error(`GitHub ${r.status}: ${(await r.text()).slice(0, 200)}`);
+    return r.status === 204 ? null : r.json();
+  }
+  const b64enc = s => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+  const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
+
+  $('btnRunNow').addEventListener('click', async () => {
+    const btn = $('btnRunNow'); btn.disabled = true;
+    try {
+      await gh(`actions/workflows/${WORKFLOW}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { topic: topicId, digest: 'true' } }) });
+      toast('Spuštěno. Článek bude hotový obvykle do 15 minut.');
+    } catch (e) { toast(e.message); }
+    finally { btn.disabled = false; }
+  });
+
+  // --- Nastavení ---
+  function slug(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'tema'; }
+
+  function parseSource(v) {
+    v = v.trim(); if (!v) return null;
+    let m = v.match(/youtube\.com\/(@[\w.-]+)/) || v.match(/^(@[\w.-]+)$/);
+    if (m) return { type: 'youtube', handle: m[1], name: '', enabled: true };
+    m = v.match(/youtube\.com\/channel\/(UC[\w-]{22})/) || v.match(/^(UC[\w-]{22})$/);
+    if (m) return { type: 'youtube', handle: '', channel_id: m[1], name: '', enabled: true };
+    return null;
+  }
+
+  function renderSettings() {
+    $('repoInput').value = repoName();
+    $('tokenInput').value = localStorage.getItem('summ_token') ? '••••••••' : '';
+    const box = $('topicsEditor'); box.innerHTML = '';
+    config.topics.forEach((t, ti) => {
+      const s = t.schedule || (t.schedule = { frequency: 'weekly', weekday: 7 });
+      const div = document.createElement('div'); div.className = 'card'; div.style.background = 'var(--bg)';
+      div.innerHTML = `
+        <div class="row">
+          <input type="text" data-f="name" value="${esc(t.name)}" style="font-weight:600; width: 180px" aria-label="Název tématu">
+          <select data-f="freq" aria-label="Četnost">
+            <option value="daily">denně</option><option value="weekly">týdně</option><option value="manual">jen na vyžádání</option>
+          </select>
+          <select data-f="weekday" aria-label="Den v týdnu">${WEEKDAYS.slice(1).map((d, i) => `<option value="${i + 1}">${d}</option>`).join('')}</select>
+          <label class="muted"><input type="checkbox" data-f="email"> posílat e-mailem</label>
+          <button class="btn danger" data-f="del" type="button">Smazat téma</button>
+        </div>
+        <ul class="src-list">${t.sources.map((src, si) => `
+          <li><span><label><input type="checkbox" data-src="${si}" ${src.enabled !== false ? 'checked' : ''}> ${esc(src.name || src.handle || src.channel_id)}</label>
+          <span class="muted">${esc(src.handle || src.channel_id)}</span></span>
+          <button class="btn danger" data-rm="${si}" type="button">Odebrat</button></li>`).join('')}
+        </ul>
+        <div class="row">
+          <input type="text" data-f="newsrc" placeholder="Odkaz na YouTube kanál nebo @handle" style="flex:1; min-width: 200px">
+          <button class="btn" data-f="addsrc" type="button">＋ Přidat zdroj</button>
+        </div>`;
+      const q = f => div.querySelector(`[data-f="${f}"]`);
+      q('freq').value = s.frequency; q('weekday').value = String(s.weekday || 7);
+      q('weekday').classList.toggle('hidden', s.frequency !== 'weekly');
+      q('email').checked = !!t.email;
+      q('name').addEventListener('input', e => { t.name = e.target.value; });
+      q('freq').addEventListener('change', e => { s.frequency = e.target.value; q('weekday').classList.toggle('hidden', s.frequency !== 'weekly'); });
+      q('weekday').addEventListener('change', e => { s.weekday = Number(e.target.value); });
+      q('email').addEventListener('change', e => { t.email = e.target.checked; });
+      q('del').addEventListener('click', () => { if (confirm(`Smazat téma „${t.name}“?`)) { config.topics.splice(ti, 1); renderSettings(); } });
+      q('addsrc').addEventListener('click', () => {
+        const src = parseSource(q('newsrc').value);
+        if (!src) { toast('Neznámý formát. Použij odkaz na kanál nebo @handle.'); return; }
+        t.sources.push(src); renderSettings();
+      });
+      div.querySelectorAll('[data-src]').forEach(cb => cb.addEventListener('change', e => { t.sources[+e.target.dataset.src].enabled = e.target.checked; }));
+      div.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { t.sources.splice(+b.dataset.rm, 1); renderSettings(); }));
+      box.appendChild(div);
+    });
+  }
+
+  $('btnAddTopic').addEventListener('click', () => {
+    const name = prompt('Název nového tématu:'); if (!name) return;
+    let id = slug(name); while (config.topics.some(t => t.id === id)) id += '-2';
+    config.topics.push({ id, name, schedule: { frequency: 'weekly', weekday: 7 }, email: true, sources: [] });
+    renderSettings();
+  });
+
+  $('btnSaveToken').addEventListener('click', () => {
+    localStorage.setItem('summ_repo', $('repoInput').value.trim());
+    const tok = $('tokenInput').value.trim();
+    if (tok && !tok.startsWith('••')) localStorage.setItem('summ_token', tok);
+    renderSettings(); toast('Uloženo v tomto prohlížeči.');
+  });
+
+  $('btnSaveConfig').addEventListener('click', async () => {
+    const st = $('saveStatus'); st.textContent = 'Ukládám…';
+    try {
+      const cur = await gh(`contents/${CONFIG_PATH}`);
+      const remote = JSON.parse(b64dec(cur.content));
+      // zachovej ID kanálů, která mezitím doplnilo zpracování
+      const known = {}; remote.topics.forEach(t => t.sources.forEach(s => { if (s.handle && s.channel_id) known[s.handle] = s; }));
+      config.topics.forEach(t => t.sources.forEach(s => { if (!s.channel_id && known[s.handle]) { s.channel_id = known[s.handle].channel_id; s.name = s.name || known[s.handle].name; } }));
+      await gh(`contents/${CONFIG_PATH}`, { method: 'PUT', body: JSON.stringify({ message: 'Nastavení: úprava z appky', content: b64enc(JSON.stringify(config, null, 2) + '\n'), sha: cur.sha }) });
+      st.textContent = 'Uloženo. Web se aktualizuje do pár minut.';
+    } catch (e) { st.textContent = e.message; }
+  });
+
+  function showSettings(on) {
+    $('viewSettings').classList.toggle('hidden', !on);
+    $('viewTopic').classList.toggle('hidden', on);
+    $('tabs').classList.toggle('hidden', on);
+    if (on) renderSettings();
+  }
+  $('btnSettings').addEventListener('click', () => showSettings(true));
+  $('btnCloseSettings').addEventListener('click', () => { showSettings(false); renderTabs(); });
+  $('digestSelect').addEventListener('change', e => { location.hash = `${topicId}/${e.target.value}`; });
+  $('sourceFilter').addEventListener('change', renderItems);
+
+  function route() {
+    const [t, d] = decodeURIComponent(location.hash.slice(1)).split('/');
+    showSettings(false);
+    openTopic(t, d).catch(e => toast(e.message));
+  }
+  window.addEventListener('hashchange', route);
+
+  loadConfig().then(route).catch(e => { $('article').innerHTML = `<p class="muted">Nepodařilo se načíst nastavení: ${esc(e.message)}</p>`; });
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,341 @@
+# (c) 2026 KeCl v1.0
+"""Summarizátor - zpracování zdrojů a tvorba souhrnů.
+
+Spouští GitHub Actions (denně + ručně). Pro každé téma:
+ 1. načte RSS veřejných YouTube kanálů a najde nová videa,
+ 2. každé nové video nechá shrnout Gemini API (video podle URL),
+ 3. když je téma "na řadě" (denně / týdně / ručně), napíše z nových shrnutí souhrnný článek,
+ 4. článek uloží do docs/data a případně pošle e-mailem.
+
+Proměnné prostředí: GEMINI_API_KEY (povinné), GMAIL_USER, GMAIL_APP_PASSWORD, EMAIL_TO (volitelné),
+TOPIC (jen jedno téma), FORCE_DIGEST ("true" = vytvořit článek hned).
+"""
+import datetime as dt
+import json
+import os
+import re
+import smtplib
+import sys
+import time
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "docs" / "data"
+TZ = ZoneInfo("Europe/Prague")
+NOW = dt.datetime.now(dt.timezone.utc)
+API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+MAX_ITEMS = 400          # kolik shrnutí videí držet na téma
+MAX_ATTEMPTS = 3         # kolikrát zkusit video, které selhává (premiéra, členské video...)
+PAUSE = 6                # pauza mezi dotazy na Gemini (free tier má limit dotazů za minutu)
+WEEKDAYS = ["", "pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota", "neděle"]
+
+
+class QuotaError(RuntimeError):
+    """Vyčerpaný denní limit free tieru - zbytek videí se zpracuje při dalším běhu."""
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def load(path, default):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return default
+
+
+def save(path, obj):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def http_get(url):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (Summarizator)", "Accept-Language": "cs,en", "Cookie": "CONSENT=YES+1"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read()
+
+
+# ---------------------------------------------------------------- Gemini
+
+def gemini(model, parts, json_mode=False, low_res=False):
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise RuntimeError("Chybí GEMINI_API_KEY (GitHub Secret).")
+    cfg = {"temperature": 0.4}
+    if json_mode:
+        cfg["responseMimeType"] = "application/json"
+    if low_res:
+        cfg["mediaResolution"] = "MEDIA_RESOLUTION_LOW"
+    body = json.dumps({"contents": [{"role": "user", "parts": parts}], "generationConfig": cfg}).encode()
+    for attempt in range(4):
+        req = urllib.request.Request(API.format(model=model), data=body, method="POST",
+                                     headers={"Content-Type": "application/json", "x-goog-api-key": key})
+        try:
+            with urllib.request.urlopen(req, timeout=600) as r:
+                res = json.loads(r.read())
+            break
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode("utf-8", "ignore")[:500]
+            if e.code in (429, 500, 503) and attempt < 3:
+                wait = 60 * (attempt + 1)
+                log(f"  Gemini {e.code}, čekám {wait} s ...")
+                time.sleep(wait)
+                continue
+            if e.code == 429:
+                raise QuotaError(f"Gemini limit: {msg}")
+            raise RuntimeError(f"Gemini HTTP {e.code}: {msg}")
+    cands = res.get("candidates") or []
+    if not cands:
+        raise RuntimeError("Gemini nevrátil odpověď: " + json.dumps(res.get("promptFeedback", {}))[:300])
+    text = "".join(p.get("text", "") for p in cands[0].get("content", {}).get("parts", []))
+    usage = res.get("usageMetadata", {})
+    return text.strip(), usage
+
+
+VIDEO_PROMPT = """Jsi analytik, který pro investora shrnuje videa z YouTube. Video je česky, slovensky nebo anglicky.
+Odpovídej VŽDY česky. Vrať pouze JSON v tomto tvaru:
+{
+  "summary": "shrnutí videa v 3 až 6 větách",
+  "key_points": ["nejdůležitější body, fakta a čísla, max. 8 bodů"],
+  "tickers": [{"ticker": "AAPL", "company": "Apple", "view": "pozitivní|negativní|neutrální|nákup|prodej", "note": "proč, max. 1 věta"}],
+  "takeaway": "co si z videa odnést, 1 věta"
+}
+Pokud video nezmiňuje konkrétní akcie, vrať prázdný seznam tickers. Nevymýšlej nic, co ve videu nezaznělo."""
+
+DIGEST_PROMPT = """Jsi redaktor osobního investičního zpravodaje. Níže jsou shrnutí videí z YouTube kanálů za období {period} k tématu „{topic}“.
+Napiš z nich česky souhrnný článek v Markdownu pro jednoho čtenáře (investora), který videa neviděl. Struktura:
+# výstižný titulek
+krátký úvod (2-3 věty: co bylo hlavním tématem období)
+## Hlavní témata
+3-6 témat napříč kanály, u každého kdo co tvrdí (jméno kanálu tučně)
+## Zmíněné akcie
+tabulka | Akcie | Kanál | Názor | Poznámka | — jen akcie, které skutečně zazněly
+## Kde se autoři shodují a kde ne
+## Co si odnést
+3-5 odrážek
+Piš věcně, bez úvodních frází, nic si nevymýšlej. Na konci nepřidávej seznam zdrojů (doplní se automaticky).
+
+SHRNUTÍ VIDEÍ:
+{items}"""
+
+
+# ---------------------------------------------------------------- YouTube
+
+def resolve_channel(src):
+    if src.get("channel_id"):
+        return src["channel_id"]
+    handle = src.get("handle", "").strip()
+    url = handle if handle.startswith("http") else "https://www.youtube.com/" + (handle if handle.startswith("@") else "@" + handle)
+    html = http_get(url).decode("utf-8", "ignore")
+    m = re.search(r'"externalId":"(UC[\w-]+)"', html) or re.search(r'channel/(UC[\w-]{22})', html)
+    if not m:
+        raise RuntimeError(f"Nenašel jsem ID kanálu pro {handle}")
+    src["channel_id"] = m.group(1)
+    if not src.get("name"):
+        t = re.search(r'<meta property="og:title" content="([^"]+)"', html)
+        src["name"] = t.group(1) if t else handle
+    return src["channel_id"]
+
+
+def channel_videos(src):
+    cid = resolve_channel(src)
+    root = ET.fromstring(http_get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"))
+    out = []
+    for e in root.findall("a:entry", NS):
+        link = e.find("a:link", NS).get("href")
+        if "/shorts/" in link:
+            continue
+        out.append({
+            "id": e.find("yt:videoId", NS).text,
+            "title": e.find("a:title", NS).text,
+            "url": "https://www.youtube.com/watch?v=" + e.find("yt:videoId", NS).text,
+            "published": e.find("a:published", NS).text,
+            "source": src.get("name") or src.get("handle"),
+        })
+    return out
+
+
+# ---------------------------------------------------------------- Zpracování
+
+def summarize_video(model, v):
+    text, usage = gemini(model, [{"file_data": {"file_uri": v["url"]}}, {"text": VIDEO_PROMPT}],
+                         json_mode=True, low_res=True)
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        data = {"summary": text, "key_points": [], "tickers": [], "takeaway": ""}
+    data["tokens"] = usage.get("totalTokenCount")
+    return data
+
+
+def item_text(it):
+    s = it.get("summary_data") or {}
+    lines = [f"### {it['source']}: {it['title']} ({it['published'][:10]})", s.get("summary", "")]
+    lines += ["- " + p for p in s.get("key_points", [])]
+    for t in s.get("tickers", []):
+        lines.append(f"- Akcie {t.get('ticker')} ({t.get('company')}): {t.get('view')} – {t.get('note')}")
+    if s.get("takeaway"):
+        lines.append("Závěr: " + s["takeaway"])
+    return "\n".join(lines)
+
+
+def digest_due(topic, last_iso, force):
+    if force:
+        return True
+    sch = topic.get("schedule", {})
+    freq = sch.get("frequency", "weekly")
+    today = NOW.astimezone(TZ)
+    if last_iso and dt.datetime.fromisoformat(last_iso).astimezone(TZ).date() == today.date():
+        return False
+    if freq == "daily":
+        return True
+    if freq == "weekly":
+        return today.isoweekday() == int(sch.get("weekday", 7))
+    return False  # manual
+
+
+def make_digest(cfg, topic, items, last_iso):
+    new = [it for it in items if it.get("status") == "ok" and (not last_iso or it["processed"] > last_iso)]
+    if not new:
+        log("  Žádná nová shrnutí, článek nevzniká.")
+        return None
+    new.sort(key=lambda x: x["published"])
+    d_from = new[0]["published"][:10]
+    d_to = new[-1]["published"][:10]
+    period = f"{d_from} až {d_to}"
+    prompt = DIGEST_PROMPT.format(period=period, topic=topic["name"], items="\n\n".join(item_text(i) for i in new))
+    md, usage = gemini(cfg.get("digest_model") or cfg["model"], [{"text": prompt}])
+    md = re.sub(r"^```(?:markdown)?\s*|\s*```$", "", md.strip())
+    md += "\n\n## Zdroje\n\n" + "\n".join(f"- **{i['source']}**: [{i['title']}]({i['url']})" for i in reversed(new))
+    title = next((l[2:].strip() for l in md.splitlines() if l.startswith("# ")), f"{topic['name']} – souhrn")
+    did = NOW.astimezone(TZ).strftime("%Y-%m-%d")
+    digest = {
+        "id": did, "topic": topic["id"], "title": title, "created": NOW.isoformat(),
+        "period_from": d_from, "period_to": d_to, "count": len(new),
+        "items": [i["id"] for i in new], "markdown": md, "tokens": usage.get("totalTokenCount"),
+    }
+    save(DATA / "digests" / topic["id"] / f"{did}.json", digest)
+    idx_path = DATA / "digests" / topic["id"] / "index.json"
+    idx = [d for d in load(idx_path, []) if d["id"] != did]
+    idx.insert(0, {k: digest[k] for k in ("id", "title", "created", "period_from", "period_to", "count")})
+    save(idx_path, idx)
+    log(f"  Článek {did}: {title} ({len(new)} videí)")
+    return digest
+
+
+def md_to_html(md):
+    try:
+        import markdown
+        return markdown.markdown(md, extensions=["tables"])
+    except ImportError:
+        return "<pre>" + md.replace("&", "&amp;").replace("<", "&lt;") + "</pre>"
+
+
+def send_email(topic, digest):
+    user, pwd = os.environ.get("GMAIL_USER"), os.environ.get("GMAIL_APP_PASSWORD")
+    to = os.environ.get("EMAIL_TO") or user
+    if not (user and pwd):
+        log("  E-mail přeskočen (chybí GMAIL_USER / GMAIL_APP_PASSWORD).")
+        return
+    site = os.environ.get("SITE_URL", "")
+    link = f'<p><a href="{site}#{topic["id"]}/{digest["id"]}">Otevřít v Summarizátoru</a></p>' if site else ""
+    msg = MIMEMultipart("alternative")
+    msg["Subject"] = f"[{topic['name']}] {digest['title']}"
+    msg["From"], msg["To"] = user, to
+    msg.attach(MIMEText(digest["markdown"], "plain", "utf-8"))
+    msg.attach(MIMEText(f"<div style='font-family:sans-serif;max-width:720px'>{link}{md_to_html(digest['markdown'])}</div>", "html", "utf-8"))
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
+        s.login(user, pwd)
+        s.sendmail(user, [a.strip() for a in to.split(",")], msg.as_string())
+    log(f"  E-mail odeslán na {to}.")
+
+
+def process_topic(cfg, topic, state, force):
+    log(f"== Téma {topic['name']}")
+    items_path = DATA / "items" / f"{topic['id']}.json"
+    items = load(items_path, [])
+    by_id = {i["id"]: i for i in items}
+    cutoff = (NOW - dt.timedelta(days=int(cfg.get("initial_days", 7)))).isoformat()
+
+    quota_hit = False
+    for src in topic.get("sources", []):
+        if quota_hit:
+            break
+        if not src.get("enabled", True) or src.get("type") != "youtube":
+            continue
+        try:
+            vids = channel_videos(src)
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! {src.get('handle')}: {e}")
+            continue
+        for v in vids:
+            if quota_hit:
+                break
+            old = by_id.get(v["id"])
+            if old and (old["status"] == "ok" or old.get("attempts", 0) >= MAX_ATTEMPTS):
+                continue
+            if not old and v["published"] < cutoff:
+                continue
+            it = old or {**v, "status": "new", "attempts": 0}
+            log(f"  Video: {v['source']} – {v['title']}")
+            try:
+                it["summary_data"] = summarize_video(cfg["model"], v)
+                it["status"], it["error"] = "ok", None
+            except QuotaError as e:
+                log(f"    ! {e} -> zbytek videí zpracuji při dalším běhu")
+                quota_hit = True
+                continue
+            except Exception as e:  # noqa: BLE001
+                it["attempts"] = it.get("attempts", 0) + 1
+                it["status"], it["error"] = "error", str(e)[:300]
+                log(f"    ! {it['error']}")
+            it["processed"] = NOW.isoformat()
+            if not old:
+                items.append(it)
+                by_id[it["id"]] = it
+            save(items_path, sorted(items, key=lambda x: x["published"], reverse=True)[:MAX_ITEMS])
+            time.sleep(PAUSE)
+
+    items.sort(key=lambda x: x["published"], reverse=True)
+    save(items_path, items[:MAX_ITEMS])
+
+    last = state.setdefault("last_digest", {}).get(topic["id"])
+    if digest_due(topic, last, force):
+        digest = make_digest(cfg, topic, items, last)
+        if digest:
+            state["last_digest"][topic["id"]] = NOW.isoformat()
+            if topic.get("email"):
+                try:
+                    send_email(topic, digest)
+                except Exception as e:  # noqa: BLE001
+                    log(f"  ! E-mail se nepodařilo odeslat: {e}")
+
+
+def main():
+    cfg = load(DATA / "config.json", None)
+    if not cfg:
+        sys.exit("Chybí docs/data/config.json")
+    state = load(DATA / "state.json", {})
+    only = (os.environ.get("TOPIC") or "").strip()
+    force = os.environ.get("FORCE_DIGEST", "").lower() == "true"
+    for topic in cfg.get("topics", []):
+        if only and topic["id"] != only:
+            continue
+        process_topic(cfg, topic, state, force)
+    state["last_run"] = NOW.isoformat()
+    save(DATA / "state.json", state)
+    save(DATA / "config.json", cfg)  # doplněná ID kanálů
+
+
+if __name__ == "__main__":
+    main()

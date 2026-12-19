@@ -1,0 +1,52 @@
+# (c) 2026 KeCl v1.0
+name: Summarizátor
+
+on:
+  schedule:
+    - cron: "0 5 * * *"   # denně v 6:00 (zimní čas), v létě v 7:00
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "ID tématu (prázdné = všechna)"
+        required: false
+        default: ""
+      digest:
+        description: "Vytvořit souhrnný článek hned"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: summarizator
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install markdown
+      - name: Zpracování
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/summarizator_index.html
+          TOPIC: ${{ inputs.topic }}
+          FORCE_DIGEST: ${{ inputs.digest }}
+        run: python pipeline/run.py
+      - name: Uložení výsledků
+        if: always()
+        run: |
+          git config user.name "summarizator-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet || git commit -m "Data: běh $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase && git push
