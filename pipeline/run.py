@@ -1,5 +1,5 @@
 # (c) 2026 KeCl v1.0
-"""Summarizátor - zpracování zdrojů a tvorba souhrnů.
+"""Kefova Summary - zpracování zdrojů a tvorba souhrnů.
 
 Spouští GitHub Actions (denně + ručně). Pro každé téma:
  1. načte RSS veřejných YouTube kanálů a najde nová videa,
@@ -60,7 +60,7 @@ def save(path, obj):
 
 def http_get(url):
     req = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (Summarizator)", "Accept-Language": "cs,en", "Cookie": "CONSENT=YES+1"})
+        "User-Agent": "Mozilla/5.0 (KefovaSummary)", "Accept-Language": "cs,en", "Cookie": "CONSENT=YES+1"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read()
 
@@ -247,8 +247,10 @@ def send_email(topic, digest):
     if not (user and pwd):
         log("  E-mail přeskočen (chybí GMAIL_USER / GMAIL_APP_PASSWORD).")
         return
-    site = os.environ.get("SITE_URL", "")
-    link = f'<p><a href="{site}#{topic["id"]}/{digest["id"]}">Otevřít v Summarizátoru</a></p>' if site else ""
+    repo = os.environ.get("GITHUB_REPOSITORY", "")  # "vlastnik/repo", nastavuje GitHub Actions
+    site = os.environ.get("SITE_URL") or (
+        f"https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/kefova_summary_index.html" if "/" in repo else "")
+    link = f'<p><a href="{site}#{topic["id"]}/{digest["id"]}">Otevřít v Kefově Summary</a></p>' if site else ""
     msg = MIMEMultipart("alternative")
     msg["Subject"] = f"[{topic['name']}] {digest['title']}"
     msg["From"], msg["To"] = user, to

@@ -1,9 +1,9 @@
-# Summarizátor
+# Kefova Summary
 
 Osobní souhrny YouTube kanálů podle témat (Gemini API, GitHub Actions, GitHub Pages). (c) 2026 KeCl v1.0
 
-- Web: `docs/summarizator_index.html` (GitHub Pages ze složky `/docs`)
-- Zpracování: `pipeline/run.py`, spouští `.github/workflows/summarizator.yml` denně v 6:00 a ručně z webu
+- Web: `docs/kefova_summary_index.html` (GitHub Pages ze složky `/docs`)
+- Zpracování: `pipeline/run.py`, spouští `.github/workflows/kefova_summary.yml` denně v 6:00 a ručně z webu
 - Nastavení témat a zdrojů: `docs/data/config.json` (upravuje se z webu)
 
 ## Secrets (Settings → Secrets and variables → Actions)

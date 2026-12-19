@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Summarizátor</title>
+<title>Kefova Summary</title>
 <style>
   /* === BAREVNÉ SCHÉMATA ===================================== */
   :root {
@@ -166,7 +166,7 @@
 <body>
 
 <header class="app-header">
-  <h1>Summarizátor</h1>
+  <h1>Kefova Summary</h1>
   <div class="header-actions">
   <button class="btn" id="btnSettings" type="button" title="Nastavení témat a zdrojů">⚙ Nastavení</button>
   <button
@@ -314,7 +314,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const WEEKDAYS = ['', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota', 'neděle'];
   const CONFIG_PATH = 'docs/data/config.json';
-  const WORKFLOW = 'summarizator.yml';
+  const WORKFLOW = 'kefova_summary.yml';
 
   let config = null, configSha = null, topicId = null, digests = [], digest = null, items = [];
 
