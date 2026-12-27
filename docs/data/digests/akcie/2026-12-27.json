@@ -31,7 +31,81 @@
   "tokens": 19705,
   "audio": {
     "url": "https://github.com/Kladivoun/summary/releases/download/podcast-akcie-2026-12-27/akcie-2026-12-27.mp3",
-    "duration": 499,
-    "title": "Kefův summarizátor – Akcie: 21. až 27. prosince 2026"
+    "duration": 815,
+    "title": "Kefův summarizátor – Akcie: Předvánoční korekce a výhled na rok 2027",
+    "script": [
+      {
+        "speaker": "Adam",
+        "text": "Ahoj všem posluchačům a vítejte u dalšího, mimořádně nabitého dílu našeho podcastu Kefův summarizátor – Akcie. Dnes se detailně podíváme na uplynulý týden v období od dvacátého prvního do dvacátého sedmého prosince roku dvacet šest. Trhy prožily poměrně napjaté období plné předvánoční opatrnosti, kdy se mísily obavy z nových regulatorních opatření s otázkou, zda sledujeme zdravou korekci, nebo hlubší tržní utrpení. S námi je tu jako obvykle moje skvělá kolegyně Eva, která probrala obrovské množství videí, hlášení a hloubkových analýz z českých i slovenských investičních kanálů. Ahoj, Evo!"
+      },
+      {
+        "speaker": "Eva",
+        "text": "Ahoj Adame, ahoj všem posluchačům. Ano, svátky sice klepaly na dveře, ale na trzích rozhodně nevládnul prázdninový klid. Právě naopak! Hned zpočátku týdne se na kanálech Bulios nebo Hobby investor živě diskutovalo o nových zákonech ohledně americké obrany a obchodu, které velmi razantně omezují vývoz pokročilých čipů do Číny. Do toho nám vstoupila čerstvá makroekonomická data o rostoucí inflaci ve Spojených státech. Výsledkem byl značný tlak na technologický sektor a polovodiče, které dostaly celkem zabrat. Trhy tak procházejí výraznou korekcí a podle autorů na mnoha kanálech aktivně hledají nové dno, od kterého by se mohly odrazit vstříc roku dvacet sedm."
+      },
+      {
+        "speaker": "Adam",
+        "text": "Přesně tak, ta regulace čipů a obavy z možného vyčerpání dosavadního raketového růstového tempa AI infrastruktury poslaly dolů celý index SOX. Pod obrovským tlakem se ocitly takové gigantické firmy jako Nvidia, AMD nebo ASML. Třeba podle kanálu Bulios zažívá Nvidia pokles právě kvůli novému přísnému zákonu omezujícímu export a také kvůli poměrně překvapivému snížení ratingu od ratingové agentury S&P. Na druhou stranu, Hobby investor ve svých videích zmiňuje, že Nvidii při každém větším poklesu cen občas rád přikupuje do portfolia, i když si plně uvědomuje všechna doprovodná politická, regulační a silná konkurenční rizika. Podobně se na Nvidii dívá i Kapitalista, který ji označuje za klíčového dodavatele čipů pro umělou inteligenci, jehož grafické akcelerátory jsou navíc přímo navázané na špičkové paměti."
+      },
+      {
+        "speaker": "Eva",
+        "text": "Když už jsme u těch pamětí a čipů, rozhodně nesmíme vynechat Micron Technology, který se obchoduje pod tickerem MU. Ten sice ohlásil naprosto skvělé čtvrtletní výsledky a obrovskou, doslova rekordní poptávku po takzvaných HBM pamětech, které jsou absolutně nezbytné pro moderní umělou inteligenci, ale jeho akcie přesto vlivem širší cykličnosti trhu krátkodobě propadly. Kanály Bulios a Kapitalista ale velice důrazně upozorňují na klíčové dlouhodobé smlouvy, jako je ta s Applem v hodnotě osm a půl miliardy dolarů. Apple, tedy ticker AAPL, má totiž s Micronem uzavřenou strategickou smlouvu na masivní dodávky pamětí až do roku dvacet třicet, což oběma firmám zajišťuje neuvěřitelně solidní výhled do budoucna. Kapitalista ho hodnotí velmi pozitivně, protože firma těží z obrovské poptávky a neustále jí roste volné cash flow."
+      },
+      {
+        "speaker": "Adam",
+        "text": "Na druhou stranu je velmi zajímavé sledovat, jak odlišné pohledy na Micron přinášejí ostatní zdroje. Například na Investičním webu zaznělo, že ačkoliv má Micron za sebou výborné výsledky a realizuje zpětné odkupy akcií, celý ten obrovský boom kolem umělé inteligence pomalu a jistě naráží na své přirozené limity a marže už možná neporostou tak agresivně. Daniel Kostelecký pak ve svém přehledu připomíná, že paměťové akcie jako Micron nebo třeba SanDisk s tickerem SNDK rostly během celého roku dvacet šest poměrně pěkně, i když teď čelí naprosto přirozené cykličnosti. S tím souvisí i pohled na další firmy jako Western Digital s tickerem WDC, která v průběhu roku rostla, ale později zaznamenala korekci. Naopak menší radost dělá SanDisk, který podle Buliosu trpí poklesem poptávky a horšími výsledky v porovnání s dominantním Micronem."
+      },
+      {
+        "speaker": "Eva",
+        "text": "Když se podíváme na širší makroekonomický kontext, inflace v USA podle indexu PCE vzrostla v listopadu na tři celá čtyři procenta meziročně. Hosté na Investičním webu, jako byl například vyhlášený expert Tomáš Pfeiler, upozorňují, že i když na trzích proběhla tradiční Santa Claus rally, rok dvacet sedm přinese pomalejší růst firemních zisků. Centrální banky budou muset bedlivě přehodnocovat úrokové sazby a investoři se v novém roce budou muset mnohem více zaměřit na reálnou ziskovost namísto pouhých nafouknutých tržních očekávání. Umělá inteligence možná v roce dvacet sedm trochu ustoupí do pozadí a naprostým klíčem k úspěchu se stane pevná kontrola nad strategickými zdroji, dodavatelskými řetězci a energetickou bezpečností."
+      },
+      {
+        "speaker": "Adam",
+        "text": "S tímto tématem úzce souvisí i doporučení mnoha autorů geograficky diverzifikovat mimo aktuálně přehřátý americký trh. Obyčejný investor ve své podrobné analýze hodnotil hned šest zajímavých a relativně levných akcií na rok dvacet sedm a velmi kladně vidí třeba ASML Holding s tím, že jde o jednu z nejkvalitnějších firem celého světa s férovou hodnotou a naprosto silným ekonomickým příkopem. Naopak Hobby investor si všiml, že akcie ASML v posledním čtvrtletí klesly o dvacet osm procent od svých nedávných historických maxim v přímé souvislosti s plošným výprodejem v celé infrastruktuře kolem umělé inteligence. Kapitalista a Obyčejný investor ale jednohlasně dodávají, že společnosti jako Lam Research s tickerem LRCX, KLA Corporation s tickerem KLAC nebo Applied Materials pod tickerem AMAT představují skvělé fundamenty a jejich poklesy jsou spíše nákupní příležitostí."
+      },
+      {
+        "speaker": "Eva",
+        "text": "Obyčejný investor se podíval i na další atraktivní tituly a zařadil mezi své nákupní favority také Booking Holdings s tickerem BKNG, kde je forwardové P/E pod třináct a akcie je podle něj po zásluze levná. Do stejné kategorie zařadil i Dell Technologies s tickerem DELL, který roste skvělým tempem a má vynikající fundamenty. Naopak akcie jako Altria s tickerem MO nebo samotný Apple v jeho výběru skončily v kategorii prodeje, protože se obchodují nad svými historickými průměry a představují určitá ocenění rizika. Finanční insider Dividend ale udělal něco zcela jiného – na Altrii realizoval pohádkový zisk sto pět procent po dvou letech držení a zároveň nakoupil první třetinu pozice v Netflixu, tedy s tickerem NFLX, za zhruba šedesát dolarů kvůli silným fundamentům a dlouhodobému růstu marží."
+      },
+      {
+        "speaker": "Adam",
+        "text": "Zajímavý a velmi radikální pohled nabízí také Hobby investor, který dělal velký předvánoční úklid ve svém portfoliu a naplánoval zbavit se některých ztrátových nebo nadměrně rizikových pozic. Chce zcela odprodat Virgin Galactic s tickerem SPCE, Lumen Technologies s tickerem LUMN, Plug Power s tickerem PLUG, Nano Dimension s tickerem NNDM nebo čínskou Alibabu s tickerem BABA, protože geopolitická rizika v Číně a dlouhodobě vysoké ztráty těchto firem prostě převažují nad jakýmkoliv potenciálem. Na druhou stranu, ve svém hlavním portfoliu pevně drží silné tituly jako Amazon, Microsoft, Meta Platforms nebo Alphabet, přičemž Metu by v případě propadu pod šest set dolarů velmi rád dále dokupoval."
+      },
+      {
+        "speaker": "Eva",
+        "text": "Když se podíváme na kanál Bulios a jeho opravdu široký přehled desítek akcií, najdeme tam celou řadu protichůdných a inspirativních názorů. Pozitivně hodnotí Broadcom, tedy ticker AVGO, pro jeho naprosto dominantní konkurenční výhodu v AI, nebo T-Mobile US jako ukázkovou stabilní dividendovou akcii s výborným řízením dluhu. Skvěle si vede i Vertiv Holdings s tickerem VRT díky obrovské poptávce po chlazení datových center, nebo NetApp s tickerem NTAP pro stabilní úložiště dat. Naopak negativně vidí Iris Energy, CoreWeave, New York Times nebo Eutelsat kvůli vysokému zadlužení a klesajícím tržbám. CoreWeave s tickerem CRWV má podle nich příliš velký dluh a silnou short interest pozici, což z ní dělá rizikovou sázku."
+      },
+      {
+        "speaker": "Adam",
+        "text": "V Bulios přehledu zazněla celá řada dalších firem. Například Marvell Technology s tickerem MRVL roste díky AI čipům, byť její ocenění je již velmi vysoko, a Google dokonce získal opci na nákup jejích akcií. Naopak firmy jako Dutch Bros s tickerem BROS, Eutelsat s tickerem ETL, The New York Times s tickerem NYT, Tempus AI s tickerem TEM, Xerox s tickerem XRX nebo robotická Serve Robotics s tickerem SERV skončily v nelibosti kvůli předražení, vysokým ztrátám nebo klesajícím tržbám. Na své si přišli i zastánci komodit, kde Barrick Gold s tickerem GOLD slouží jako skvělá ochrana portfolia. V průmyslu pak zaujala Caterpillar s tickerem CAT jako kvalitní volba s dobrým potenciálem, zatímco Energetická Suncor Energy nebo Petrobras čelí výkyvům cen ropy a politickým rizikům."
+      },
+      {
+        "speaker": "Eva",
+        "text": "Daniel Kostelecký se v závěru roku zaměřil také na velmi praktickou daňovou optimalizaci portfolií. Připomíná, že blížící se konec roku je naprosto ideální čas pro zvážení prodeje ztrátových pozic a jejich šikovné započtení proti realizovaným ziskům. Jako typický příklad ztrátové pozice využitelné pro optimalizaci zmiňuje Nvidii, pokud ji někdo nakoupil nešikovně na samém vrcholu, nebo akcie SoFi Technologies. Naopak pevně věří v dlouhodobý úspěch dánské farmaceutické gigantické firmy Novo Nordisk s tickerem NOVO.B a jejích revolučních léků na hubnutí Wegovy, přestože cena momentálně mírně kestera. Pochválil také ETF jako VanEck Semiconductor ETF čili SMH nebo kybernetický CIBR, které v roce dvacet šest ukázaly sílu."
+      },
+      {
+        "speaker": "Adam",
+        "text": "Když se podíváme na rozsáhlé portfolio Hobby investora, najdeme tam celou řadu stabilních pilířů. Drží tituly jako Coca-Cola, PepsiCo, Johnson & Johnson, Berkshire Hathaway, Exxon Mobil, Walt Disney, AT&T či Verizon, přičemž některé z telekomunikací může kvůli obměně strategie opustit. Naopak rozvíjí pozice v Microsoftu, Amazonu, Alphabetu, Applu a nově zvažuje nákup Netflixu, který v poslední době pěkně vyskočil. Také PayPal drží jako rizikovější složku portfolia orientovanou na budoucí růst, zatímco Pfizer drží čistě kvůli velmi slušným dividendovým výnosům, přestože farmaceutická divize prochází změnami."
+      },
+      {
+        "speaker": "Eva",
+        "text": "Když to všechno shrneme, kde se vlastně všichni tito čeští a slovenští autoři vzácně shodují? Shoda naprosto jednoznačně panuje na tom, že ocenění velkých technologických firem a celého AI segmentu bylo na extrémně vysokých násobkech a trh nyní prochází velmi zdravou korekcí, kterou ještě razantně přiživily nové americké regulace a vývozní zákony. Všichni také naprosto bez výjimky zdůrazňují, že rok dvacet sedm bude mnohem náročnější na přesný výběr titulů a investoři by se měli soustředit na společnosti s reálným volným cash flow, nízkým dluhem a silným ekonomickým příkopem, jako jsou ASML, Micron či prověřené hodnotové firmy."
+      },
+      {
+        "speaker": "Adam",
+        "text": "A kde se naopak autoři vůbec neshodují? Vidíme to naprosto jasně na příkladu konkrétních akcií, jako je Netflix nebo tabáková Altria. Zatímco někdo na Altrii inkasuje pohádkové zisky a nakupuje Netflix kvůli rostoucím maržím, jiní tyto konkrétní tituly kvůli sílícím regulatorním tlakům, vysokým cenám sportovních práv nebo celkové drahotě raději opouštějí. Obrovské rozdíly panují také v celkové agresi nákupů. Agresivnější investoři využívají každý jeden větší propad k masivnímu přikupování čipových a růstových firem, zatímco opatrnější hlasy radí spíše vyčkávat, redukovat vysoce volatilní ztrátové pozice a budovat bezpečnou hotovost."
+      },
+      {
+        "speaker": "Eva",
+        "text": "Co si tedy z celého tohoto nabitého týdne a našich analýz odnést? Za prvé, okamžitě využijte blížící se konec roku k důkladné daňové optimalizaci a započtení vašich ztrát proti ziskům. Za druhé, velmi pečlivě sledujte aktuální makroekonomická data, inflaci a geopolitické regulace, protože omezení vývozu čipů nebo změny sazeb mohou náladu na trhu otočit doslova ze dne na den. Za třetí, nikdy nezapomínejte na řádnou diverzifikaci a kromě rizikových růstových AI akcií držte ve svém portfoliu i stabilní dividendové tituly, silné korporace nebo komodity, jako je zlato."
+      },
+      {
+        "speaker": "Adam",
+        "text": "A za čtvrté, v žádném případě se nenechte strhnout krátkodobou mediální panikou nebo strachem z propásnutí příležitosti, tedy FOMO. Pevně se držte svého ověřeného investičního plánu, využívejte pravidelné nákupy metodou DCA a spoléhejte se na poctivou, racionální analýzu vnitřní hodnoty firem namísto pouhých emocí. Tímto máme pro dnešek rozebráno opravdu vše podstatné. Doufáme, že se vám náš mimořádně podrobný předvánoční přehled líbil. Poslouchejte nás i příště, kdy se podíváme na ostrý a napínavý start nového roku dvacet sedm. Mějte se fajn a na shledanou!"
+      },
+      {
+        "speaker": "Eva",
+        "text": "Mějte se krásně, užijte si klidné svátky a úspěšně vykročte do nového investičního roku. Na shledanou!"
+      }
+    ]
   }
 }
