@@ -27,7 +27,8 @@ _tts_style = {"mode": None}
 
 SCRIPT_PROMPT = """Napiš česky scénář podcastu „Kefův summarizátor – {topic}“ za období {period}.
 Moderují ho dva lidé: Adam a Eva. Mluví přirozeně, věcně a s lehkým nadhledem, střídají se, doplňují a občas si oponují.
-Délka: přibližně {words} slov (asi {minutes} minut). Vycházej POUZE z článku níže, nic si nevymýšlej.
+Délka je důležitá: celkem MINIMÁLNĚ {words} slov (asi {minutes} minut poslechu), tedy zhruba {turns} replik po 3 až 6 větách.
+Raději jdi do hloubky: u každého tématu a akcie vysvětli souvislosti a argumenty autorů z článku. Vycházej POUZE z článku níže, nic si nevymýšlej.
 Struktura: krátké přivítání a o čem díl bude, hlavní témata týdne (u každého, který kanál co tvrdí),
 zmíněné akcie a názory autorů, kde se autoři shodují a kde ne, co si z týdne odnést, krátké rozloučení.
 Piš pro poslech: žádné tabulky, odrážky, emoji ani zkratky; čísla a tickery piš tak, jak se vyslovují
@@ -45,11 +46,27 @@ def site_base():
 
 
 def write_script(cfg, topic, digest, minutes):
+    target = minutes * WORDS_PER_MIN
     prompt = SCRIPT_PROMPT.format(topic=topic["name"], period=f"{digest['period_from']} až {digest['period_to']}",
-                                  words=minutes * WORDS_PER_MIN, minutes=minutes, article=digest["markdown"])
-    text, _ = run.gemini(cfg.get("digest_model") or cfg["model"], [{"text": prompt}], json_mode=True)
+                                  words=target, minutes=minutes, turns=round(target / 60), article=digest["markdown"])
+    model = cfg.get("digest_model") or cfg["model"]
+    text, _ = run.gemini(model, [{"text": prompt}], json_mode=True)
     data = json.loads(text)
+    words = sum(len(t.get("text", "").split()) for t in data.get("turns", []))
+    if words < 0.8 * target:  # model píše kratší scénáře, než má: jednou ho požádej o rozšíření
+        run.log(f"    Scénář má jen {words} slov, prodlužuji ...")
+        more = (f"Tento scénář má jen {words} slov, potřebuji alespoň {target}. Rozšiř ho: přidej repliky a jdi víc do hloubky "
+                f"u každého tématu a akcie, stále jen podle článku. Vrať celý scénář ve stejném JSON formátu.\n\n"
+                f"SCÉNÁŘ:\n{text}\n\nČLÁNEK:\n{digest['markdown']}")
+        text2, _ = run.gemini(model, [{"text": more}], json_mode=True)
+        try:
+            data2 = json.loads(text2)
+            if sum(len(t.get("text", "").split()) for t in data2.get("turns", [])) > words:
+                data = data2
+        except json.JSONDecodeError:
+            pass
     turns = [t for t in data.get("turns", []) if t.get("text") and t.get("speaker") in SPEAKERS]
+    run.log(f"    Scénář: {len(turns)} replik, {sum(len(t['text'].split()) for t in turns)} slov")
     if len(turns) < 4:
         raise RuntimeError("Scénář podcastu je prázdný nebo neplatný.")
     return data.get("title") or digest["title"], turns
@@ -77,7 +94,7 @@ def tts(cfg, turns):
     gen = {"responseModalities": ["AUDIO"], "speechConfig": speech}
     transcript = "Namluv česky tento rozhovor podcastu mezi Adamem a Evou:\n" + \
         "\n".join(f"{t['speaker']}: {t['text']}" for t in turns)
-    styles = [_tts_style["mode"]] if _tts_style["mode"] else ["transcript", "metadata"]
+    styles = [_tts_style["mode"]] if _tts_style["mode"] else ["metadata", "transcript"]
     last_err = None
     for style in styles:
         if style == "metadata":
@@ -144,7 +161,7 @@ def make_podcast(cfg, topic, digest):
     eps.insert(0, episode)
     run.save(eps_path, eps)
     write_feed(topic, eps, base)
-    digest["audio"] = {"url": url, "duration": duration, "title": title}
+    digest["audio"] = {"url": url, "duration": duration, "title": title, "script": turns}
     run.save(run.DATA / "digests" / topic["id"] / f"{digest['id']}.json", digest)
     run.log(f"  Podcast hotový: {title} ({duration // 60} min {duration % 60} s, {size // 1024} kB)")
     return episode
