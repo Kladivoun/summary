@@ -155,6 +155,8 @@
   .src-list li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); align-items: center; }
   .toast { position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 8px; font-size: 0.9rem; display: none; z-index: 10; }
   .hidden { display: none !important; }
+  .audio-box { margin: 12px 0; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+  .audio-box audio { width: 100%; margin-top: 6px; }
   @media (max-width: 600px) {
     .app-header { padding: 10px 12px; }
     main { padding: 12px; }
@@ -201,7 +203,9 @@
         <button class="btn" id="btnCopyNotebook" type="button" title="Zkopíruje odkazy na videa a článek pro vložení do Gemini Notebooku">📋 Podklady pro Gemini Notebook</button>
         <a class="btn" href="https://notebook.google.com/" target="_blank" rel="noopener">🎧 Otevřít Gemini Notebook</a>
         <button class="btn" id="btnRunNow" type="button" title="Spustí zpracování na GitHubu a vytvoří nový článek">▶ Vytvořit článek teď</button>
+        <button class="btn" id="btnFeed" type="button" title="Zkopíruje adresu RSS kanálu pro aplikaci Podcasty">🎙 Podcast do aplikace Podcasty</button>
       </div>
+      <div id="audioBox" class="audio-box hidden"></div>
       <div class="article" id="article"></div>
     </div>
 
@@ -244,7 +248,7 @@
 <div class="toast" id="toast"></div>
 
 <footer class="app-footer">
-  (c) 2026 KeCl v1.0
+  (c) 2026 KeCl v1.1
 </footer>
 
 <script>
@@ -309,7 +313,7 @@
 
 <script>
   // === SUMMARIZÁTOR LOGIKA ===================================
-  const APP_VERSION = 'v1.0';
+  const APP_VERSION = 'v1.1';
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const WEEKDAYS = ['', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota', 'neděle'];
@@ -386,7 +390,7 @@
     digests.forEach(d => { const o = document.createElement('option'); o.value = d.id; o.textContent = `${d.id} – ${d.title}`; sel.appendChild(o); });
     const pick = digests.find(d => d.id === digestId) || digests[0];
     if (pick) { sel.value = pick.id; await showDigest(pick.id); }
-    else { digest = null; $('article').innerHTML = '<p class="muted">Zatím tu není žádný článek. Vznikne podle plánu, nebo klikni na „Vytvořit článek teď“.</p>'; $('digestMeta').textContent = scheduleText(t); }
+    else { digest = null; renderAudio(); $('article').innerHTML = '<p class="muted">Zatím tu není žádný článek. Vznikne podle plánu, nebo klikni na „Vytvořit článek teď“.</p>'; $('digestMeta').textContent = scheduleText(t); }
     renderFilter(); renderItems();
   }
 
@@ -401,7 +405,18 @@
     digest = await getJSON(`data/digests/${topicId}/${id}.json`);
     $('digestMeta').textContent = `Období ${digest.period_from} – ${digest.period_to} · ${digest.count} videí · ${scheduleText(config.topics.find(x => x.id === topicId))}`;
     $('article').innerHTML = md(digest.markdown);
+    renderAudio();
   }
+
+  function renderAudio() {
+    const box = $('audioBox');
+    if (!digest || !digest.audio) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+    const a = digest.audio, min = Math.round((a.duration || 0) / 60);
+    box.innerHTML = `<strong>🎧 ${esc(a.title)}</strong> <span class="muted">${min} min</span><audio controls preload="none" src="${esc(a.url)}"></audio>`;
+    box.classList.remove('hidden');
+  }
+
+  function feedUrl() { return new URL(`podcast/${topicId}.xml`, location.href).href; }
 
   function renderFilter() {
     const f = $('sourceFilter'); const cur = f.value; f.innerHTML = '<option value="">Všechny kanály</option>';
@@ -430,6 +445,12 @@
     const text = `ODKAZY NA VIDEA (vlož jako zdroje „YouTube“):\n${urls.join('\n')}\n\nSOUHRNNÝ ČLÁNEK (vlož jako zdroj „Text“):\n\n${digest.markdown}\n\nZADÁNÍ PRO AUDIO PŘEHLED:\nVytvoř česky asi 15minutový podcast, který shrne hlavní témata a zmíněné akcie za období ${digest.period_from} až ${digest.period_to}.`;
     try { await navigator.clipboard.writeText(text); toast('Zkopírováno. Vlož do Gemini Notebooku.'); }
     catch { toast('Kopírování se nepodařilo.'); }
+  });
+
+  $('btnFeed').addEventListener('click', async () => {
+    const url = feedUrl();
+    try { await navigator.clipboard.writeText(url); toast('Adresa zkopírována. V Podcastech: Knihovna → … → Sledovat podcast podle URL.'); }
+    catch { prompt('Adresa RSS kanálu pro aplikaci Podcasty:', url); }
   });
 
   // --- GitHub API ---
@@ -488,6 +509,7 @@
           </select>
           <select data-f="weekday" aria-label="Den v týdnu">${WEEKDAYS.slice(1).map((d, i) => `<option value="${i + 1}">${d}</option>`).join('')}</select>
           <label class="muted"><input type="checkbox" data-f="email"> posílat e-mailem</label>
+          <label class="muted"><input type="checkbox" data-f="podcast"> audio podcast</label>
           <button class="btn danger" data-f="del" type="button">Smazat téma</button>
         </div>
         <ul class="src-list">${t.sources.map((src, si) => `
@@ -503,6 +525,8 @@
       q('freq').value = s.frequency; q('weekday').value = String(s.weekday || 7);
       q('weekday').classList.toggle('hidden', s.frequency !== 'weekly');
       q('email').checked = !!t.email;
+      q('podcast').checked = !t.podcast || t.podcast.enabled !== false;
+      q('podcast').addEventListener('change', e => { t.podcast = { ...(t.podcast || {}), enabled: e.target.checked }; });
       q('name').addEventListener('input', e => { t.name = e.target.value; });
       q('freq').addEventListener('change', e => { s.frequency = e.target.value; q('weekday').classList.toggle('hidden', s.frequency !== 'weekly'); });
       q('weekday').addEventListener('change', e => { s.weekday = Number(e.target.value); });

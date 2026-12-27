@@ -1,4 +1,4 @@
-# (c) 2026 KeCl v1.0
+# (c) 2026 KeCl v1.1
 """Kefův summarizátor - zpracování zdrojů a tvorba souhrnů.
 
 Spouští GitHub Actions (denně + ručně). Pro každé téma:
@@ -8,7 +8,8 @@ Spouští GitHub Actions (denně + ručně). Pro každé téma:
  4. článek uloží do docs/data a případně pošle e-mailem.
 
 Proměnné prostředí: GEMINI_API_KEY (povinné), GMAIL_USER, GMAIL_APP_PASSWORD, EMAIL_TO (volitelné),
-TOPIC (jen jedno téma), FORCE_DIGEST ("true" = vytvořit článek hned).
+TOPIC (jen jedno téma), FORCE_DIGEST ("true" = vytvořit článek hned),
+PODCAST_ONLY ("true" = jen vytvořit podcast k poslednímu článku).
 """
 import datetime as dt
 import json
@@ -25,6 +26,7 @@ from email.mime.text import MIMEText
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+sys.modules.setdefault("run", sys.modules[__name__])  # podcast.py importuje tento modul jako "run"
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs" / "data"
 TZ = ZoneInfo("Europe/Prague")
@@ -67,23 +69,17 @@ def http_get(url):
 
 # ---------------------------------------------------------------- Gemini
 
-def gemini(model, parts, json_mode=False, low_res=False):
+def gemini_raw(model, payload):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("Chybí GEMINI_API_KEY (GitHub Secret).")
-    cfg = {"temperature": 0.4}
-    if json_mode:
-        cfg["responseMimeType"] = "application/json"
-    if low_res:
-        cfg["mediaResolution"] = "MEDIA_RESOLUTION_LOW"
-    body = json.dumps({"contents": [{"role": "user", "parts": parts}], "generationConfig": cfg}).encode()
+    body = json.dumps(payload).encode()
     for attempt in range(4):
         req = urllib.request.Request(API.format(model=model), data=body, method="POST",
                                      headers={"Content-Type": "application/json", "x-goog-api-key": key})
         try:
             with urllib.request.urlopen(req, timeout=600) as r:
-                res = json.loads(r.read())
-            break
+                return json.loads(r.read())
         except urllib.error.HTTPError as e:
             msg = e.read().decode("utf-8", "ignore")[:500]
             if e.code in (429, 500, 503) and attempt < 3:
@@ -94,6 +90,15 @@ def gemini(model, parts, json_mode=False, low_res=False):
             if e.code == 429:
                 raise QuotaError(f"Gemini limit: {msg}")
             raise RuntimeError(f"Gemini HTTP {e.code}: {msg}")
+
+
+def gemini(model, parts, json_mode=False, low_res=False):
+    cfg = {"temperature": 0.4}
+    if json_mode:
+        cfg["responseMimeType"] = "application/json"
+    if low_res:
+        cfg["mediaResolution"] = "MEDIA_RESOLUTION_LOW"
+    res = gemini_raw(model, {"contents": [{"role": "user", "parts": parts}], "generationConfig": cfg})
     cands = res.get("candidates") or []
     if not cands:
         raise RuntimeError("Gemini nevrátil odpověď: " + json.dumps(res.get("promptFeedback", {}))[:300])
@@ -319,11 +324,30 @@ def process_topic(cfg, topic, state, force):
         digest = make_digest(cfg, topic, items, last)
         if digest:
             state["last_digest"][topic["id"]] = NOW.isoformat()
+            build_podcast(cfg, topic, digest)
             if topic.get("email"):
                 try:
                     send_email(topic, digest)
                 except Exception as e:  # noqa: BLE001
                     log(f"  ! E-mail se nepodařilo odeslat: {e}")
+
+
+def build_podcast(cfg, topic, digest):
+    try:
+        import podcast
+        podcast.make_podcast(cfg, topic, digest)
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! Podcast se nepodařilo vytvořit: {str(e)[:500]}")
+
+
+def podcast_for_latest(cfg, topic):
+    idx = load(DATA / "digests" / topic["id"] / "index.json", [])
+    if not idx:
+        log(f"  {topic['name']}: zatím žádný článek, podcast nevzniká.")
+        return
+    digest = load(DATA / "digests" / topic["id"] / f"{idx[0]['id']}.json", None)
+    log(f"== Podcast k článku {digest['id']} ({topic['name']})")
+    build_podcast(cfg, topic, digest)
 
 
 def main():
@@ -333,10 +357,14 @@ def main():
     state = load(DATA / "state.json", {})
     only = (os.environ.get("TOPIC") or "").strip()
     force = os.environ.get("FORCE_DIGEST", "").lower() == "true"
+    podcast_only = os.environ.get("PODCAST_ONLY", "").lower() == "true"
     for topic in cfg.get("topics", []):
         if only and topic["id"] != only:
             continue
-        process_topic(cfg, topic, state, force)
+        if podcast_only:
+            podcast_for_latest(cfg, topic)
+        else:
+            process_topic(cfg, topic, state, force)
     state["last_run"] = NOW.isoformat()
     save(DATA / "state.json", state)
     save(DATA / "config.json", cfg)  # doplněná ID kanálů

@@ -1,4 +1,4 @@
-# (c) 2026 KeCl v1.0
+# (c) 2026 KeCl v1.1
 name: Kefův summarizátor
 
 on:
@@ -12,6 +12,10 @@ on:
         default: ""
       digest:
         description: "Vytvořit souhrnný článek hned"
+        type: boolean
+        default: false
+      podcast:
+        description: "Jen vytvořit podcast k poslednímu článku"
         type: boolean
         default: false
 
@@ -32,6 +36,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install markdown
+      - run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Zpracování
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -40,12 +45,23 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           TOPIC: ${{ inputs.topic }}
           FORCE_DIGEST: ${{ inputs.digest }}
+          PODCAST_ONLY: ${{ inputs.podcast }}
         run: python pipeline/run.py
+      - name: Nahrání audia (GitHub Releases)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f podcast_out/uploads.txt ] || exit 0
+          while IFS='|' read -r tag file title; do
+            gh release view "$tag" >/dev/null 2>&1 && gh release delete "$tag" -y --cleanup-tag
+            gh release create "$tag" "podcast_out/$file" --title "$title" --notes "Audio podcast Kefova summarizátoru."
+          done < podcast_out/uploads.txt
       - name: Uložení výsledků
         if: always()
         run: |
           git config user.name "kefa-summary-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data
+          git add docs/data docs/podcast
           git diff --cached --quiet || git commit -m "Data: běh $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase && git push
