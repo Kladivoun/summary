@@ -300,6 +300,9 @@ def process_topic(cfg, topic, state, force):
             except Exception as e:  # noqa: BLE001
                 it["attempts"] = it.get("attempts", 0) + 1
                 it["status"], it["error"] = "error", str(e)[:300]
+                if "HTTP 403" in it["error"]:  # členské, soukromé nebo živé video: Gemini ho nenačte
+                    it["attempts"] = MAX_ATTEMPTS
+                    it["error"] = "Video není veřejně dostupné (členské, soukromé nebo živý přenos)."
                 log(f"    ! {it['error']}")
             it["processed"] = NOW.isoformat()
             if not old:
