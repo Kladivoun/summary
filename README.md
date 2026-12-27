@@ -1,4 +1,4 @@
-# Kefova Summary
+# Kefův summarizátor
 
 Osobní souhrny YouTube kanálů podle témat (Gemini API, GitHub Actions, GitHub Pages). (c) 2026 KeCl v1.0
 
