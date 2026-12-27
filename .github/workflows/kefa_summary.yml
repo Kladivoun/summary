@@ -47,16 +47,6 @@ jobs:
           FORCE_DIGEST: ${{ inputs.digest }}
           PODCAST_ONLY: ${{ inputs.podcast }}
         run: python pipeline/run.py
-      - name: Nahrání audia (GitHub Releases)
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          [ -f podcast_out/uploads.txt ] || exit 0
-          while IFS='|' read -r tag file title; do
-            gh release view "$tag" >/dev/null 2>&1 && gh release delete "$tag" -y --cleanup-tag
-            gh release create "$tag" "podcast_out/$file" --title "$title" --notes "Audio podcast Kefova summarizátoru."
-          done < podcast_out/uploads.txt
       - name: Uložení výsledků
         if: always()
         run: |

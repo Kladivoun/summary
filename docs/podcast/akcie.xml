@@ -15,8 +15,8 @@
     <item>
       <title>Kefův summarizátor – Akcie: Předvánoční korekce a výhled na rok 2027</title>
       <description>Souhrn videí z YouTube k tématu Akcie. Článek: https://kladivoun.github.io/summary/kefa_summary_index.html#akcie/2026-12-27</description>
-      <enclosure url="https://github.com/Kladivoun/summary/releases/download/podcast-akcie-2026-12-27/akcie-2026-12-27.mp3" length="6524012" type="audio/mpeg"/>
-      <guid isPermaLink="false">akcie-2026-12-27</guid>
+      <enclosure url="https://kladivoun.github.io/summary/podcast/audio/akcie-2026-12-27.mp3" length="6523759" type="audio/mpeg"/>
+      <guid isPermaLink="false">https://kladivoun.github.io/summary/podcast/audio/akcie-2026-12-27.mp3</guid>
       <pubDate>Sun, 27 Dec 2026 23:19:25 +0000</pubDate>
       <itunes:duration>815</itunes:duration>
       <itunes:explicit>false</itunes:explicit>

@@ -1,10 +1,10 @@
-# (c) 2026 KeCl v1.1
+# (c) 2026 KeCl v1.2
 """Kefův summarizátor - audio podcast ze souhrnného článku.
 
 1. Gemini napíše z článku scénář rozhovoru dvou moderátorů (česky).
 2. Gemini TTS ho po částech namluví (dva hlasy).
 3. Části se spojí a ffmpeg je převede do MP3.
-4. MP3 se nahraje jako příloha GitHub Release (dělá workflow podle podcast_out/uploads.txt)
+4. MP3 se uloží do docs/podcast/audio (GitHub Pages ho servíruje jako audio/mpeg)
    a epizoda se přidá do RSS kanálu docs/podcast/<tema>.xml pro aplikaci Podcasty.
 """
 import base64
@@ -19,6 +19,7 @@ import run  # sdílené funkce (gemini, load, save, log, cesty)
 
 OUT = run.ROOT / "podcast_out"
 FEEDS = run.ROOT / "docs" / "podcast"
+AUDIO = FEEDS / "audio"
 SPEAKERS = ("Adam", "Eva")
 DEFAULT_VOICES = {"Adam": "Charon", "Eva": "Kore"}
 WORDS_PER_MIN = 140
@@ -142,18 +143,17 @@ def make_podcast(cfg, topic, digest):
         data, rate = tts(cfg, part)
         pcm += data
     OUT.mkdir(exist_ok=True)
+    AUDIO.mkdir(parents=True, exist_ok=True)
     fname = f"{topic['id']}-{digest['id']}.mp3"
     (OUT / "audio.pcm").write_bytes(pcm)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1",
-                    "-i", str(OUT / "audio.pcm"), "-ac", "1", "-b:a", "64k", str(OUT / fname)], check=True)
+                    "-i", str(OUT / "audio.pcm"), "-ac", "1", "-ar", "44100", "-b:a", "64k",
+                    str(AUDIO / fname)], check=True)
     (OUT / "audio.pcm").unlink()
     duration = len(pcm) // (2 * rate)
-    size = (OUT / fname).stat().st_size
-    base, repo = site_base()
-    tag = f"podcast-{topic['id']}-{digest['id']}"
-    url = f"https://github.com/{repo}/releases/download/{tag}/{fname}"
-    with open(OUT / "uploads.txt", "a", encoding="utf-8") as f:
-        f.write(f"{tag}|{fname}|{topic['name']}: {title}\n")
+    size = (AUDIO / fname).stat().st_size
+    base, _ = site_base()
+    url = f"{base}podcast/audio/{fname}"
     episode = {"id": digest["id"], "title": title, "url": url, "bytes": size, "duration": duration,
                "published": run.NOW.isoformat(), "digest": digest["id"]}
     eps_path = run.DATA / "podcast" / f"{topic['id']}.json"
@@ -177,7 +177,7 @@ def write_feed(topic, eps, base):
       <title>{escape(e['title'])}</title>
       <description>{escape('Souhrn videí z YouTube k tématu ' + topic['name'] + '. Článek: ' + page + '/' + e['digest'])}</description>
       <enclosure url="{escape(e['url'])}" length="{e['bytes']}" type="audio/mpeg"/>
-      <guid isPermaLink="false">{escape(topic['id'] + '-' + e['id'])}</guid>
+      <guid isPermaLink="false">{escape(e['url'])}</guid>
       <pubDate>{format_datetime(dt_pub)}</pubDate>
       <itunes:duration>{e['duration']}</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
