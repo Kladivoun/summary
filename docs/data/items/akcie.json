@@ -1,5 +1,149 @@
 [
   {
+    "id": "Re54fddLq4U",
+    "title": "Poslední šance na růst?! | Bulios LIVE #68",
+    "url": "https://www.youtube.com/watch?v=Re54fddLq4U",
+    "published": "2026-12-28T11:52:34+00:00",
+    "source": "Bulios",
+    "status": "error",
+    "attempts": 3,
+    "error": "Video není veřejně dostupné (členské, soukromé nebo živý přenos).",
+    "processed": "2026-12-28T13:48:26.572023+00:00"
+  },
+  {
+    "id": "pNgKKq0zM4s",
+    "title": "AI za bilion dolarů. Investoři začínají pochybovat, zda se obří sázka vyplatí",
+    "url": "https://www.youtube.com/watch?v=pNgKKq0zM4s",
+    "published": "2026-12-28T10:00:15+00:00",
+    "source": "Investiční web",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video přináší rozhovor s Petrem Lajskem, analytikem finančních trhů z Purple Trading, v němž hodnotí uplynulý rok 2026 a výhled na rok 2027 z pohledu investorů. Diskutují o paradoxech na trzích, vysoké volatilitě, vlivu umělé inteligence (AI) na zisky firem, obavách investorů a velkých IPO, jako byly Anthropic nebo SpaceX. Řeč je také o politickém vývoji, amerických úrokových sazbách a chování velkých technologických firem a jejich kapitálových výdajích.",
+      "key_points": [
+        "Uplynulý rok 2026 byl plný paradoxů, kdy S&P 500 rostl o více než 25 %, přestože oceňování firem neodpovídalo realitě.",
+        "Investoři mají velký strach z budoucnosti a růstu cen kvůli obrovským investicím do AI a nárůstu kapaků velkých technologických firem.",
+        "Americká centrální banka pravděpodobně bude dále utahovat úrokové sazby, což zvyšuje riziko pro technologie a kryptoměny.",
+        "IPOs velkých firem jako SpaceX a Anthropic patřily k největším v historii, ale následně čelily propadům a volatilitě.",
+        "Čína nadále roste a technologické firmy jako CXMT postupují rychle vpřed navzdory americkým restrikcím.",
+        "Politické spory a napětí kolem americké vlády a Donalda Trumpa mohou v roce 2027 přinést další nestabilitu na trhy.",
+        "Apple snižuje své kapitálové výdaje a zůstává v silné finanční pozici, přičemž jeho akcie rostou o 30 % year-to-date."
+      ],
+      "tickers": [
+        {
+          "ticker": "AAPL",
+          "company": "Apple",
+          "view": "pozitivní",
+          "note": "Apple snižuje kapaky, má silnou finanční pozici a jeho akcie rostou o 30 % year-to-date."
+        }
+      ],
+      "takeaway": "Investoři v roce 2027 čelí obavám z vysokých nákladů na AI, růstu úrokových sazeb a politické nestability, přičemž klíčem k úspěchu bude sledovat reálné výsledky a finanční stabilitu velkých technologických firem.",
+      "tokens": 134876
+    },
+    "error": null,
+    "processed": "2026-12-28T13:48:26.572023+00:00"
+  },
+  {
+    "id": "evFosePyPoE",
+    "title": "MOJE PORTFOLIO ZA ROK 2026 [CELÝ PŘEHLED]",
+    "url": "https://www.youtube.com/watch?v=evFosePyPoE",
+    "published": "2026-12-28T08:30:06+00:00",
+    "source": "Smart Money NFA",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video shrnuje investiční rok 2026 autora kanálu Smart Money, který hodnotí výkonnost svého portfolia v hodnotě téměř půl milionu korun. Autor analyzuje složení portfolia, které obsahuje 16 pozic, s důrazem na největší zisky a ztráty v průběhu šesti tržních fází. Celkové zhodnocení portfolia v roce 2026 činilo +24,37 % v korunách (+12,4 % v dolarech), což překonalo index S&P 500. Video detailně rozebírá důvody nákupů a prodejů klíčových akcií a poskytuje poučení pro budoucí investování.",
+      "key_points": [
+        "Celkové zhodnocení portfolia v roce 2026 bylo +24,37 % v korunách a +12,4 % v dolarech.",
+        "Portfolio obsahuje 16 pozic, přičemž pět největších pozic tvoří 66 % hodnoty portfolia.",
+        "Největší zisky přinesla akcie AMD se zhodnocením přes 100 %, následovaná ASML a Amazonem.",
+        "Největší ztráty utrpěly akcie Netflixu (-27,9 %), Figmy (-48,2 %) a Robinhoodu (-26,0%).",
+        "Autor preferuje držet kolem 15 pozic a vyhnout se přílišné diverzifikaci nad 20 pozic.",
+        "Tržní sentiment se často mění, ale fundamenty silných firem zůstávají klíčové pro dlouhodobý úspěch.",
+        "Prodeje a nákupy byly řízeny makroekonomickým prostředím a úrokovými sazbami.",
+        "Autor provozuje uzavřenou komunitu na Herohero, kde sdílí své transakce a nástroj Equispot.io."
+      ],
+      "tickers": [
+        {
+          "ticker": "AMZN",
+          "company": "Amazon.com",
+          "view": "pozitivní",
+          "note": "Největší pozice v portfoliu s podílem 18,56 %, dlouhodobá a stabilní investice."
+        },
+        {
+          "ticker": "META",
+          "company": "Meta Platforms",
+          "view": "nákup",
+          "note": "Nová pozice dokoupená během roku, zhodnocení +21,7 %, silný růst."
+        },
+        {
+          "ticker": "GOOGL",
+          "company": "Alphabet Inc.",
+          "view": "pozitivní",
+          "note": "Jedna z hlavních pozic, která táhla portfolio v minulých letech."
+        },
+        {
+          "ticker": "AMD",
+          "company": "Advanced Micro Devices",
+          "view": "pozitivní",
+          "note": "Největší vítěz roku 2026 se zhodnocením přes 100 %, pokryl většinu ztrát."
+        },
+        {
+          "ticker": "NFLX",
+          "company": "Netflix",
+          "view": "negativní",
+          "note": "Největší ztrátová pozice roku 2026 s poklesem o 27,9 %, kvůli špatnému sentimentu."
+        },
+        {
+          "ticker": "ASML",
+          "company": "ASML Holding N.V.",
+          "view": "prodej",
+          "note": "Částečně odprodisáno pro snížení rizika a výběr zisku na historických maximech."
+        },
+        {
+          "ticker": "HOOD",
+          "company": "Robinhood Markets",
+          "view": "pozitivní",
+          "note": "Dlouhodobě solidní cyklická pozice, navzdory mírnému poklesu v roce 2026."
+        },
+        {
+          "ticker": "AVGO",
+          "company": "Broadcom Inc.",
+          "view": "nákup",
+          "note": "Přidána do portfolia jako sázka na AI čipy a konektivitu."
+        },
+        {
+          "ticker": "MA",
+          "company": "Mastercard Incorporated",
+          "view": "neutrální",
+          "note": "Stabilní menší pozice v portfoliu."
+        },
+        {
+          "ticker": "VICI",
+          "company": "VICI Properties",
+          "view": "prodej",
+          "note": "Odprodána celá pozice kvůli obavám z vývoje úrokových sazeb."
+        },
+        {
+          "ticker": "Moody's",
+          "company": "Moody's",
+          "view": "prodej",
+          "note": "Pozice kompletně odprodána na základě makroekonomického výhledu."
+        },
+        {
+          "ticker": "SOFI",
+          "company": "SoFi Technologies",
+          "view": "prodej",
+          "note": "Spekulativní menší pozice kompletně uzavřena se ztrátou."
+        }
+      ],
+      "takeaway": "V investování je nejdůležitější dát investicím čas, spoléhat se na fundamenty silných firem a nenechat se strhnout krátkodobým tržním sentimentem.",
+      "tokens": 111805
+    },
+    "error": null,
+    "processed": "2026-12-28T13:48:26.572023+00:00"
+  },
+  {
     "id": "7d5-ko7NKWA",
     "title": "KONEČNĚ PO PROPADU K NÁKUPU?",
     "url": "https://www.youtube.com/watch?v=7d5-ko7NKWA",
@@ -1141,9 +1285,9 @@
     "published": "2026-12-21T17:42:51+00:00",
     "source": "Hobby investor",
     "status": "error",
-    "attempts": 1,
-    "error": "Gemini HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The caller does not have permission\",\n    \"status\": \"PERMISSION_DENIED\"\n  }\n}\n",
-    "processed": "2026-12-27T22:53:55.115120+00:00"
+    "attempts": 3,
+    "error": "Video není veřejně dostupné (členské, soukromé nebo živý přenos).",
+    "processed": "2026-12-28T13:48:26.572023+00:00"
   },
   {
     "id": "wt_1ne98HgE",
