@@ -195,17 +195,19 @@ def item_text(it):
 
 
 def digest_due(topic, last_iso, force):
+    """Je téma na řadě? Když plánovaný běh vypadne nebo se zpozdí, článek se dožene při dalším běhu."""
     if force:
         return True
     sch = topic.get("schedule", {})
     freq = sch.get("frequency", "weekly")
-    today = NOW.astimezone(TZ)
-    if last_iso and dt.datetime.fromisoformat(last_iso).astimezone(TZ).date() == today.date():
-        return False
+    today = NOW.astimezone(TZ).date()
+    last = dt.datetime.fromisoformat(last_iso).astimezone(TZ).date() if last_iso else None
     if freq == "daily":
-        return True
+        return last is None or last < today
     if freq == "weekly":
-        return today.isoweekday() == int(sch.get("weekday", 7))
+        wd = int(sch.get("weekday", 7))
+        due_day = today - dt.timedelta(days=(today.isoweekday() - wd) % 7)  # poslední plánovaný den <= dnes
+        return last is None or last < due_day
     return False  # manual
 
 

@@ -3,7 +3,8 @@ name: Kefův sumarizátor
 
 on:
   schedule:
-    - cron: "0 5 * * *"   # denně v 6:00 (zimní čas), v létě v 7:00
+    - cron: "17 4 * * *"   # denně ráno (GitHub plán často zpožďuje o hodiny)
+    - cron: "17 16 * * *"  # záložní běh odpoledne, kdyby ranní vypadl
   workflow_dispatch:
     inputs:
       topic:
