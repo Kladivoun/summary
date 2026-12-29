@@ -1,4 +1,4 @@
-# (c) 2026 KeCl v1.3
+# (c) 2026 KeCl v1.4
 """Kefův sumarizátor - zpracování zdrojů a tvorba souhrnů.
 
 Spouští GitHub Actions (denně + ručně). Pro každé téma:
@@ -9,7 +9,7 @@ Spouští GitHub Actions (denně + ručně). Pro každé téma:
 
 Proměnné prostředí: GEMINI_API_KEY (povinné), GMAIL_USER, GMAIL_APP_PASSWORD, EMAIL_TO (volitelné),
 TOPIC (jen jedno téma), FORCE_DIGEST ("true" = vytvořit článek hned),
-PODCAST_ONLY ("true" = jen vytvořit podcast k poslednímu článku),
+PODCAST_ONLY ("true" = jen vytvořit podcast k článku ARTICLE_ID, bez něj k poslednímu),
 TRIAL ("true" = zkušební článek: neposune plán, videa zůstanou pro řádný článek, nejde e-mailem ani do RSS;
        s PODCAST_ONLY="true" vznikne i zkušební podcast, jen pro web),
 DELETE_ID + DELETE_WHAT (smazání článku nebo jeho podcastu, viz DELETE_ACTIONS; vyžaduje TOPIC).
@@ -181,7 +181,11 @@ def summarize_video(model, v):
                          json_mode=True, low_res=True)
     try:
         data = json.loads(text)
-    except json.JSONDecodeError:
+        if isinstance(data, list) and data and isinstance(data[0], dict):  # Gemini občas zabalí objekt do seznamu
+            data = data[0]
+        if not isinstance(data, dict):
+            raise ValueError("Neočekávaný tvar JSON.")
+    except ValueError:
         data = {"summary": text, "key_points": [], "tickers": [], "takeaway": ""}
     data["tokens"] = usage.get("totalTokenCount")
     return data
@@ -378,7 +382,10 @@ def build_podcast(cfg, topic, digest):
         import podcast
         podcast.make_podcast(cfg, topic, digest)
     except Exception as e:  # noqa: BLE001
-        log(f"  ! Podcast se nepodařilo vytvořit: {str(e)[:500]}")
+        log(f"  ! Podcast se nepodařilo vytvořit: {type(e).__name__}: {str(e)[:500]}")
+        text = "Bezplatný limit Gemini je vyčerpaný, zkus to později." if isinstance(e, QuotaError) else "Při vytváření nastala chyba, zkus to znovu."
+        digest["audio_error"] = {"at": NOW.isoformat(), "text": text}  # web ukáže, proč podcast chybí
+        save(digest_path(topic["id"], digest["id"]), digest)
 
 
 def delete(topic, did, what):
@@ -391,10 +398,9 @@ def delete(topic, did, what):
         sys.exit(f"Článek {did} v tématu {topic['name']} není.")
     path = digest_path(topic["id"], did)
     import podcast
-    podcast.delete_episode(topic, did)
+    digest = load(path, {"id": did})
+    podcast.delete_episode(topic, digest)
     if what == "podcast":
-        digest = load(path, {})
-        digest.pop("audio", None)
         save(path, digest)
         log(f"  Podcast k článku {did} smazán.")
         return
@@ -412,8 +418,13 @@ def delete(topic, did, what):
     log(f"  Článek {did} smazán ({what}).")
 
 
-def podcast_for_latest(cfg, topic):
-    idx = load(DATA / "digests" / topic["id"] / "index.json", [])
+def podcast_for(cfg, topic, did=""):
+    """Podcast k vybranému článku, bez ID k poslednímu."""
+    idx = load(index_path(topic["id"]), [])
+    if did:
+        idx = [d for d in idx if d["id"] == did]
+        if not idx:
+            sys.exit(f"Článek {did} v tématu {topic['name']} není.")
     if not idx:
         log(f"  {topic['name']}: zatím žádný článek, podcast nevzniká.")
         return
@@ -431,6 +442,9 @@ def main():
     force = os.environ.get("FORCE_DIGEST", "").lower() == "true"
     podcast_only = os.environ.get("PODCAST_ONLY", "").lower() == "true"
     trial = os.environ.get("TRIAL", "").lower() == "true"
+    article_id = (os.environ.get("ARTICLE_ID") or "").strip()
+    if article_id and not only:
+        sys.exit("K ID článku chybí ID tématu.")
     delete_id = (os.environ.get("DELETE_ID") or "").strip()
     if delete_id:
         topic = next((t for t in cfg.get("topics", []) if t["id"] == only), None)
@@ -444,7 +458,7 @@ def main():
         if trial:
             process_topic(cfg, topic, state, force=False, trial=True, trial_podcast=podcast_only)
         elif podcast_only:
-            podcast_for_latest(cfg, topic)
+            podcast_for(cfg, topic, article_id)
         else:
             process_topic(cfg, topic, state, force)
     state["last_run"] = NOW.isoformat()

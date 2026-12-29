@@ -1,4 +1,4 @@
-// (c) 2026 KeCl v1.3
+// (c) 2026 KeCl v1.4
 import { test, before, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../src/index.js';
@@ -53,7 +53,7 @@ test('neplatná přihlášení se na GitHub nedostanou', async () => {
     [await jwt({ email_verified: false }), 403],
   ];
   for (const [token, status] of cases)
-    for (const [m, p] of [['GET', '/config'], ['PUT', '/config'], ['POST', '/run'], ['POST', '/trial'], ['POST', '/delete']])
+    for (const [m, p] of [['GET', '/config'], ['PUT', '/config'], ['POST', '/run'], ['POST', '/trial'], ['POST', '/podcast'], ['POST', '/delete']])
       assert.equal((await call(token, m, p, m === 'GET' ? undefined : {})).status, status);
   assert.equal(calls.length, 0);
 });
@@ -88,7 +88,9 @@ test('zkušební článek a mazání', async () => {
   assert.deepEqual(await inputs('/trial', { topic: 'akcie' }), { topic: 'akcie', trial: 'true', podcast: 'false' });
   assert.deepEqual(await inputs('/trial', { topic: 'akcie', podcast: true }), { topic: 'akcie', trial: 'true', podcast: 'true' });
   assert.deepEqual(await inputs('/delete', { topic: 'akcie', id: '2026-12-27', what: 'podcast' }), { topic: 'akcie', delete_id: '2026-12-27', delete_what: 'podcast' });
+  assert.deepEqual(await inputs('/podcast', { topic: 'akcie', id: '2026-12-27' }), { topic: 'akcie', podcast: 'true', article_id: '2026-12-27' });
   calls.length = 0;
+  assert.equal((await call(t, 'POST', '/podcast', { topic: 'akcie', id: '../x' })).status, 400);
   for (const body of [{ topic: 'akcie' }, { topic: 'akcie', id: '../x', what: 'article' }, { topic: 'akcie', id: 'a', what: 'all' }])
     assert.equal((await call(t, 'POST', '/delete', body)).status, 400);
   assert.equal(calls.length, 0);
