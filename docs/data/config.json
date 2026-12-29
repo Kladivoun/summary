@@ -88,6 +88,18 @@
           "name": "Kroky investora",
           "channel_id": "UCgzWy5zvyeYlO3xVLVRQjCQ",
           "enabled": true
+        },
+        {
+          "type": "youtube",
+          "handle": "@OndrejKobersky",
+          "name": "",
+          "enabled": true
+        },
+        {
+          "type": "youtube",
+          "handle": "@OKHighlights",
+          "name": "",
+          "enabled": true
         }
       ]
     }
