@@ -1,8 +1,8 @@
 # Google přihlášení do nastavení
 
-(c) 2026 KeCl v1.2
+(c) 2026 KeCl v1.3
 
-Služba na Cloudflare Workers ověří Google účet a teprve pak přečte nebo uloží nastavení, případně spustí zpracování. GitHub token drží u sebe, do prohlížeče se nedostane. Vše se vejde do bezplatných tarifů (Workers: 100 000 požadavků denně, sestavení 3 000 minut měsíčně).
+Služba na Cloudflare Workers ověří Google účet a teprve pak přečte nebo uloží nastavení, případně spustí zpracování nebo mazání. GitHub token drží u sebe, do prohlížeče se nedostane. Vše se vejde do bezplatných tarifů (Workers: 100 000 požadavků denně, sestavení 3 000 minut měsíčně).
 
 Dokud je `docs/data/auth.json` prázdný, web funguje postaru s tokenem v prohlížeči.
 

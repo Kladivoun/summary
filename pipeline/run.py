@@ -1,4 +1,4 @@
-# (c) 2026 KeCl v1.2
+# (c) 2026 KeCl v1.3
 """Kefův sumarizátor - zpracování zdrojů a tvorba souhrnů.
 
 Spouští GitHub Actions (denně + ručně). Pro každé téma:
@@ -9,7 +9,10 @@ Spouští GitHub Actions (denně + ručně). Pro každé téma:
 
 Proměnné prostředí: GEMINI_API_KEY (povinné), GMAIL_USER, GMAIL_APP_PASSWORD, EMAIL_TO (volitelné),
 TOPIC (jen jedno téma), FORCE_DIGEST ("true" = vytvořit článek hned),
-PODCAST_ONLY ("true" = jen vytvořit podcast k poslednímu článku).
+PODCAST_ONLY ("true" = jen vytvořit podcast k poslednímu článku),
+TRIAL ("true" = zkušební článek: neposune plán, videa zůstanou pro řádný článek, nejde e-mailem ani do RSS;
+       s PODCAST_ONLY="true" vznikne i zkušební podcast, jen pro web),
+DELETE_ID + DELETE_WHAT (smazání článku nebo jeho podcastu, viz DELETE_ACTIONS; vyžaduje TOPIC).
 """
 import datetime as dt
 import json
@@ -36,6 +39,7 @@ NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/sche
 MAX_ITEMS = 400          # kolik shrnutí videí držet na téma
 MAX_ATTEMPTS = 3         # kolikrát zkusit video, které selhává (premiéra, členské video...)
 PAUSE = 6                # pauza mezi dotazy na Gemini (free tier má limit dotazů za minutu)
+DELETE_ACTIONS = ("article_return", "article", "podcast")  # článek a videa vrátit / článek a videa nevracet / jen podcast
 WEEKDAYS = ["", "pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota", "neděle"]
 
 
@@ -211,8 +215,37 @@ def digest_due(topic, last_iso, force):
     return False  # manual
 
 
-def make_digest(cfg, topic, items, last_iso):
-    new = [it for it in items if it.get("status") == "ok" and (not last_iso or it["processed"] > last_iso)]
+def digest_path(topic_id, did):
+    return DATA / "digests" / topic_id / f"{did}.json"
+
+
+def index_path(topic_id):
+    return digest_path(topic_id, "index")
+
+
+def load_index(topic_id):
+    """Seznam článků; starším záznamům doplní seznam použitých videí."""
+    idx = load(index_path(topic_id), [])
+    for d in idx:
+        if "items" not in d:
+            d["items"] = load(digest_path(topic_id, d["id"]), {}).get("items", [])
+    return idx
+
+
+def pick_items(cfg, idx, items, trial):
+    """Videa do článku: ta, která ještě nejsou v žádném řádném článku a nebyla vyřazena."""
+    used = {i for d in idx if not d.get("trial") for i in d["items"]}
+    ok = [it for it in items if it.get("status") == "ok"]
+    new = [it for it in ok if it["id"] not in used and not it.get("skip")]
+    if not new and trial:  # hned po řádném článku nic nového není, ukázka se udělá z posledních dnů
+        since = (NOW - dt.timedelta(days=int(cfg.get("initial_days", 7)))).isoformat()
+        new = [it for it in ok if it["published"] >= since]
+    return new
+
+
+def make_digest(cfg, topic, items, trial=False):
+    idx = load_index(topic["id"])
+    new = pick_items(cfg, idx, items, trial)
     if not new:
         log("  Žádná nová shrnutí, článek nevzniká.")
         return None
@@ -225,17 +258,18 @@ def make_digest(cfg, topic, items, last_iso):
     md = re.sub(r"^```(?:markdown)?\s*|\s*```$", "", md.strip())
     md += "\n\n## Zdroje\n\n" + "\n".join(f"- **{i['source']}**: [{i['title']}]({i['url']})" for i in reversed(new))
     title = next((l[2:].strip() for l in md.splitlines() if l.startswith("# ")), f"{topic['name']} – souhrn")
-    did = NOW.astimezone(TZ).strftime("%Y-%m-%d")
+    # Čas v ID: více článků za den se nepřepíše a po smazání se stejná adresa epizody nepoužije znovu.
+    did = NOW.astimezone(TZ).strftime("%Y-%m-%d-%H%M%S")
     digest = {
         "id": did, "topic": topic["id"], "title": title, "created": NOW.isoformat(),
         "period_from": d_from, "period_to": d_to, "count": len(new),
         "items": [i["id"] for i in new], "markdown": md, "tokens": usage.get("totalTokenCount"),
     }
-    save(DATA / "digests" / topic["id"] / f"{did}.json", digest)
-    idx_path = DATA / "digests" / topic["id"] / "index.json"
-    idx = [d for d in load(idx_path, []) if d["id"] != did]
-    idx.insert(0, {k: digest[k] for k in ("id", "title", "created", "period_from", "period_to", "count")})
-    save(idx_path, idx)
+    if trial:
+        digest["trial"] = True
+    save(digest_path(topic["id"], did), digest)
+    idx.insert(0, {k: digest[k] for k in ("id", "title", "created", "period_from", "period_to", "count", "items", "trial") if k in digest})
+    save(index_path(topic["id"]), idx)
     log(f"  Článek {did}: {title} ({len(new)} videí)")
     return digest
 
@@ -269,7 +303,7 @@ def send_email(topic, digest):
     log(f"  E-mail odeslán na {to}.")
 
 
-def process_topic(cfg, topic, state, force):
+def process_topic(cfg, topic, state, force, trial=False, trial_podcast=False):
     log(f"== Téma {topic['name']}")
     items_path = DATA / "items" / f"{topic['id']}.json"
     items = load(items_path, [])
@@ -321,9 +355,14 @@ def process_topic(cfg, topic, state, force):
     items.sort(key=lambda x: x["published"], reverse=True)
     save(items_path, items[:MAX_ITEMS])
 
+    if trial:
+        digest = make_digest(cfg, topic, items, trial=True)
+        if digest and trial_podcast:
+            build_podcast(cfg, topic, digest)
+        return
     last = state.setdefault("last_digest", {}).get(topic["id"])
     if digest_due(topic, last, force):
-        digest = make_digest(cfg, topic, items, last)
+        digest = make_digest(cfg, topic, items)
         if digest:
             state["last_digest"][topic["id"]] = NOW.isoformat()
             build_podcast(cfg, topic, digest)
@@ -340,6 +379,37 @@ def build_podcast(cfg, topic, digest):
         podcast.make_podcast(cfg, topic, digest)
     except Exception as e:  # noqa: BLE001
         log(f"  ! Podcast se nepodařilo vytvořit: {str(e)[:500]}")
+
+
+def delete(topic, did, what):
+    """Smaže článek (i s podcastem) nebo jen podcast. Plán dalšího článku se nemění."""
+    if what not in DELETE_ACTIONS:
+        sys.exit(f"Neznámý druh mazání: {what}")
+    idx = load_index(topic["id"])
+    entry = next((d for d in idx if d["id"] == did), None)
+    if not entry:
+        sys.exit(f"Článek {did} v tématu {topic['name']} není.")
+    path = digest_path(topic["id"], did)
+    import podcast
+    podcast.delete_episode(topic, did)
+    if what == "podcast":
+        digest = load(path, {})
+        digest.pop("audio", None)
+        save(path, digest)
+        log(f"  Podcast k článku {did} smazán.")
+        return
+    path.unlink(missing_ok=True)
+    save(index_path(topic["id"]), [d for d in idx if d is not entry])
+    if not entry.get("trial"):  # zkušební článek videa neblokoval, není co vracet ani vyřazovat
+        items_path = DATA / "items" / f"{topic['id']}.json"
+        items = load(items_path, [])
+        for it in items:
+            if it["id"] in entry["items"]:
+                it.pop("skip", None)
+                if what == "article":
+                    it["skip"] = True
+        save(items_path, items)
+    log(f"  Článek {did} smazán ({what}).")
 
 
 def podcast_for_latest(cfg, topic):
@@ -360,10 +430,20 @@ def main():
     only = (os.environ.get("TOPIC") or "").strip()
     force = os.environ.get("FORCE_DIGEST", "").lower() == "true"
     podcast_only = os.environ.get("PODCAST_ONLY", "").lower() == "true"
+    trial = os.environ.get("TRIAL", "").lower() == "true"
+    delete_id = (os.environ.get("DELETE_ID") or "").strip()
+    if delete_id:
+        topic = next((t for t in cfg.get("topics", []) if t["id"] == only), None)
+        if not topic:
+            sys.exit(f"Neznámé téma: {only}")
+        delete(topic, delete_id, os.environ.get("DELETE_WHAT", ""))
+        return
     for topic in cfg.get("topics", []):
         if only and topic["id"] != only:
             continue
-        if podcast_only:
+        if trial:
+            process_topic(cfg, topic, state, force=False, trial=True, trial_podcast=podcast_only)
+        elif podcast_only:
             podcast_for_latest(cfg, topic)
         else:
             process_topic(cfg, topic, state, force)
