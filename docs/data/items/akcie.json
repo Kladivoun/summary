@@ -1,5 +1,38 @@
 [
   {
+    "id": "-elvvvnpI1A",
+    "title": "Takhle poznáš firmu, která umí vydělávat",
+    "url": "https://www.youtube.com/watch?v=-elvvvnpI1A",
+    "published": "2026-12-29T16:37:16+00:00",
+    "source": "OK Highlights",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video vysvětluje, jak analyzovat finanční výkazy firem na příkladu společnosti Apple pomocí Yahoo Finance. Ukazuje výpočet hrubé a provozní marže a upozorňuje na důležitost sledování růstu tržeb, nákladů a čistého zisku. Dále autor zve na bezplatný živý trénink pro investory, kde prezentuje vlastní investiční strategii.",
+      "key_points": [
+        "Hrubý zisk se vypočítá jako celkové tržby minus náklady na tržby.",
+        "Hrubá marže Apple činí přibližně 41,77 %.",
+        "Provozní marže (Operating Income) Apple dosahuje téměř 30 %.",
+        "Provozní marže udává, kolik zisku před úroky a zdaněním firma získá z každého dolaru tržeb.",
+        "Důležité je sledovat dlouhodobý růst tržeb, provozních nákladů, zisku před zdaněním a čistého zisku.",
+        "Rostoucí tržby při rychle rostoucích nákladech mohou vést k poklesu ziskovosti.",
+        "Cílem investora je vyhledávat firmy s rostoucími maržemi a silným čistým ziskem."
+      ],
+      "tickers": [
+        {
+          "ticker": "AAPL",
+          "company": "Apple",
+          "view": "pozitivní",
+          "note": "Firma vykazuje silný růst tržeb, hrubého zisku i provozní marže kolem 30 %."
+        }
+      ],
+      "takeaway": "Při investování nesledujte pouze růst tržeb, ale vždy ověřujte vývoj marží a čistého zisku společnosti.",
+      "tokens": 41695
+    },
+    "error": null,
+    "processed": "2026-12-29T17:56:05.286999+00:00"
+  },
+  {
     "id": "Z3lK5xynf0I",
     "title": "Do jakých ETF investovat na celý život?",
     "url": "https://www.youtube.com/watch?v=Z3lK5xynf0I",
@@ -99,6 +132,33 @@
     },
     "error": null,
     "processed": "2026-12-29T13:13:20.576121+00:00"
+  },
+  {
+    "id": "ZFepVVIqX44",
+    "title": "Stát chce 11 250 Kč. Takhle nezaplatíš nic",
+    "url": "https://www.youtube.com/watch?v=ZFepVVIqX44",
+    "published": "2026-12-28T22:21:33+00:00",
+    "source": "OK Highlights",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video vysvětluje, jak funguje zdanění prodeje akcií a jak je možné optimalizovat daňovou povinnost. Ukazuje konkrétní příklad výpočtu základu daně a daňové povinnosti z prodeje cenných papírů. Dále demonstruje strategii realizace ztrát u ztrátových pozic, jako je Palantir, pro snížení daňového základu. Upozorňuje, že nelze libovolně míchat různé druhy příjmů a ztrát, například zisky z akcií a ztráty z kryptoměn. Na závěr zve diváky na bezplatný živý trénink pro investory.",
+      "key_points": [
+        "Příklad výpočtu základu daně z prodeje akcií ČEZ a Tesla s celkovým ziskem 75 000 Kč.",
+        "Limit pro podání daňového přiznání z prodeje cenných papírů je 100 000 Kč za rok.",
+        "Základní daň z příjmů z cenných papírů činí 15 %.",
+        "Daňovou povinnost lze snížit a optimalizovat realizací ztrátových pozic v portfoliu.",
+        "Ztráty z kryptoměn nelze započítat proti ziskům z akcií.",
+        "Příjmy z pronájmu bytů se nesčítají se ziskem z akcií pro daňové účely.",
+        "Pokud nepřesáhnete prodeje 100 000 Kč nebo držíte akcie déle než 3 roky, platí časový test a daň je nulová.",
+        "Pozvánka na bezplatný živý trénink pro investory na prochytreinvestory.cz."
+      ],
+      "tickers": [],
+      "takeaway": "Ztráty z prodeje akcií můžete použít k snížení daňového základu ze zisků jiných akcií, pokud dodržíte zákonné podmínky.",
+      "tokens": 32998
+    },
+    "error": null,
+    "processed": "2026-12-29T17:56:05.286999+00:00"
   },
   {
     "id": "tVwhUz12yGo",
@@ -405,6 +465,40 @@
     "processed": "2026-12-27T22:53:55.115120+00:00"
   },
   {
+    "id": "WCLvs_K93bQ",
+    "title": "TAKTO BYCH INVESTOVAL 100.000 Kč, KDYBYCH ZAČÍNAL V ROCE 2027",
+    "url": "https://www.youtube.com/watch?v=WCLvs_K93bQ",
+    "published": "2026-12-27T16:48:23+00:00",
+    "source": "Ondřej Koběrský",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video rozebírá sedm investičních chyb, kterých se autor v minulosti dopustil a které ho stály miliony korun. Klade důraz na včasný začátek investování, pravidelné nákupy prostřednictvím DCA a výběr kvalitních aktiv, jako jsou globální ETF. Upozorňuje na nebezpečí vysokých poplatků a strachu z propadů na trzích. Autor také sdílí své vlastní portfolio a ukazuje, jak přistupuje k investování v roce 2027.",
+      "key_points": [
+        "Čekání na lepší okamžik nebo propad trhu stojí investory miliony na ušlém zisku.",
+        "Před první investicí je nutné si odpovědět na tři otázky: kdy peníze budu potřebovat, kolik propadů vydržím a proč investuji.",
+        "DCA na steroidech znamená zvyšování pravidelných investic při propadech trhu.",
+        "Historická data ukazují, že americký index S&P 500 je v horizontu 20 let vždy v plusu.",
+        "Poplatky fondům a bankám mohou za 30 let sežrat až 40 % celkového zisku.",
+        "Warren Buffett a Jeff Bezos se shodují, že lidé nechtějí zbohatnout pomalu a chybí jim trpělivost.",
+        "Základem portfolia by měla být pasivní celosvětová ETF s nízkými poplatky.",
+        "Autorovy investice dosahují za 12 let průměrného zhodnocení 19,2 % ročně."
+      ],
+      "tickers": [
+        {
+          "ticker": "BRK-B",
+          "company": "Berkshire Hathaway",
+          "view": "nákup",
+          "note": "Kvalitní firma, kterou je možné nakupovat levně a držet dlouhodobě."
+        }
+      ],
+      "takeaway": "Nečekej na ideální moment, začni investovat pravidelně, vyhni se vysokým poplatkům a drž se kvalitních aktiv.",
+      "tokens": 115207
+    },
+    "error": null,
+    "processed": "2026-12-29T17:56:05.286999+00:00"
+  },
+  {
     "id": "a-k8XeOQDKE",
     "title": "Jak se vám daří v porovnání s českými průměry (finančně)",
     "url": "https://www.youtube.com/watch?v=a-k8XeOQDKE",
@@ -430,6 +524,38 @@
     },
     "error": null,
     "processed": "2026-12-27T22:53:55.115120+00:00"
+  },
+  {
+    "id": "gdXyI7FFhto",
+    "title": "Takhle poznáš, kdy z akcií neplatíš daň",
+    "url": "https://www.youtube.com/watch?v=gdXyI7FFhto",
+    "published": "2026-12-27T14:48:17+00:00",
+    "source": "OK Highlights",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video se zabývá zdaněním zisku z prodeje cenných papírů, zejména akcií a ETF, v České republice. Autor vysvětluje základní daňovou sazbu 15 % a podmínky pro osvobození od daně při splnění časového testu 3 let. Upozorňuje také na pravidla pro výpočet daňového základu, FIFO metodu a povinnost podat daňové přiznání při překročení limitu příjmů 100 000 Kč. Závěrem připomíná specifika derivátů a CFD, na která se časový test nevztahuje.",
+      "key_points": [
+        "Daň ze zisku z cenných papírů činí v ČR 15 % a platí ji daňoví rezidenti.",
+        "Osvobození od daně platí pro akcie a ETF, pokud od nákupu do prodeje uplynuly alespoň 3 roky (časový test).",
+        "Při výpočtu doby se používá metoda FIFO a časový test se počítá zvlášť pro každý nákup.",
+        "Daňové přiznání je nutné podat, pokud celkový objem prodejů za kalendářní rok přesáhne 100 000 Kč.",
+        "Ze ztrát se daň neplatí, ale při překročení limitu příjmů vzniká povinnost podat přiznání.",
+        "Na CFD a deriváty se časový test ani množstevní test nevztahuje, daní se vždy."
+      ],
+      "tickers": [
+        {
+          "ticker": "TSLA",
+          "company": "Tesla",
+          "view": "nákup",
+          "note": "Použito jako příklad pro výpočet daňového základu a časového testu akcií."
+        }
+      ],
+      "takeaway": "Pro osvobození zisku z akcií od daně musíte v ČR držet cenné papíry alespoň 3 roky a hlídat si limit prodejů 100 000 Kč ročně.",
+      "tokens": 30467
+    },
+    "error": null,
+    "processed": "2026-12-29T17:56:05.286999+00:00"
   },
   {
     "id": "ApMH5ob827Y",
@@ -562,6 +688,37 @@
     "processed": "2026-12-27T22:53:55.115120+00:00"
   },
   {
+    "id": "KVoyCvm6Od4",
+    "title": "Podle tohohle čísla poznáš dobrou akcii",
+    "url": "https://www.youtube.com/watch?v=KVoyCvm6Od4",
+    "published": "2026-12-25T17:15:06+00:00",
+    "source": "OK Highlights",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video vysvětluje, jak číst a analyzovat rozvahu (balance sheet) firmy na příkladu společnosti Apple na Yahoo Finance. Ukazuje klíčové položky jako aktiva, závazky a majetek akcionářů (stockholders' equity) a demonstruje výpočet této hodnoty. Dále se věnuje počtu vydaných akcí a vlivu zpětného odkupu akcií (buybacks) na vlastnický podíl akcionářů. Na závěr speaker zve na bezplatný živý trénink pro investory.",
+      "key_points": [
+        "Rozvaha (balance sheet) vyjadřuje aktiva (co podnik vlastní) a závazky (co podnik dluží).",
+        "Majetek akcionářů (Stockholders' Equity) se vypočítá jako celková aktiva mínus celkové závazky.",
+        "Apple v posledních letech snižuje počet vydaných akcií (share issued) prostřednictvím buybacků.",
+        "Zpětný odkup akcií zvyšuje podíl stávajících akcionářů na společnosti.",
+        "Video propaguje živý trénink zaměřený na oceňování akcií na prohytreinvestory.cz."
+      ],
+      "tickers": [
+        {
+          "ticker": "AAPL",
+          "company": "Apple",
+          "view": "pozitivní",
+          "note": "Zpětný odkup akcií zvyšuje hodnotu a podíl stávajících akcionářů."
+        }
+      ],
+      "takeaway": "Rozvaha pomáhá pochopit finanční zdraví firmy a zpětný odkup akcií je pro akcionáře pozitivní krok vedoucí k většímu podílu na společnosti.",
+      "tokens": 24667
+    },
+    "error": null,
+    "processed": "2026-12-29T17:56:05.286999+00:00"
+  },
+  {
     "id": "JbHijeq0OAI",
     "title": "TOP 10 nejvýdělečnějších CZ/SK investorů",
     "url": "https://www.youtube.com/watch?v=JbHijeq0OAI",
@@ -681,6 +838,39 @@
     },
     "error": null,
     "processed": "2026-12-27T22:53:55.115120+00:00"
+  },
+  {
+    "id": "GaxfFcdvW3M",
+    "title": "Takhle poznáš firmu, která ustojí dluhy",
+    "url": "https://www.youtube.com/watch?v=GaxfFcdvW3M",
+    "published": "2026-12-24T20:51:43+00:00",
+    "source": "OK Highlights",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video vysvětluje, jak číst rozvahu firmy (Balance Sheet) na příkladu společnosti Apple na Yahoo Finance. Rozebírá aktiva a závazky, rozdělení na krátkodobé a dlouhodobé položky a konkrétní příklady jako hotovost, pohledávky či zásoby. Ukazuje jednoduchý výpočet poměru běžných aktiv ku krátkodobým závazkům, který pomáhá investorům posoudit finanční zdraví a atraktivitu firmy. Na závěr autor zve na živý trénink pro investory.",
+      "key_points": [
+        "Rozvaha (Balance Sheet) ukazuje finanční sílu byznysu prostřednictvím aktiv a závazků.",
+        "Aktiva se dělí na krátkodobá (aktuální, zlikvidovatelná do jednoho roku) a dlouhodobá.",
+        "Krátkodobá aktiva zahrnují hotovost (cash), krátkodobé investice, pohledávki a zásoby.",
+        "Závazky (liabilities) se rovněž dělí na aktuální (splatné do jednoho roku) a neaktuální.",
+        "Poměr celkových krátkodobých aktiv ku krátkodobým závazkům (Current Assets / Current Liabilities) pomáhá investorům vyhodnotit zdraví firmy.",
+        "Pro Apple vyšel tento poměr v rozboru na hodnotě přibližně 1,07, což je pro investory přijatelný základ.",
+        "Růst hotovosti a krátkodobých aktiv v čase je pro investory pozitivním signálem."
+      ],
+      "tickers": [
+        {
+          "ticker": "AAPL",
+          "company": "Apple",
+          "view": "pozitivní",
+          "note": "Poměr krátkodobých aktiv ku krátkodobým závazkům je nad jedničkou a firma vykazuje stabilní růst."
+        }
+      ],
+      "takeaway": "Sledujte v rozvaze poměr krátkodobých aktiv a závazků nad jedničku a růst hotovosti jako základní ukazatel zdravé firmy.",
+      "tokens": 42592
+    },
+    "error": null,
+    "processed": "2026-12-29T17:56:05.286999+00:00"
   },
   {
     "id": "r4AZVKilB5g",
@@ -963,6 +1153,31 @@
     },
     "error": null,
     "processed": "2026-12-27T22:53:55.115120+00:00"
+  },
+  {
+    "id": "OFQZt0Rrrsw",
+    "title": "Takhle vyděláš, i když ETF 13 let stojí",
+    "url": "https://www.youtube.com/watch?v=OFQZt0Rrrsw",
+    "published": "2026-12-23T13:52:57+00:00",
+    "source": "OK Highlights",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video rozebírá klady a zápory pasivního investování pomocí ETF a ukazuje, jak může aktivní správa portfolia pomoci korigovat jeho nedostatky. Rečník upozorňuje na problém přílišné koncentrace indexů, jako je S&P 500, a riziko tzv. ztracené dekády. Prezentuje vlastní investiční strategii a zve investory na živý trénink, kde vysvětluje konkrétní postupy pro výběr dividendových a růstových firem.",
+      "key_points": [
+        "S&P 500 je silně koncentrovaný – pouhých 7 firem tvoří 25 % indexu.",
+        "Aktivní správa pomáhá zmírnit rizika pasivního investování a korigovat výkyvy.",
+        "Ztracená dekáda představuje období, kdy trhy po mnoho let nerostou (např. 2000–2013).",
+        "Během ztracené dekády ETF investoři téměř nic nevydělali, zatímco aktivní investoři profitovali.",
+        "Strategie pro ztracenou dekádu: snížit podíl ETF, investovat do růstových a dividendových firem.",
+        "Diverzifikace do dluhopisů a individuálních akcií pomáhá hedžovat riziko portfolia."
+      ],
+      "tickers": [],
+      "takeaway": "Pasivní ETF investování je skvělý nástroj, ale má svá rizika, která lze eliminovat učením se aktivní správě a výběrem konkrétních akcií.",
+      "tokens": 28084
+    },
+    "error": null,
+    "processed": "2026-12-29T17:56:05.286999+00:00"
   },
   {
     "id": "uElsZJJZdGk",

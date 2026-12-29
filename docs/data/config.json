@@ -92,14 +92,16 @@
         {
           "type": "youtube",
           "handle": "@OndrejKobersky",
-          "name": "",
-          "enabled": true
+          "name": "Ondřej Koběrský",
+          "enabled": true,
+          "channel_id": "UCpE3t_ebvkXCuhYjM3X5FMw"
         },
         {
           "type": "youtube",
           "handle": "@OKHighlights",
-          "name": "",
-          "enabled": true
+          "name": "OK Highlights",
+          "enabled": true,
+          "channel_id": "UCM2NY81-igMyfSDgH9eAocQ"
         }
       ]
     }
