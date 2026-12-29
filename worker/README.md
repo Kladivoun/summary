@@ -22,7 +22,7 @@ Dokud je `docs/data/auth.json` prázdný, web funguje postaru s tokenem v prohl�
 
 1. V [Cloudflare](https://dash.cloudflare.com/) otevři **Workers & Pages → Create application → GitHub** a vyber repozitář `summary`.
 2. Název musí být přesně `kefa-summary-auth`, kořenový adresář (root directory) `worker`, větev `main`. Pak **Save and Deploy**.
-3. Ve službě otevři **Settings → Variables and Secrets → Add** a přidej tři hodnoty typu **Secret**, nakonec **Deploy**:
+3. Ve službě otevři **Settings → Runtime variables and secrets** (ne podobnou sekci v části **Builds**, ta platí jen při sestavování) a přidej tři hodnoty. U každé zaškrtni **Secret**, jinak zůstane čitelná. Nakonec dej **Deploy**:
 
 | Název | Hodnota |
 | --- | --- |
