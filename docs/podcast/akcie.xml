@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Kefův summarizátor – Akcie</title>
+    <title>Kefův sumarizátor – Akcie</title>
     <link>https://kladivoun.github.io/summary/kefa_summary_index.html#akcie</link>
     <atom:link href="https://kladivoun.github.io/summary/podcast/akcie.xml" rel="self" type="application/rss+xml"/>
     <language>cs</language>
-    <description>Týdenní audio souhrn YouTube kanálů k tématu Akcie. Generuje Kefův summarizátor.</description>
-    <itunes:author>Kefův summarizátor</itunes:author>
-    <itunes:image href="https://kladivoun.github.io/summary/podcast/cover.png"/>
-    <image><url>https://kladivoun.github.io/summary/podcast/cover.png</url><title>Kefův summarizátor – Akcie</title><link>https://kladivoun.github.io/summary/kefa_summary_index.html#akcie</link></image>
+    <description>Týdenní audio souhrn YouTube kanálů k tématu Akcie. Generuje Kefův sumarizátor.</description>
+    <itunes:author>Kefův sumarizátor</itunes:author>
+    <itunes:image href="https://kladivoun.github.io/summary/podcast/cover_v2.png"/>
+    <image><url>https://kladivoun.github.io/summary/podcast/cover_v2.png</url><title>Kefův sumarizátor – Akcie</title><link>https://kladivoun.github.io/summary/kefa_summary_index.html#akcie</link></image>
     <itunes:category text="Business"><itunes:category text="Investing"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
     <item>
-      <title>Kefův summarizátor – Akcie: Předvánoční korekce a výhled na rok 2027</title>
+      <title>Kefův sumarizátor – Akcie: Předvánoční korekce a výhled na rok 2027</title>
       <description>Souhrn videí z YouTube k tématu Akcie. Článek: https://kladivoun.github.io/summary/kefa_summary_index.html#akcie/2026-12-27</description>
       <enclosure url="https://kladivoun.github.io/summary/podcast/audio/akcie-2026-12-27.mp3" length="6523759" type="audio/mpeg"/>
       <guid isPermaLink="false">https://kladivoun.github.io/summary/podcast/audio/akcie-2026-12-27.mp3</guid>

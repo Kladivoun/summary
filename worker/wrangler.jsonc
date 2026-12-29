@@ -1,0 +1,16 @@
+// (c) 2026 KeCl v1.2
+{
+  "name": "kefa-summary-auth",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // hodnoty zadané v administraci Cloudflare se při nasazení nepřepíšou
+  "keep_vars": true,
+  "vars": {
+    "GITHUB_REPO": "kladivoun/summary",
+    "ALLOWED_ORIGIN": "https://kladivoun.github.io"
+  }
+  // V administraci Cloudflare (Settings → Variables and Secrets, typ Secret):
+  // GITHUB_TOKEN, GOOGLE_CLIENT_ID, ALLOWED_EMAIL
+}
