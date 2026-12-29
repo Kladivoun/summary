@@ -1,4 +1,4 @@
-// (c) 2026 KeCl v1.2
+// (c) 2026 KeCl v1.3
 import { test, before, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../src/index.js';
@@ -53,7 +53,7 @@ test('neplatná přihlášení se na GitHub nedostanou', async () => {
     [await jwt({ email_verified: false }), 403],
   ];
   for (const [token, status] of cases)
-    for (const [m, p] of [['GET', '/config'], ['PUT', '/config'], ['POST', '/run']])
+    for (const [m, p] of [['GET', '/config'], ['PUT', '/config'], ['POST', '/run'], ['POST', '/trial'], ['POST', '/delete']])
       assert.equal((await call(token, m, p, m === 'GET' ? undefined : {})).status, status);
   assert.equal(calls.length, 0);
 });
@@ -80,6 +80,18 @@ test('vadné nastavení ani téma neprojde', async () => {
 test('spuštění zpracování', async () => {
   assert.equal((await call(await jwt(), 'POST', '/run', { topic: 'akcie' })).status, 200);
   assert.deepEqual(JSON.parse(calls[0].body), { ref: 'main', inputs: { topic: 'akcie', digest: 'true' } });
+});
+
+test('zkušební článek a mazání', async () => {
+  const t = await jwt();
+  const inputs = async (path, body) => { calls.length = 0; assert.equal((await call(t, 'POST', path, body)).status, 200); return JSON.parse(calls[0].body).inputs; };
+  assert.deepEqual(await inputs('/trial', { topic: 'akcie' }), { topic: 'akcie', trial: 'true', podcast: 'false' });
+  assert.deepEqual(await inputs('/trial', { topic: 'akcie', podcast: true }), { topic: 'akcie', trial: 'true', podcast: 'true' });
+  assert.deepEqual(await inputs('/delete', { topic: 'akcie', id: '2026-12-27', what: 'podcast' }), { topic: 'akcie', delete_id: '2026-12-27', delete_what: 'podcast' });
+  calls.length = 0;
+  for (const body of [{ topic: 'akcie' }, { topic: 'akcie', id: '../x', what: 'article' }, { topic: 'akcie', id: 'a', what: 'all' }])
+    assert.equal((await call(t, 'POST', '/delete', body)).status, 400);
+  assert.equal(calls.length, 0);
 });
 
 test('chybějící hodnota a chyba GitHubu mají srozumitelnou hlášku', async () => {

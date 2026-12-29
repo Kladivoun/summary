@@ -1,4 +1,4 @@
-# (c) 2026 KeCl v1.2
+# (c) 2026 KeCl v1.3
 name: Kefův sumarizátor
 
 on:
@@ -16,9 +16,22 @@ on:
         type: boolean
         default: false
       podcast:
-        description: "Jen vytvořit podcast k poslednímu článku"
+        description: "Jen vytvořit podcast k poslednímu článku (se zkušebním článkem: přidat k němu podcast)"
         type: boolean
         default: false
+      trial:
+        description: "Zkušební článek (neovlivní řádné přehledy)"
+        type: boolean
+        default: false
+      delete_id:
+        description: "Smazat: ID článku (vyžaduje ID tématu)"
+        required: false
+        default: ""
+      delete_what:
+        description: "Co smazat"
+        type: choice
+        options: [article_return, article, podcast]
+        default: article_return
 
 permissions:
   contents: write
@@ -26,6 +39,7 @@ permissions:
 concurrency:
   group: kefa-summary
   cancel-in-progress: false
+  queue: max   # čekající běhy se navzájem neruší (např. dvě mazání po sobě)
 
 jobs:
   run:
@@ -33,6 +47,8 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # nejnovější stav, ne ten z okamžiku zařazení do fronty
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -47,6 +63,9 @@ jobs:
           TOPIC: ${{ inputs.topic }}
           FORCE_DIGEST: ${{ inputs.digest }}
           PODCAST_ONLY: ${{ inputs.podcast }}
+          TRIAL: ${{ inputs.trial }}
+          DELETE_ID: ${{ inputs.delete_id }}
+          DELETE_WHAT: ${{ inputs.delete_what }}
         run: python pipeline/run.py
       - name: Uložení výsledků
         if: always()

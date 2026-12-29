@@ -1,4 +1,4 @@
-# (c) 2026 KeCl v1.2
+# (c) 2026 KeCl v1.3
 """Kefův sumarizátor - audio podcast ze souhrnného článku.
 
 1. Gemini napíše z článku scénář rozhovoru dvou moderátorů (česky).
@@ -6,6 +6,7 @@
 3. Části se spojí a ffmpeg je převede do MP3.
 4. MP3 se uloží do docs/podcast/audio (GitHub Pages ho servíruje jako audio/mpeg)
    a epizoda se přidá do RSS kanálu docs/podcast/<tema>.xml pro aplikaci Podcasty.
+   Zkušební epizoda do RSS nejde, přehraje se jen na webu.
 """
 import base64
 import json
@@ -129,6 +130,20 @@ def to_pcm(raw, mime):
     return raw, int(m.group(1)) if m else 24000
 
 
+def episodes_path(topic):
+    return run.DATA / "podcast" / f"{topic['id']}.json"
+
+
+def delete_episode(topic, did):
+    """Smaže MP3 a epizodu z RSS. Když podcast neexistuje, nic se nestane."""
+    (AUDIO / f"{topic['id']}-{did}.mp3").unlink(missing_ok=True)
+    eps = run.load(episodes_path(topic), [])
+    left = [e for e in eps if e["digest"] != did]
+    if len(left) != len(eps):
+        run.save(episodes_path(topic), left)
+        write_feed(topic, left, site_base()[0])
+
+
 def make_podcast(cfg, topic, digest):
     pc = topic.get("podcast", {})
     if not pc.get("enabled", True):
@@ -156,11 +171,12 @@ def make_podcast(cfg, topic, digest):
     url = f"{base}podcast/audio/{fname}"
     episode = {"id": digest["id"], "title": title, "url": url, "bytes": size, "duration": duration,
                "published": run.NOW.isoformat(), "digest": digest["id"]}
-    eps_path = run.DATA / "podcast" / f"{topic['id']}.json"
-    eps = [e for e in run.load(eps_path, []) if e["id"] != episode["id"]]
-    eps.insert(0, episode)
-    run.save(eps_path, eps)
-    write_feed(topic, eps, base)
+    if not digest.get("trial"):
+        eps_path = episodes_path(topic)
+        eps = [e for e in run.load(eps_path, []) if e["id"] != episode["id"]]
+        eps.insert(0, episode)
+        run.save(eps_path, eps)
+        write_feed(topic, eps, base)
     digest["audio"] = {"url": url, "duration": duration, "title": title, "script": turns}
     run.save(run.DATA / "digests" / topic["id"] / f"{digest['id']}.json", digest)
     run.log(f"  Podcast hotový: {title} ({duration // 60} min {duration % 60} s, {size // 1024} kB)")

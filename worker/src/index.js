@@ -1,11 +1,12 @@
-// (c) 2026 KeCl v1.2
+// (c) 2026 KeCl v1.3
 // Ověří Google přihlášení a teprve pak sáhne tokenem na GitHub.
-// Umí jen tři věci: přečíst nastavení, uložit nastavení, spustit zpracování.
+// Umí jen: přečíst a uložit nastavení, spustit řádný nebo zkušební článek, smazat článek nebo podcast.
 
 const CONFIG_PATH = 'docs/data/config.json';
 const WORKFLOW = 'kefa_summary.yml';
 const BRANCH = 'main';
 const CERTS_URL = 'https://www.googleapis.com/oauth2/v3/certs';
+const DELETE_ACTIONS = ['article_return', 'article', 'podcast'];
 const MAX_BODY = 200_000;
 const SKEW = 60; // tolerance hodin v sekundách
 
@@ -97,7 +98,7 @@ function validConfig(c) {
 
 async function handle(request, env) {
   const route = `${request.method} ${new URL(request.url).pathname}`;
-  if (!['GET /config', 'PUT /config', 'POST /run'].includes(route)) throw new HttpError(404, 'Neznámá adresa.');
+  if (!['GET /config', 'PUT /config', 'POST /run', 'POST /trial', 'POST /delete'].includes(route)) throw new HttpError(404, 'Neznámá adresa.');
   for (const name of ['GITHUB_TOKEN', 'GOOGLE_CLIENT_ID', 'ALLOWED_EMAIL'])
     if (!env[name]?.trim()) throw new HttpError(500, `Ve službě chybí hodnota ${name}.`);
   await requireUser(request, env);
@@ -116,8 +117,15 @@ async function handle(request, env) {
     return { sha: r.content.sha };
   }
   if (!validId(body.topic)) throw new HttpError(400, 'Neplatné téma.');
+  const inputs = { topic: body.topic };
+  if (route === 'POST /run') inputs.digest = 'true';
+  if (route === 'POST /trial') Object.assign(inputs, { trial: 'true', podcast: String(body.podcast === true) });
+  if (route === 'POST /delete') {
+    if (!validId(body.id) || !DELETE_ACTIONS.includes(body.what)) throw new HttpError(400, 'Neplatné mazání.');
+    Object.assign(inputs, { delete_id: body.id, delete_what: body.what });
+  }
   await github(env, `actions/workflows/${WORKFLOW}/dispatches`, {
-    method: 'POST', body: JSON.stringify({ ref: BRANCH, inputs: { topic: body.topic, digest: 'true' } }),
+    method: 'POST', body: JSON.stringify({ ref: BRANCH, inputs }),
   });
   return { ok: true };
 }

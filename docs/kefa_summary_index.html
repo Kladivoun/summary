@@ -151,6 +151,20 @@
   details.item .src { font-weight: 600; }
   .pill { display: inline-block; font-size: 0.75rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); margin-right: 4px; }
   .pill.err { color: #c0392b; border-color: #c0392b; }
+  .pill.trial { color: #9a6700; border-color: #9a6700; }
+  html[data-theme="dark"] .pill.trial { color: #e3b341; border-color: #e3b341; }
+  html[data-theme="dark"] .btn.danger, html[data-theme="dark"] .pill.err { color: #ff8a7a; }
+  .pill.link { color: var(--accent); border-color: var(--accent); }
+  .item a.pill { text-decoration: none; }
+  #digestSelect { max-width: 100%; min-width: 0; }
+  #pendingBox { margin: 10px 0; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 10px; font-size: 0.9rem; }
+  #pendingBox p { margin: 0 0 4px; }
+  dialog { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 20px; width: min(480px, calc(100vw - 24px)); }
+  dialog::backdrop { background: rgba(0,0,0,0.5); }
+  dialog h2 { margin: 0 0 12px; font-size: 1.05rem; }
+  dialog label { display: block; margin: 10px 0; line-height: 1.4; }
+  dialog label .muted { display: block; margin-left: 24px; }
+  dialog .row { justify-content: flex-end; margin-top: 16px; }
   .src-list { list-style: none; padding: 0; margin: 8px 0; }
   .src-list li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); align-items: center; }
   .toast { position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 8px; font-size: 0.9rem; display: none; z-index: 10; }
@@ -202,9 +216,11 @@
       <div class="row" id="digestActions" style="margin-bottom: 8px">
         <button class="btn" id="btnCopyNotebook" type="button" title="Zkopíruje odkazy na videa a článek pro vložení do Gemini Notebooku">📋 Podklady pro Gemini Notebook</button>
         <a class="btn" href="https://notebook.google.com/" target="_blank" rel="noopener">🎧 Otevřít Gemini Notebook</a>
-        <button class="btn" id="btnRunNow" type="button" title="Spustí zpracování na GitHubu a vytvoří nový článek">▶ Vytvořit článek teď</button>
+        <button class="btn" id="btnRunNow" type="button" title="Zkušební nebo řádný článek">▶ Vytvořit článek teď</button>
         <button class="btn" id="btnFeed" type="button" title="Zkopíruje adresu RSS kanálu pro aplikaci Podcasty">🎙 Podcast do aplikace Podcasty</button>
+        <button class="btn danger hidden" id="btnDelete" type="button">🗑 Smazat článek</button>
       </div>
+      <div id="pendingBox" class="hidden" role="status"></div>
       <div id="audioBox" class="audio-box hidden"></div>
       <div class="article" id="article"></div>
     </div>
@@ -252,10 +268,30 @@
     </div>
   </section>
 </main>
+<dialog id="dlgRun" aria-labelledby="dlgRunTitle">
+  <form method="dialog">
+    <h2 id="dlgRunTitle">Vytvořit článek teď</h2>
+    <label><input type="radio" name="kind" value="trial" checked> <strong>Zkušební</strong>
+      <span class="muted">Na vyzkoušení. Videa z něj zůstanou i pro další řádný článek a nejde do e-mailu ani do aplikace Podcasty.</span></label>
+    <label style="margin-left: 24px"><input type="checkbox" id="runPodcast"> i s podcastem (jen k přehrání na webu)</label>
+    <label><input type="radio" name="kind" value="regular"> <strong>Řádný</strong>
+      <span class="muted">Použije videa od posledního řádného článku. Do dalšího už se nedostanou.</span></label>
+    <div class="row"><button class="btn" value="">Zrušit</button><button class="btn primary" value="ok">Vytvořit</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgDelete" aria-labelledby="dlgDeleteTitle">
+  <form method="dialog">
+    <h2 id="dlgDeleteTitle">Smazat článek?</h2>
+    <p id="dlgDeleteText"></p>
+    <label id="returnRow"><input type="checkbox" id="returnVideos" checked> vrátit videa do dalšího článku</label>
+    <div class="row"><button class="btn" value="" autofocus>Zrušit</button><button class="btn danger" value="ok">Smazat</button></div>
+  </form>
+</dialog>
 <div class="toast" id="toast"></div>
 
 <footer class="app-footer">
-  (c) 2026 KeCl v1.2
+  (c) 2026 KeCl v1.3
 </footer>
 
 <script>
@@ -320,7 +356,7 @@
 
 <script>
   // === SUMARIZÁTOR LOGIKA ===================================
-  const APP_VERSION = 'v1.2';
+  const APP_VERSION = 'v1.3';
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const WEEKDAYS = ['', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota', 'neděle'];
@@ -387,6 +423,9 @@
     });
   }
 
+  // Datum a čas vzniku článku, např. „29. 12. 2026 17:48“
+  const when = d => new Date(d.created).toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
   async function openTopic(id, digestId) {
     const t = config.topics.find(x => x.id === id) || config.topics[0];
     if (!t) return;
@@ -394,11 +433,12 @@
     try { digests = await getJSON(`data/digests/${t.id}/index.json`); } catch { digests = []; }
     try { items = await getJSON(`data/items/${t.id}.json`); } catch { items = []; }
     const sel = $('digestSelect'); sel.innerHTML = '';
-    digests.forEach(d => { const o = document.createElement('option'); o.value = d.id; o.textContent = `${d.id} – ${d.title}`; sel.appendChild(o); });
+    digests.forEach(d => { const o = document.createElement('option'); o.value = d.id; o.textContent = `${d.trial ? 'ZKUŠEBNÍ · ' : ''}${when(d)} – ${d.title}`; sel.appendChild(o); });
     const pick = digests.find(d => d.id === digestId) || digests[0];
     if (pick) { sel.value = pick.id; await showDigest(pick.id); }
     else { digest = null; renderAudio(); $('article').innerHTML = '<p class="muted">Zatím tu není žádný článek. Vznikne podle plánu, nebo klikni na „Vytvořit článek teď“.</p>'; $('digestMeta').textContent = scheduleText(t); }
-    renderFilter(); renderItems();
+    $('btnDelete').classList.toggle('hidden', !pick);
+    renderFilter(); renderItems(); renderPending();
   }
 
   function scheduleText(t) {
@@ -410,7 +450,7 @@
 
   async function showDigest(id) {
     digest = await getJSON(`data/digests/${topicId}/${id}.json`);
-    $('digestMeta').textContent = `Období ${digest.period_from} – ${digest.period_to} · ${digest.count} videí · ${scheduleText(config.topics.find(x => x.id === topicId))}`;
+    $('digestMeta').textContent = `${digest.trial ? 'ZKUŠEBNÍ ČLÁNEK · ' : ''}Období ${digest.period_from} – ${digest.period_to} · ${digest.count} videí · ${scheduleText(config.topics.find(x => x.id === topicId))}`;
     $('article').innerHTML = md(digest.markdown);
     renderAudio();
   }
@@ -419,7 +459,8 @@
     const box = $('audioBox');
     if (!digest || !digest.audio) { box.classList.add('hidden'); box.innerHTML = ''; return; }
     const a = digest.audio, min = Math.round((a.duration || 0) / 60);
-    box.innerHTML = `<strong>🎧 ${esc(a.title)}</strong> <span class="muted">${min} min</span><audio controls preload="none" src="${esc(a.url)}"></audio>`;
+    box.innerHTML = `<strong>🎧 ${esc(a.title)}</strong> <span class="muted">${min} min</span><audio controls preload="none" src="${esc(a.url)}"></audio><div class="row" style="margin-top: 6px"><button class="btn danger" id="btnDelAudio" type="button">🗑 Smazat podcast</button></div>`;
+    $('btnDelAudio').addEventListener('click', () => askDelete('podcast'));
     box.classList.remove('hidden');
   }
 
@@ -429,6 +470,14 @@
     const f = $('sourceFilter'); const cur = f.value; f.innerHTML = '<option value="">Všechny kanály</option>';
     [...new Set(items.map(i => i.source))].sort().forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; f.appendChild(o); });
     f.value = cur;
+  }
+
+  // Ve kterých článcích video je, nebo jestli na článek teprve čeká
+  function usage(i) {
+    const inside = digests.filter(d => (d.items || []).includes(i.id));
+    const pills = inside.map(d => `<a class="pill ${d.trial ? 'trial' : 'link'}" href="#${esc(topicId)}/${esc(d.id)}" title="${esc(d.title)}">${d.trial ? 'zkušební' : 'článek'} ${esc(when(d))}</a>`);
+    if (i.status === 'ok' && !inside.some(d => !d.trial)) pills.push(`<span class="pill">${i.skip ? 'vyřazeno' : 'čeká na další článek'}</span>`);
+    return pills.join('');
   }
 
   function renderItems() {
@@ -441,7 +490,7 @@
       const body = i.status === 'ok'
         ? `<p>${esc(s.summary)}</p>${(s.key_points || []).length ? '<ul>' + s.key_points.map(p => `<li>${esc(p)}</li>`).join('') + '</ul>' : ''}${s.takeaway ? `<p><strong>Odnést si:</strong> ${esc(s.takeaway)}</p>` : ''}<p>${tick}</p>`
         : `<p class="muted">Video se nepodařilo zpracovat: ${esc(i.error)}</p>`;
-      return `<details class="item"><summary><span class="src">${esc(i.source)}</span> · ${esc(i.title)} <span class="muted">${esc(i.published.slice(0, 10))}</span>${i.status !== 'ok' ? ' <span class="pill err">chyba</span>' : ''}</summary>${body}<p><a href="${esc(i.url)}" target="_blank" rel="noopener">Přehrát na YouTube</a></p></details>`;
+      return `<details class="item"><summary><span class="src">${esc(i.source)}</span> · ${esc(i.title)} <span class="muted">${esc(i.published.slice(0, 10))}</span>${i.status !== 'ok' ? ' <span class="pill err">chyba</span>' : ''} ${usage(i)}</summary>${body}<p><a href="${esc(i.url)}" target="_blank" rel="noopener">Přehrát na YouTube</a></p></details>`;
     }).join('');
   }
 
@@ -573,19 +622,103 @@
     if (auth) return service('/config', 'PUT', { config: cfg, sha });
     return gh(`contents/${CONFIG_PATH}`, { method: 'PUT', body: JSON.stringify({ message: 'Nastavení: úprava z appky', content: b64enc(JSON.stringify(cfg, null, 2) + '\n'), sha }) });
   }
-  async function runNow(topic) {
-    if (auth) return service('/run', 'POST', { topic });
-    return gh(`actions/workflows/${WORKFLOW}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { topic, digest: 'true' } }) });
+  // Povely pro zpracování: 'run' (řádný článek), 'trial' (zkušební), 'delete'
+  async function command(name, body) {
+    if (auth) return service('/' + name, 'POST', body);
+    const inputs = { topic: body.topic };
+    if (name === 'run') inputs.digest = 'true';
+    if (name === 'trial') { inputs.trial = 'true'; inputs.podcast = String(!!body.podcast); }
+    if (name === 'delete') { inputs.delete_id = body.id; inputs.delete_what = body.what; }
+    return gh(`actions/workflows/${WORKFLOW}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs }) });
   }
 
-  $('btnRunNow').addEventListener('click', async () => {
-    const btn = $('btnRunNow'); btn.disabled = true;
+  // --- Rozpracované povely: web čeká, až se výsledek objeví v datech ---
+  const PENDING = 'summ_pending', PENDING_MAX = 60 * 60000;
+  const PENDING_TEXT = { run: 'Vytvářím řádný článek', trial: 'Vytvářím zkušební článek', article: 'Mažu článek', podcast: 'Mažu podcast' };
+  let pending = [], polling = false;
+  try { pending = JSON.parse(localStorage.getItem(PENDING)) || []; } catch { /* poškozený záznam */ }
+
+  function setPending(list) {
+    pending = list; localStorage.setItem(PENDING, JSON.stringify(list)); renderPending();
+  }
+  function renderPending() {
+    const mine = pending.filter(p => p.topic === topicId), box = $('pendingBox');
+    box.classList.toggle('hidden', !mine.length);
+    box.innerHTML = mine.map(p => `<p>⏳ ${PENDING_TEXT[p.kind]}${p.label ? ' ' + esc(p.label) : ''}…</p>`).join('')
+      + `<span class="muted">Stránka se obnoví sama. Mazání trvá pár minut, článek obvykle do 15 minut, s podcastem déle. <a href="https://github.com/${esc(repoName())}/actions" target="_blank" rel="noopener">Průběh na GitHubu</a></span>`;
+    const busy = digest && mine.some(p => p.id === digest.id);
+    $('btnDelete').disabled = !!busy;
+    if ($('btnDelAudio')) $('btnDelAudio').disabled = !!busy;
+  }
+  async function isDone(p) {
+    if (p.kind === 'podcast') return !(await getJSON(`data/digests/${p.topic}/${p.id}.json`)).audio;
+    const idx = await getJSON(`data/digests/${p.topic}/index.json`);
+    if (p.kind === 'article') return !idx.some(d => d.id === p.id);
+    return idx.find(d => !p.known.includes(d.id) && !!d.trial === (p.kind === 'trial'));
+  }
+  async function pollPending() {
+    if (polling || !pending.length || document.hidden) return;
+    polling = true;
     try {
-      await runNow(topicId);
-      toast('Spuštěno. Článek bude hotový obvykle do 15 minut.');
+      for (const p of [...pending]) {
+        let done = false;
+        try { done = await isDone(p); } catch { /* zkusí se příště */ }
+        const late = Date.now() - p.at > PENDING_MAX;
+        if (!done && !late) continue;
+        setPending(pending.filter(x => x.at !== p.at));
+        if (!done) { toast('Výsledek se neobjevil ani po hodině. Podívej se na průběh na GitHubu.'); continue; }
+        toast({ run: 'Článek je hotový.', trial: 'Zkušební článek je hotový.', article: 'Článek je smazaný.', podcast: 'Podcast je smazaný.' }[p.kind]);
+        if (p.topic !== topicId) continue;
+        // nový článek se rovnou otevře, jinak zůstane vybraný ten současný
+        const goal = done.id || (digest && digest.id !== p.id || p.kind === 'podcast' ? digest?.id : '');
+        const hash = goal ? `${topicId}/${goal}` : topicId;
+        history.replaceState(null, '', '#' + hash);
+        await openTopic(topicId, goal);
+      }
+    } finally { polling = false; }
+  }
+  setInterval(pollPending, 20000);
+  document.addEventListener('visibilitychange', pollPending);
+
+  async function send(name, body, entry) {
+    try {
+      await command(name, body);
+      setPending([...pending, { topic: body.topic, at: Date.now(), ...entry }]);
     } catch (e) { toast(e.message); if (e instanceof LoginError) showSettings(true); }
-    finally { btn.disabled = false; }
+  }
+  // Otevře dialog a vrátí true, když uživatel potvrdil
+  function confirmDialog(dlg) {
+    return new Promise(ok => {
+      dlg.returnValue = '';
+      dlg.addEventListener('close', () => ok(dlg.returnValue === 'ok'), { once: true });
+      dlg.showModal();
+    });
+  }
+
+  $('dlgRun').addEventListener('change', () => {
+    $('runPodcast').disabled = document.querySelector('[name=kind]:checked').value !== 'trial';
   });
+  $('btnRunNow').addEventListener('click', async () => {
+    const topic = topicId, known = digests.map(d => d.id);
+    if (!await confirmDialog($('dlgRun'))) return;
+    const kind = document.querySelector('[name=kind]:checked').value === 'trial' ? 'trial' : 'run';
+    await send(kind, kind === 'trial' ? { topic, podcast: $('runPodcast').checked } : { topic }, { kind, known });
+  });
+
+  async function askDelete(kind) {
+    if (!digest) return;
+    const topic = topicId, d = digest, article = kind === 'article';
+    $('dlgDeleteTitle').textContent = article ? 'Smazat článek?' : 'Smazat podcast?';
+    $('dlgDeleteText').textContent = `${article ? d.title : d.audio.title} (${when(d)}).`
+      + (article && d.audio ? ' Smaže se i jeho podcast.' : '') + (article ? '' : ' Článek zůstane.')
+      + (d.audio && !d.trial ? ' Epizoda zmizí i z RSS kanálu, ale staženou kopii v telefonu je potřeba smazat ručně.' : '');
+    $('returnRow').classList.toggle('hidden', !article || !!d.trial);
+    $('returnVideos').checked = true;
+    if (!await confirmDialog($('dlgDelete'))) return;
+    const what = !article ? 'podcast' : d.trial || $('returnVideos').checked ? 'article_return' : 'article';
+    await send('delete', { topic, id: d.id, what }, { kind, id: d.id, label: `z ${when(d)}` });
+  }
+  $('btnDelete').addEventListener('click', () => askDelete('article'));
 
   // --- Nastavení ---
   function slug(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'tema'; }
