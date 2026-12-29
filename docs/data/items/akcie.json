@@ -1,5 +1,233 @@
 [
   {
+    "id": "Z3lK5xynf0I",
+    "title": "Do jakých ETF investovat na celý život?",
+    "url": "https://www.youtube.com/watch?v=Z3lK5xynf0I",
+    "published": "2026-12-29T13:00:28+00:00",
+    "source": "Daniel Kostelecký",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video rozebírá výběr tří ETF, která podle autora stačí na celý život – na růst, dividendy a zajištění stability v podobě dluhopisů. Vysvětluje, jaké ETF vybrat pro růstové portfolio (např. VGLA nebo CSPX), jak fungují dividendová ETF (např. SCHD) a proč jsou důležité i krátkodobé dluhopisy (např. IBTA). Ukazuje také, jak portfolio postupně přizpůsobovat během života podle blížících se cílů a jaké jsou poplatky a daňové úskalí u různých brokerů.",
+      "key_points": [
+        "Na celý život stačí 3 ETF: růstové (motor), dividendové a dluhopisové (klid).",
+        "Růstové ETF VGLA pokrývá přes 7 000 firem po celém světě s nízkým poplatkem 0,07 % p.a.",
+        "Alternativou pro americké akcie je S&P 500 ETF (CSPX), které má historicky vysokou výkonnost.",
+        "Dividendové ETF SCHD (Schwab U.S. Dividend Equity ETF) se zaměřuje na stabilní americké firmy vyplácející dividendy.",
+        "Dluhopisové ETF IBTA (iShares USD Treasury Bond 1-3yr) slouží jako bezpečnější složka před splněním cílů.",
+        "Během života se mění poměr mezi aktivy: v mladším věku převažují akcie, před cílem se přidávají dluhopisy.",
+        "Pozor na americká ETF z pohledu evropské regulace (PRIIPs) – nelze je koupit u některých evropských brokerů, jako jsou XTB nebo Trading 212, ale lze je najít u tuzemských brokerů jako Patria.",
+        "U amerických aktiv hrozí americká dědická daň při úmrtí investora nad 60 000 USD."
+      ],
+      "tickers": [
+        {
+          "ticker": "SCHD",
+          "company": "Schwab U.S. Dividend Equity ETF",
+          "view": "pozitivní",
+          "note": "Vhodné dividendové ETF pro pasivní příjem a stabilní dividendy."
+        }
+      ],
+      "takeaway": "Pro úspěšné dlouhodobé investování stačí kombinovat tři hlavní ETF (růstové, dividendové a dluhopisové) a jejich podíl měnit podle toho, kdy budeme peníze potřebovat.",
+      "tokens": 91922
+    },
+    "error": null,
+    "processed": "2026-12-29T13:13:20.576121+00:00"
+  },
+  {
+    "id": "Kvo_JaGal1U",
+    "title": "Tohle jsou nejhorší akcie roku 2026!? | Bulios LIVE #69",
+    "url": "https://www.youtube.com/watch?v=Kvo_JaGal1U",
+    "published": "2026-12-29T12:14:43+00:00",
+    "source": "Bulios",
+    "status": "error",
+    "attempts": 3,
+    "error": "Video není veřejně dostupné (členské, soukromé nebo živý přenos).",
+    "processed": "2026-12-29T13:13:20.576121+00:00"
+  },
+  {
+    "id": "ZNY7lA6Aq5w",
+    "title": "Proč tohle všichni přehlíží?! | Analýza $INTC | Bulios",
+    "url": "https://www.youtube.com/watch?v=ZNY7lA6Aq5w",
+    "published": "2026-12-29T11:46:26+00:00",
+    "source": "Bulios",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video se zabývá hloubkovou finanční a technickou analýzou společnosti Intel. Ukazuje, že akcie Intelu od června výrazně klesly, a to až o 60 % od svého historického maxima. Analýza upozorňuje na slabší marže, problémy s free cash flow a vysoké dluhy spojené s budováním foundry divize. Přestože poptávka po serverech a procesorech roste, Intel čelí silné konkurenci ze strany AMD a TSMC a analytici zůstávají vůči jeho budoucímu růstu obezřetní.",
+      "key_points": [
+        "Intel se obchoduje pod 60 USD za akcii, což představuje pokles o 60 % od historického maxima.",
+        "Tržby za posledních 12 měsíců dosáhly téměř 60 miliard dolarů při tržní kapitalizaci kolem 333 miliard dolarů.",
+        "Intel má nejnižší hrubou a provozní marži v porovnání s konkurencí jako Broadcom, AMD, TSMC nebo IBM.",
+        "Divize foundry (slévárenské podnikání) zatěžuje krátkodobé cash flow a vyžaduje obrovské investice bez okamžité návratnosti.",
+        "Intel v posledních letech snížil nebo zcela zrušil dividendu za fiskální rok 2025.",
+        "Analytici Wall Street mají na Intel rozporuplné názory, cílové ceny se pohybují v průměru kolem 105 až 110 USD, ale aktuální ocenění a fundamenty jsou pro investory spíše varováním."
+      ],
+      "tickers": [
+        {
+          "ticker": "INTC",
+          "company": "Intel",
+          "view": "negativní",
+          "note": "Akcie Intelu zažívají výrazný propad, čelí slabým maržím a nejistotě v oblasti foundry divize."
+        },
+        {
+          "ticker": "AMD",
+          "company": "Advanced Micro Devices",
+          "view": "pozitivní",
+          "note": "AMD úspěšně získává podíl na trhu serverů a procesorů s architekturou x86."
+        },
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA",
+          "view": "pozitivní",
+          "note": "NVIDIA dominující v AI čipech těží ze spolupráce s TSMC."
+        },
+        {
+          "ticker": "TSM",
+          "company": "Taiwan Semiconductor Manufacturing",
+          "view": "pozitivní",
+          "note": "TSMC dosahuje vysokých marží a drží si vůdčí pozici ve výrobě nejpokročilejších čipů."
+        },
+        {
+          "ticker": "AAPL",
+          "company": "Apple",
+          "view": "neutrální",
+          "note": "Apple má předběžné dohody s Intelem, ale hlavní zakázky na čipy směřují k TSMC."
+        }
+      ],
+      "takeaway": "Intel prochází náročným obdobím s vysokými investicemi do slévárenství a slabými maržemi, což z něj činí rizikovou investici navzdory historicky nízkým cenám.",
+      "tokens": 153427
+    },
+    "error": null,
+    "processed": "2026-12-29T13:13:20.576121+00:00"
+  },
+  {
+    "id": "tVwhUz12yGo",
+    "title": "MOJE NÁKUPY NA KONEC ROKU 2026 | ETF PX, MSCI WORLD A INDIE",
+    "url": "https://www.youtube.com/watch?v=tVwhUz12yGo",
+    "published": "2026-12-28T19:00:08+00:00",
+    "source": "Hobby investor",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video shrnuje investiční situaci a novinky na trzích ke konci roku 2026. Autor rozebírá index strachu a chamtivosti, kurz české koruny vůči dolaru a výkonnost světových i pražských indexů. Dále se věnuje daňovým úlevám díky DIP, výhledu velkých technologických společností a přehledu vlastního portfolia na platformě eToro.",
+      "key_points": [
+        "Index strachu a chamtivosti se na konci roku 2026 pohybuje v neutrální oblasti kolem 51 bodů.",
+        "Kurz české koruny vůči dolaru je na hodnotě 22,92 CZK/USD, koruna za rok 2026 oslabila.",
+        "Pražská burza (PX) roste mírně o 0,5 %, hlavní tituly rostou jen minimálně.",
+        "Článek o DIPu ukazuje návod na snížení daní a úsporu až 7 200 Kč ročně při vkladu 48 000 Kč.",
+        "Technologické společnosti a umělá inteligence zažívají na Wall Street turbulentní rok.",
+        "Americký kongres schválil zpřísnění exportu čipů do Číny, což dopadá i na ASML.",
+        "Bill Ackman varuje před Wall Street a doporučuje opatrnost u velkých technologických firem.",
+        "Autor rozebírá své portfolio na eToro, které obsahuje akcie v zisku i ztrátě a sází na dividendy."
+      ],
+      "tickers": [
+        {
+          "ticker": "NVDA",
+          "company": "Nvidia",
+          "view": "neutrální",
+          "note": "Technologický lídr v oblasti AI, jehož akcie mohou klesat při nižší poptávce."
+        },
+        {
+          "ticker": "TSLA",
+          "company": "Tesla",
+          "view": "neutrální",
+          "note": "Potenciál poklesu 25-35 % dle analýzy Wall Street."
+        },
+        {
+          "ticker": "MSFT",
+          "company": "Microsoft",
+          "view": "neutrální",
+          "note": "Přechod investorů spíše do call opcí, riziko poklesu."
+        },
+        {
+          "ticker": "AMZN",
+          "company": "Amazon",
+          "view": "neutrální",
+          "note": "Potenciál poklesu 15-25 %, sledováno autorem."
+        },
+        {
+          "ticker": "META",
+          "company": "Meta Platforms",
+          "view": "neutrální",
+          "note": "Snížení expozice a riziko poklesu o 20-30 %."
+        },
+        {
+          "ticker": "AAPL",
+          "company": "Apple",
+          "view": "neutrální",
+          "note": "Sledována cena akcie, autor zvažuje nákup při poklesu."
+        },
+        {
+          "ticker": "NFLX",
+          "company": "Netflix",
+          "view": "neutrální",
+          "note": "Snížení expozice na 3,5 %, opatrnost na trhu."
+        },
+        {
+          "ticker": "UBER",
+          "company": "Uber",
+          "view": "neutrální",
+          "note": "Velký podíl mimo Pershing Square, opatrnost."
+        },
+        {
+          "ticker": "GOOGL",
+          "company": "Alphabet",
+          "view": "neutrální",
+          "note": "Sledován růst AI infrastruktury a TPU systémů."
+        },
+        {
+          "ticker": "BABA",
+          "company": "Alibaba",
+          "view": "nákup",
+          "note": "Autor zvažuje nákup přes riziko čínských akcií kvůli dividendám."
+        }
+      ],
+      "takeaway": "Investování vyžaduje vlastní odpovědnost a sledování fundamentálních faktů, přičemž trhy na konci roku 2026 přinášejí řadu rizik i příležitostí v oblasti AI a dividendových akcií.",
+      "tokens": 172136
+    },
+    "error": null,
+    "processed": "2026-12-29T13:13:20.576121+00:00"
+  },
+  {
+    "id": "6XErLGIHlO0",
+    "title": "CO ČEKÁ SOFI V ROCE 2027?",
+    "url": "https://www.youtube.com/watch?v=6XErLGIHlO0",
+    "published": "2026-12-28T15:30:38+00:00",
+    "source": "Obyčejný investor",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video rozebírá finanční situaci a výhled společnosti SoFi Technologies. Společnost čelí poklesu akcií o 55 % od letošního maxima, ale CEO Anthony Noto vyjadřuje optimismus ohledně budoucího růstu. Video pomocí DCF modelu vyhodnocuje, že akcie jsou silně podhodnocené. Diskutuje se také o růstu tržeb, zisku, expanzi mimo USA a monetizaci prémiového členství SoFi Plus.",
+      "key_points": [
+        "Akcie SoFi klesly o 55 % od letošního maxima a pohybují se kolem 13,36 USD.",
+        "CEO Anthony Noto očekává pro rok 2027 zisk na akcii 0,90 USD a růst tržeb o 44 %.",
+        "Společnost plánuje financovat svůj růst z vlastního kapitálu bez nutnosti dalšího ředění akcionářů.",
+        "Počet členů SoFi Plus by měl do konce roku 2027 dosáhnout 1 milionu.",
+        "V roce 2027 se chystá zahraniční expanze, zejména v Latinské Americe.",
+        "Podle DCF modelu v optimálním scénáři vychází férová hodnota akcie na 22 USD, což značí velký nákupní potenciál.",
+        "Analytici Wall Street očekávají nárůst ceny akcií o 46 % na 19,55 USD."
+      ],
+      "tickers": [
+        {
+          "ticker": "SOFI",
+          "company": "SoFi Technologies",
+          "view": "nákup",
+          "note": "Akcie jsou silně podhodnocené, férová hodnota dle modelu dosahuje až 22 USD."
+        },
+        {
+          "ticker": "MELI",
+          "company": "MercadoLibre",
+          "view": "pozitivní",
+          "note": "Společnost má v Latinské Americe velký růstový potenciál."
+        }
+      ],
+      "takeaway": "SoFi Technologies nabízí díky silnému růstu zisku a podhodnocené ceně akcií atraktivní příležitost k nákupu.",
+      "tokens": 58360
+    },
+    "error": null,
+    "processed": "2026-12-29T13:13:20.576121+00:00"
+  },
+  {
     "id": "Re54fddLq4U",
     "title": "Poslední šance na růst?! | Bulios LIVE #68",
     "url": "https://www.youtube.com/watch?v=Re54fddLq4U",
