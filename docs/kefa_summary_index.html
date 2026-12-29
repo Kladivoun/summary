@@ -156,7 +156,10 @@
   html[data-theme="dark"] .btn.danger, html[data-theme="dark"] .pill.err { color: #ff8a7a; }
   .pill.link { color: var(--accent); border-color: var(--accent); }
   .item a.pill { text-decoration: none; }
-  #digestSelect { max-width: 100%; min-width: 0; }
+  /* Dlouhý název ve výběru se zkrátí, nesmí roztáhnout stránku */
+  #digestSelect { width: 100%; min-width: 0; text-overflow: ellipsis; margin-bottom: 14px; }
+  #digestTitle { margin: 0 0 8px; padding-left: 14px; border-left: 5px solid var(--accent); font-size: 1.7rem; line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; }
+  .article { overflow-wrap: break-word; }
   #pendingBox { margin: 10px 0; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 10px; font-size: 0.9rem; }
   #pendingBox p { margin: 0 0 4px; }
   dialog { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 20px; width: min(480px, calc(100vw - 24px)); }
@@ -176,6 +179,7 @@
     main { padding: 12px; }
     .card { padding: 12px 14px; }
     #btnSettings { padding: 6px 10px; }
+    #digestTitle { font-size: 1.4rem; padding-left: 10px; }
   }
 </style>
 </head>
@@ -206,12 +210,8 @@
   <!-- POHLED: TÉMA -->
   <section id="viewTopic">
     <div class="card">
-      <div class="row" style="justify-content: space-between">
-        <h2 style="margin:0">Souhrnný článek</h2>
-        <div class="row">
-          <select id="digestSelect" aria-label="Vybrat článek"></select>
-        </div>
-      </div>
+      <select id="digestSelect" aria-label="Vybrat článek"></select>
+      <h2 id="digestTitle"></h2>
       <p class="muted" id="digestMeta"></p>
       <div class="row" id="digestActions" style="margin-bottom: 8px">
         <button class="btn" id="btnCopyNotebook" type="button" title="Zkopíruje odkazy na videa a článek pro vložení do Gemini Notebooku">📋 Podklady pro Gemini Notebook</button>
@@ -219,6 +219,7 @@
         <button class="btn" id="btnRunNow" type="button" title="Zkušební nebo řádný článek">▶ Vytvořit článek teď</button>
         <button class="btn" id="btnFeed" type="button" title="Zkopíruje adresu RSS kanálu pro aplikaci Podcasty">🎙 Podcast do aplikace Podcasty</button>
         <button class="btn danger hidden" id="btnDelete" type="button">🗑 Smazat článek</button>
+        <button class="btn hidden" id="btnMakeAudio" type="button">🎧 Vytvořit podcast</button>
       </div>
       <div id="pendingBox" class="hidden" role="status"></div>
       <div id="audioBox" class="audio-box hidden"></div>
@@ -291,7 +292,7 @@
 <div class="toast" id="toast"></div>
 
 <footer class="app-footer">
-  (c) 2026 KeCl v1.3
+  (c) 2026 KeCl v1.4
 </footer>
 
 <script>
@@ -356,7 +357,7 @@
 
 <script>
   // === SUMARIZÁTOR LOGIKA ===================================
-  const APP_VERSION = 'v1.3';
+  const APP_VERSION = 'v1.4';
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const WEEKDAYS = ['', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota', 'neděle'];
@@ -436,7 +437,8 @@
     digests.forEach(d => { const o = document.createElement('option'); o.value = d.id; o.textContent = `${d.trial ? 'ZKUŠEBNÍ · ' : ''}${when(d)} – ${d.title}`; sel.appendChild(o); });
     const pick = digests.find(d => d.id === digestId) || digests[0];
     if (pick) { sel.value = pick.id; await showDigest(pick.id); }
-    else { digest = null; renderAudio(); $('article').innerHTML = '<p class="muted">Zatím tu není žádný článek. Vznikne podle plánu, nebo klikni na „Vytvořit článek teď“.</p>'; $('digestMeta').textContent = scheduleText(t); }
+    else { digest = null; $('digestTitle').textContent = 'Souhrnný článek'; renderAudio(); $('article').innerHTML = '<p class="muted">Zatím tu není žádný článek. Vznikne podle plánu, nebo klikni na „Vytvořit článek teď“.</p>'; $('digestMeta').textContent = scheduleText(t); }
+    sel.classList.toggle('hidden', !digests.length);
     $('btnDelete').classList.toggle('hidden', !pick);
     renderFilter(); renderItems(); renderPending();
   }
@@ -451,12 +453,19 @@
   async function showDigest(id) {
     digest = await getJSON(`data/digests/${topicId}/${id}.json`);
     $('digestMeta').textContent = `${digest.trial ? 'ZKUŠEBNÍ ČLÁNEK · ' : ''}Období ${digest.period_from} – ${digest.period_to} · ${digest.count} videí · ${scheduleText(config.topics.find(x => x.id === topicId))}`;
-    $('article').innerHTML = md(digest.markdown);
+    // název je zvýrazněný nahoře, v textu by byl podruhé
+    $('digestTitle').textContent = digest.title;
+    $('article').innerHTML = md(digest.markdown.replace(/^\s*# .*\n?/, ''));
     renderAudio();
   }
 
   function renderAudio() {
     const box = $('audioBox');
+    $('btnMakeAudio').classList.toggle('hidden', !digest || !!digest.audio);
+    if (digest && !digest.audio && digest.audio_error) {
+      box.innerHTML = `⚠️ Podcast se nepodařilo vytvořit. ${esc(digest.audio_error.text)}`;
+      box.classList.remove('hidden'); return;
+    }
     if (!digest || !digest.audio) { box.classList.add('hidden'); box.innerHTML = ''; return; }
     const a = digest.audio, min = Math.round((a.duration || 0) / 60);
     box.innerHTML = `<strong>🎧 ${esc(a.title)}</strong> <span class="muted">${min} min</span><audio controls preload="none" src="${esc(a.url)}"></audio><div class="row" style="margin-top: 6px"><button class="btn danger" id="btnDelAudio" type="button">🗑 Smazat podcast</button></div>`;
@@ -622,19 +631,20 @@
     if (auth) return service('/config', 'PUT', { config: cfg, sha });
     return gh(`contents/${CONFIG_PATH}`, { method: 'PUT', body: JSON.stringify({ message: 'Nastavení: úprava z appky', content: b64enc(JSON.stringify(cfg, null, 2) + '\n'), sha }) });
   }
-  // Povely pro zpracování: 'run' (řádný článek), 'trial' (zkušební), 'delete'
+  // Povely pro zpracování: 'run' (řádný článek), 'trial' (zkušební), 'podcast' (k hotovému článku), 'delete'
   async function command(name, body) {
     if (auth) return service('/' + name, 'POST', body);
     const inputs = { topic: body.topic };
     if (name === 'run') inputs.digest = 'true';
     if (name === 'trial') { inputs.trial = 'true'; inputs.podcast = String(!!body.podcast); }
+    if (name === 'podcast') { inputs.podcast = 'true'; inputs.article_id = body.id; }
     if (name === 'delete') { inputs.delete_id = body.id; inputs.delete_what = body.what; }
     return gh(`actions/workflows/${WORKFLOW}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs }) });
   }
 
   // --- Rozpracované povely: web čeká, až se výsledek objeví v datech ---
   const PENDING = 'summ_pending', PENDING_MAX = 60 * 60000;
-  const PENDING_TEXT = { run: 'Vytvářím řádný článek', trial: 'Vytvářím zkušební článek', article: 'Mažu článek', podcast: 'Mažu podcast' };
+  const PENDING_TEXT = { run: 'Vytvářím řádný článek', trial: 'Vytvářím zkušební článek', article: 'Mažu článek', podcast: 'Mažu podcast', make: 'Vytvářím podcast' };
   let pending = [], polling = false;
   try { pending = JSON.parse(localStorage.getItem(PENDING)) || []; } catch { /* poškozený záznam */ }
 
@@ -647,11 +657,15 @@
     box.innerHTML = mine.map(p => `<p>⏳ ${PENDING_TEXT[p.kind]}${p.label ? ' ' + esc(p.label) : ''}…</p>`).join('')
       + `<span class="muted">Stránka se obnoví sama. Mazání trvá pár minut, článek obvykle do 15 minut, s podcastem déle. <a href="https://github.com/${esc(repoName())}/actions" target="_blank" rel="noopener">Průběh na GitHubu</a></span>`;
     const busy = digest && mine.some(p => p.id === digest.id);
-    $('btnDelete').disabled = !!busy;
+    $('btnDelete').disabled = $('btnMakeAudio').disabled = !!busy;
     if ($('btnDelAudio')) $('btnDelAudio').disabled = !!busy;
   }
   async function isDone(p) {
     if (p.kind === 'podcast') return !(await getJSON(`data/digests/${p.topic}/${p.id}.json`)).audio;
+    if (p.kind === 'make') {
+      const d = await getJSON(`data/digests/${p.topic}/${p.id}.json`), err = d.audio_error;
+      return d.audio ? true : err && err.at !== p.lastError ? { failed: true } : false;
+    }
     const idx = await getJSON(`data/digests/${p.topic}/index.json`);
     if (p.kind === 'article') return !idx.some(d => d.id === p.id);
     return idx.find(d => !p.known.includes(d.id) && !!d.trial === (p.kind === 'trial'));
@@ -667,10 +681,10 @@
         if (!done && !late) continue;
         setPending(pending.filter(x => x.at !== p.at));
         if (!done) { toast('Výsledek se neobjevil ani po hodině. Podívej se na průběh na GitHubu.'); continue; }
-        toast({ run: 'Článek je hotový.', trial: 'Zkušební článek je hotový.', article: 'Článek je smazaný.', podcast: 'Podcast je smazaný.' }[p.kind]);
+        toast(done.failed ? 'Podcast se nepodařilo vytvořit.' : { make: 'Podcast je hotový.', run: 'Článek je hotový.', trial: 'Zkušební článek je hotový.', article: 'Článek je smazaný.', podcast: 'Podcast je smazaný.' }[p.kind]);
         if (p.topic !== topicId) continue;
         // nový článek se rovnou otevře, jinak zůstane vybraný ten současný
-        const goal = done.id || (digest && digest.id !== p.id || p.kind === 'podcast' ? digest?.id : '');
+        const goal = done.id || (digest && digest.id !== p.id || p.kind === 'podcast' || p.kind === 'make' ? digest?.id : '');
         const hash = goal ? `${topicId}/${goal}` : topicId;
         history.replaceState(null, '', '#' + hash);
         await openTopic(topicId, goal);
@@ -719,6 +733,12 @@
     await send('delete', { topic, id: d.id, what }, { kind, id: d.id, label: `z ${when(d)}` });
   }
   $('btnDelete').addEventListener('click', () => askDelete('article'));
+  $('btnMakeAudio').addEventListener('click', () => {
+    if (!digest) return;
+    $('btnMakeAudio').disabled = true;
+    send('podcast', { topic: topicId, id: digest.id }, { kind: 'make', id: digest.id, label: `k článku z ${when(digest)}`, lastError: digest.audio_error?.at })
+      .finally(renderPending);
+  });
 
   // --- Nastavení ---
   function slug(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'tema'; }

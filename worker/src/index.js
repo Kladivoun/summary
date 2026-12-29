@@ -1,6 +1,6 @@
-// (c) 2026 KeCl v1.3
+// (c) 2026 KeCl v1.4
 // Ověří Google přihlášení a teprve pak sáhne tokenem na GitHub.
-// Umí jen: přečíst a uložit nastavení, spustit řádný nebo zkušební článek, smazat článek nebo podcast.
+// Umí jen: přečíst a uložit nastavení, spustit řádný nebo zkušební článek, vytvořit podcast k článku, smazat článek nebo podcast.
 
 const CONFIG_PATH = 'docs/data/config.json';
 const WORKFLOW = 'kefa_summary.yml';
@@ -98,7 +98,7 @@ function validConfig(c) {
 
 async function handle(request, env) {
   const route = `${request.method} ${new URL(request.url).pathname}`;
-  if (!['GET /config', 'PUT /config', 'POST /run', 'POST /trial', 'POST /delete'].includes(route)) throw new HttpError(404, 'Neznámá adresa.');
+  if (!['GET /config', 'PUT /config', 'POST /run', 'POST /trial', 'POST /podcast', 'POST /delete'].includes(route)) throw new HttpError(404, 'Neznámá adresa.');
   for (const name of ['GITHUB_TOKEN', 'GOOGLE_CLIENT_ID', 'ALLOWED_EMAIL'])
     if (!env[name]?.trim()) throw new HttpError(500, `Ve službě chybí hodnota ${name}.`);
   await requireUser(request, env);
@@ -120,6 +120,10 @@ async function handle(request, env) {
   const inputs = { topic: body.topic };
   if (route === 'POST /run') inputs.digest = 'true';
   if (route === 'POST /trial') Object.assign(inputs, { trial: 'true', podcast: String(body.podcast === true) });
+  if (route === 'POST /podcast') {
+    if (!validId(body.id)) throw new HttpError(400, 'Neplatný článek.');
+    Object.assign(inputs, { podcast: 'true', article_id: body.id });
+  }
   if (route === 'POST /delete') {
     if (!validId(body.id) || !DELETE_ACTIONS.includes(body.what)) throw new HttpError(400, 'Neplatné mazání.');
     Object.assign(inputs, { delete_id: body.id, delete_what: body.what });

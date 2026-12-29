@@ -1,4 +1,4 @@
-# (c) 2026 KeCl v1.3
+# (c) 2026 KeCl v1.4
 name: Kefův sumarizátor
 
 on:
@@ -16,13 +16,17 @@ on:
         type: boolean
         default: false
       podcast:
-        description: "Jen vytvořit podcast k poslednímu článku (se zkušebním článkem: přidat k němu podcast)"
+        description: "Jen vytvořit podcast k článku (se zkušebním článkem: přidat k němu podcast)"
         type: boolean
         default: false
       trial:
         description: "Zkušební článek (neovlivní řádné přehledy)"
         type: boolean
         default: false
+      article_id:
+        description: "Podcast k článku s tímto ID (prázdné = k poslednímu)"
+        required: false
+        default: ""
       delete_id:
         description: "Smazat: ID článku (vyžaduje ID tématu)"
         required: false
@@ -64,6 +68,7 @@ jobs:
           FORCE_DIGEST: ${{ inputs.digest }}
           PODCAST_ONLY: ${{ inputs.podcast }}
           TRIAL: ${{ inputs.trial }}
+          ARTICLE_ID: ${{ inputs.article_id }}
           DELETE_ID: ${{ inputs.delete_id }}
           DELETE_WHAT: ${{ inputs.delete_what }}
         run: python pipeline/run.py

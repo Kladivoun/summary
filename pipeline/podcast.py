@@ -1,4 +1,4 @@
-# (c) 2026 KeCl v1.3
+# (c) 2026 KeCl v1.4
 """Kefův sumarizátor - audio podcast ze souhrnného článku.
 
 1. Gemini napíše z článku scénář rozhovoru dvou moderátorů (česky).
@@ -47,26 +47,42 @@ def site_base():
     return f"https://{owner.lower()}.github.io/{name}/", repo
 
 
+def count_words(data):
+    return sum(len(t["text"].split()) for t in data["turns"])
+
+
+def parse_script(text):
+    """Gemini občas místo objektu vrátí seznam: buď zabalený objekt, nebo rovnou repliky."""
+    data = json.loads(text)
+    if isinstance(data, list):
+        first = data[0] if data and isinstance(data[0], dict) else {}
+        data = first if "turns" in first else {"turns": data}
+    if not isinstance(data, dict):
+        data = {}
+    turns = data.get("turns")
+    turns = [t for t in turns if isinstance(t, dict) and isinstance(t.get("text"), str)] if isinstance(turns, list) else []
+    return {"title": data.get("title"), "turns": turns}
+
+
 def write_script(cfg, topic, digest, minutes):
     target = minutes * WORDS_PER_MIN
     prompt = SCRIPT_PROMPT.format(topic=topic["name"], period=f"{digest['period_from']} až {digest['period_to']}",
                                   words=target, minutes=minutes, turns=round(target / 60), article=digest["markdown"])
     model = cfg.get("digest_model") or cfg["model"]
     text, _ = run.gemini(model, [{"text": prompt}], json_mode=True)
-    data = json.loads(text)
-    words = sum(len(t.get("text", "").split()) for t in data.get("turns", []))
+    data = parse_script(text)
+    words = count_words(data)
     if words < 0.8 * target:  # model píše kratší scénáře, než má: jednou ho požádej o rozšíření
         run.log(f"    Scénář má jen {words} slov, prodlužuji ...")
         more = (f"Tento scénář má jen {words} slov, potřebuji alespoň {target}. Rozšiř ho: přidej repliky a jdi víc do hloubky "
                 f"u každého tématu a akcie, stále jen podle článku. Vrať celý scénář ve stejném JSON formátu.\n\n"
                 f"SCÉNÁŘ:\n{text}\n\nČLÁNEK:\n{digest['markdown']}")
-        text2, _ = run.gemini(model, [{"text": more}], json_mode=True)
         try:
-            data2 = json.loads(text2)
-            if sum(len(t.get("text", "").split()) for t in data2.get("turns", [])) > words:
-                data = data2
-        except json.JSONDecodeError:
-            pass
+            data2 = parse_script(run.gemini(model, [{"text": more}], json_mode=True)[0])
+            if count_words(data2) > words:
+                data = {"title": data2["title"] or data["title"], "turns": data2["turns"]}
+        except (RuntimeError, ValueError) as e:  # kratší scénář je lepší než žádný podcast
+            run.log(f"    Prodloužení se nepovedlo, použiju kratší scénář: {str(e)[:200]}")
     turns = [t for t in data.get("turns", []) if t.get("text") and t.get("speaker") in SPEAKERS]
     run.log(f"    Scénář: {len(turns)} replik, {sum(len(t['text'].split()) for t in turns)} slov")
     if len(turns) < 4:
@@ -134,9 +150,11 @@ def episodes_path(topic):
     return run.DATA / "podcast" / f"{topic['id']}.json"
 
 
-def delete_episode(topic, did):
+def delete_episode(topic, digest):
     """Smaže MP3 a epizodu z RSS. Když podcast neexistuje, nic se nestane."""
-    (AUDIO / f"{topic['id']}-{did}.mp3").unlink(missing_ok=True)
+    did, audio = digest["id"], digest.pop("audio", None)
+    if audio:
+        (AUDIO / audio["url"].rsplit("/", 1)[-1]).unlink(missing_ok=True)
     eps = run.load(episodes_path(topic), [])
     left = [e for e in eps if e["digest"] != did]
     if len(left) != len(eps):
@@ -159,12 +177,14 @@ def make_podcast(cfg, topic, digest):
         pcm += data
     OUT.mkdir(exist_ok=True)
     AUDIO.mkdir(parents=True, exist_ok=True)
-    fname = f"{topic['id']}-{digest['id']}.mp3"
+    # Čas vzniku v názvu: nový podcast ke stejnému článku má jinou adresu, takže ho Podcasty nezamění se starým.
+    fname = f"{topic['id']}-{digest['id']}-p{run.NOW:%Y%m%d%H%M%S}.mp3"
     (OUT / "audio.pcm").write_bytes(pcm)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1",
                     "-i", str(OUT / "audio.pcm"), "-ac", "1", "-ar", "44100", "-b:a", "64k",
                     str(AUDIO / fname)], check=True)
     (OUT / "audio.pcm").unlink()
+    delete_episode(topic, digest)  # případný starší podcast ke stejnému článku
     duration = len(pcm) // (2 * rate)
     size = (AUDIO / fname).stat().st_size
     base, _ = site_base()
@@ -177,6 +197,7 @@ def make_podcast(cfg, topic, digest):
         eps.insert(0, episode)
         run.save(eps_path, eps)
         write_feed(topic, eps, base)
+    digest.pop("audio_error", None)
     digest["audio"] = {"url": url, "duration": duration, "title": title, "script": turns}
     run.save(run.DATA / "digests" / topic["id"] / f"{digest['id']}.json", digest)
     run.log(f"  Podcast hotový: {title} ({duration // 60} min {duration % 60} s, {size // 1024} kB)")
