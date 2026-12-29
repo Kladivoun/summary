@@ -1,5 +1,5 @@
-# (c) 2026 KeCl v1.1
-name: Kefův summarizátor
+# (c) 2026 KeCl v1.2
+name: Kefův sumarizátor
 
 on:
   schedule:

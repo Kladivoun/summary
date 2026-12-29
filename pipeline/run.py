@@ -1,5 +1,5 @@
-# (c) 2026 KeCl v1.1
-"""Kefův summarizátor - zpracování zdrojů a tvorba souhrnů.
+# (c) 2026 KeCl v1.2
+"""Kefův sumarizátor - zpracování zdrojů a tvorba souhrnů.
 
 Spouští GitHub Actions (denně + ručně). Pro každé téma:
  1. načte RSS veřejných YouTube kanálů a najde nová videa,
@@ -255,7 +255,7 @@ def send_email(topic, digest):
     repo = os.environ.get("GITHUB_REPOSITORY", "")  # "vlastnik/repo", nastavuje GitHub Actions
     site = os.environ.get("SITE_URL") or (
         f"https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/kefa_summary_index.html" if "/" in repo else "")
-    link = f'<p><a href="{site}#{topic["id"]}/{digest["id"]}">Otevřít v Kefově summarizátoru</a></p>' if site else ""
+    link = f'<p><a href="{site}#{topic["id"]}/{digest["id"]}">Otevřít v Kefově sumarizátoru</a></p>' if site else ""
     msg = MIMEMultipart("alternative")
     msg["Subject"] = f"[{topic['name']}] {digest['title']}"
     msg["From"], msg["To"] = user, to

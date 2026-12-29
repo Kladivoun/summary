@@ -1,0 +1,6 @@
+{
+  "name": "kefa-summary-auth",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

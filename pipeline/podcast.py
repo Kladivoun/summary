@@ -1,5 +1,5 @@
 # (c) 2026 KeCl v1.2
-"""Kefův summarizátor - audio podcast ze souhrnného článku.
+"""Kefův sumarizátor - audio podcast ze souhrnného článku.
 
 1. Gemini napíše z článku scénář rozhovoru dvou moderátorů (česky).
 2. Gemini TTS ho po částech namluví (dva hlasy).
@@ -26,7 +26,7 @@ WORDS_PER_MIN = 140
 CHUNK_WORDS = 500          # cca 3,5 min audia na jeden dotaz (limit TTS je cca 11 min)
 _tts_style = {"mode": None}
 
-SCRIPT_PROMPT = """Napiš česky scénář podcastu „Kefův summarizátor – {topic}“ za období {period}.
+SCRIPT_PROMPT = """Napiš česky scénář podcastu „Kefův sumarizátor – {topic}“ za období {period}.
 Moderují ho dva lidé: Adam a Eva. Mluví přirozeně, věcně a s lehkým nadhledem, střídají se, doplňují a občas si oponují.
 Délka je důležitá: celkem MINIMÁLNĚ {words} slov (asi {minutes} minut poslechu), tedy zhruba {turns} replik po 3 až 6 větách.
 Raději jdi do hloubky: u každého tématu a akcie vysvětli souvislosti a argumenty autorů z článku. Vycházej POUZE z článku níže, nic si nevymýšlej.
@@ -169,7 +169,7 @@ def make_podcast(cfg, topic, digest):
 
 def write_feed(topic, eps, base):
     page = base + "kefa_summary_index.html#" + topic["id"]
-    cover = base + "podcast/cover.png"
+    cover = base + "podcast/cover_v2.png"
     items = []
     for e in eps:
         dt_pub = run.dt.datetime.fromisoformat(e["published"])
@@ -185,14 +185,14 @@ def write_feed(topic, eps, base):
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>{escape('Kefův summarizátor – ' + topic['name'])}</title>
+    <title>{escape('Kefův sumarizátor – ' + topic['name'])}</title>
     <link>{escape(page)}</link>
     <atom:link href="{escape(base + 'podcast/' + topic['id'] + '.xml')}" rel="self" type="application/rss+xml"/>
     <language>cs</language>
-    <description>{escape('Týdenní audio souhrn YouTube kanálů k tématu ' + topic['name'] + '. Generuje Kefův summarizátor.')}</description>
-    <itunes:author>Kefův summarizátor</itunes:author>
+    <description>{escape('Týdenní audio souhrn YouTube kanálů k tématu ' + topic['name'] + '. Generuje Kefův sumarizátor.')}</description>
+    <itunes:author>Kefův sumarizátor</itunes:author>
     <itunes:image href="{escape(cover)}"/>
-    <image><url>{escape(cover)}</url><title>{escape('Kefův summarizátor – ' + topic['name'])}</title><link>{escape(page)}</link></image>
+    <image><url>{escape(cover)}</url><title>{escape('Kefův sumarizátor – ' + topic['name'])}</title><link>{escape(page)}</link></image>
     <itunes:category text="Business"><itunes:category text="Investing"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>

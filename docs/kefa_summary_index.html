@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kefův summarizátor</title>
+<title>Kefův sumarizátor</title>
 <style>
   /* === BAREVNÉ SCHÉMATA ===================================== */
   :root {
@@ -119,7 +119,7 @@
     border-top: 1px solid var(--border);
   }
 
-  /* === SUMMARIZÁTOR ======================================== */
+  /* === SUMARIZÁTOR ======================================== */
   .header-actions { display: flex; gap: 8px; align-items: center; }
   .btn {
     font: inherit; font-size: 0.85rem; padding: 6px 14px; border-radius: 8px;
@@ -168,7 +168,7 @@
 <body>
 
 <header class="app-header">
-  <h1>Kefův summarizátor</h1>
+  <h1>Kefův sumarizátor</h1>
   <div class="header-actions">
   <button class="btn" id="btnSettings" type="button" title="Nastavení témat a zdrojů">⚙ Nastavení</button>
   <button
@@ -220,7 +220,13 @@
 
   <!-- POHLED: NASTAVENÍ -->
   <section id="viewSettings" class="hidden">
-    <div class="card">
+    <div class="card hidden" id="loginCard">
+      <h2>Přihlášení</h2>
+      <p class="muted" id="loginText">Nastavení může měnit jen majitel. Přihlas se svým Google účtem.</p>
+      <div id="googleBtn"></div>
+    </div>
+
+    <div class="card" id="tokenCard">
       <h2>Přístup ke GitHubu</h2>
       <p class="muted">Token je potřeba jen pro ukládání nastavení a ruční spuštění. Ulož ho jen v tomto prohlížeči. Vytvoř „Fine-grained token“ jen pro tento repozitář s oprávněním Contents a Actions: Read and write.</p>
       <div class="row">
@@ -230,7 +236,7 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="topicsCard">
       <div class="row" style="justify-content: space-between">
         <h2 style="margin:0">Témata</h2>
         <button class="btn" id="btnAddTopic" type="button">＋ Přidat téma</button>
@@ -241,6 +247,7 @@
     <div class="row">
       <button class="btn primary" id="btnSaveConfig" type="button">💾 Uložit nastavení na GitHub</button>
       <button class="btn" id="btnCloseSettings" type="button">Zpět</button>
+      <button class="btn hidden" id="btnLogout" type="button">Odhlásit</button>
       <span class="muted" id="saveStatus"></span>
     </div>
   </section>
@@ -248,7 +255,7 @@
 <div class="toast" id="toast"></div>
 
 <footer class="app-footer">
-  (c) 2026 KeCl v1.1
+  (c) 2026 KeCl v1.2
 </footer>
 
 <script>
@@ -312,8 +319,8 @@
 </script>
 
 <script>
-  // === SUMMARIZÁTOR LOGIKA ===================================
-  const APP_VERSION = 'v1.1';
+  // === SUMARIZÁTOR LOGIKA ===================================
+  const APP_VERSION = 'v1.2';
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const WEEKDAYS = ['', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota', 'neděle'];
@@ -473,12 +480,110 @@
   const b64enc = s => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
   const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
 
+  // --- Přihlášení Googlem (zapne se vyplněním data/auth.json) ---
+  // Google token ověřuje služba na Cloudflare, ta také drží GitHub token.
+  // Bez vyplněného auth.json funguje původní způsob s tokenem v prohlížeči.
+  let auth = null, gisReady = null, editorReady = false;
+  const ID_TOKEN = 'summ_google';
+
+  async function loadAuth() {
+    const a = await getJSON('data/auth.json');
+    auth = a.service_url && a.google_client_id ? a : null;
+  }
+  function idToken() {
+    const t = sessionStorage.getItem(ID_TOKEN);
+    if (!t) return null;
+    try {
+      const exp = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).exp;
+      if (exp * 1000 > Date.now() + 30000) return t;
+    } catch { /* poškozený token */ }
+    sessionStorage.removeItem(ID_TOKEN); return null;
+  }
+  class LoginError extends Error {}
+  async function service(path, method = 'GET', body) {
+    const t = idToken();
+    if (!t) throw new LoginError('Nejdřív se přihlas Google účtem.');
+    const r = await fetch(auth.service_url.replace(/\/+$/, '') + path, {
+      method, headers: { 'Authorization': 'Bearer ' + t, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    const data = await r.json().catch(() => ({}));
+    if (r.status === 401 || r.status === 403) { sessionStorage.removeItem(ID_TOKEN); throw new LoginError(data.error || 'Přihlas se znovu.'); }
+    if (!r.ok) throw new Error(data.error || `Služba odpověděla chybou ${r.status}.`);
+    return data;
+  }
+
+  function loadGis() {
+    return gisReady ||= new Promise((ok, fail) => {
+      const el = document.createElement('script');
+      el.src = 'https://accounts.google.com/gsi/client'; el.async = true;
+      el.onload = () => {
+        google.accounts.id.initialize({ client_id: auth.google_client_id, callback: onGoogleLogin });
+        ok();
+      };
+      el.onerror = () => { gisReady = null; el.remove(); fail(new Error('Google přihlášení se nepodařilo načíst.')); };
+      document.head.appendChild(el);
+    });
+  }
+  async function askLogin(msg) {
+    $('loginText').textContent = msg || 'Nastavení může měnit jen majitel. Přihlas se svým Google účtem.';
+    $('loginCard').classList.remove('hidden');
+    try {
+      await loadGis();
+      $('googleBtn').innerHTML = '';
+      google.accounts.id.renderButton($('googleBtn'), { theme: 'outline', size: 'large', text: 'signin_with', locale: 'cs' });
+    } catch (e) { $('loginText').textContent = e.message; }
+  }
+  function onGoogleLogin(res) {
+    sessionStorage.setItem(ID_TOKEN, res.credential);
+    if (editorReady) { // vypršelo během úprav: rozepsané změny zůstávají
+      $('loginCard').classList.add('hidden'); $('saveStatus').textContent = 'Přihlášeno. Teď můžeš změny uložit.';
+    } else openProtectedSettings();
+  }
+  function showEditor(on) {
+    editorReady = on;
+    ['topicsCard', 'btnSaveConfig', 'btnLogout'].forEach(id => $(id).classList.toggle('hidden', !on));
+  }
+  async function openProtectedSettings() {
+    showEditor(false); $('tokenCard').classList.add('hidden'); $('saveStatus').textContent = '';
+    if (!idToken()) return askLogin();
+    $('loginCard').classList.add('hidden'); $('saveStatus').textContent = 'Načítám…';
+    try {
+      config = (await service('/config')).config;
+      localStorage.removeItem('summ_token'); // token teď drží služba
+      $('saveStatus').textContent = ''; renderSettings(); showEditor(true);
+    } catch (e) {
+      $('saveStatus').textContent = '';
+      if (e instanceof LoginError) askLogin(e.message); else $('saveStatus').textContent = e.message;
+    }
+  }
+  $('btnLogout').addEventListener('click', () => {
+    sessionStorage.removeItem(ID_TOKEN);
+    if (window.google) google.accounts.id.disableAutoSelect();
+    openProtectedSettings();
+  });
+
+  // Společné rozhraní pro oba způsoby přístupu
+  async function readConfig() {
+    if (auth) return service('/config');
+    const cur = await gh(`contents/${CONFIG_PATH}`);
+    return { config: JSON.parse(b64dec(cur.content)), sha: cur.sha };
+  }
+  async function writeConfig(cfg, sha) {
+    if (auth) return service('/config', 'PUT', { config: cfg, sha });
+    return gh(`contents/${CONFIG_PATH}`, { method: 'PUT', body: JSON.stringify({ message: 'Nastavení: úprava z appky', content: b64enc(JSON.stringify(cfg, null, 2) + '\n'), sha }) });
+  }
+  async function runNow(topic) {
+    if (auth) return service('/run', 'POST', { topic });
+    return gh(`actions/workflows/${WORKFLOW}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { topic, digest: 'true' } }) });
+  }
+
   $('btnRunNow').addEventListener('click', async () => {
     const btn = $('btnRunNow'); btn.disabled = true;
     try {
-      await gh(`actions/workflows/${WORKFLOW}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { topic: topicId, digest: 'true' } }) });
+      await runNow(topicId);
       toast('Spuštěno. Článek bude hotový obvykle do 15 minut.');
-    } catch (e) { toast(e.message); }
+    } catch (e) { toast(e.message); if (e instanceof LoginError) showSettings(true); }
     finally { btn.disabled = false; }
   });
 
@@ -560,21 +665,21 @@
   $('btnSaveConfig').addEventListener('click', async () => {
     const st = $('saveStatus'); st.textContent = 'Ukládám…';
     try {
-      const cur = await gh(`contents/${CONFIG_PATH}`);
-      const remote = JSON.parse(b64dec(cur.content));
+      const { config: remote, sha } = await readConfig();
       // zachovej ID kanálů, která mezitím doplnilo zpracování
       const known = {}; remote.topics.forEach(t => t.sources.forEach(s => { if (s.handle && s.channel_id) known[s.handle] = s; }));
       config.topics.forEach(t => t.sources.forEach(s => { if (!s.channel_id && known[s.handle]) { s.channel_id = known[s.handle].channel_id; s.name = s.name || known[s.handle].name; } }));
-      await gh(`contents/${CONFIG_PATH}`, { method: 'PUT', body: JSON.stringify({ message: 'Nastavení: úprava z appky', content: b64enc(JSON.stringify(config, null, 2) + '\n'), sha: cur.sha }) });
+      await writeConfig(config, sha);
       st.textContent = 'Uloženo. Web se aktualizuje do pár minut.';
-    } catch (e) { st.textContent = e.message; }
+    } catch (e) { st.textContent = e.message; if (e instanceof LoginError) askLogin(e.message); }
   });
 
   function showSettings(on) {
     $('viewSettings').classList.toggle('hidden', !on);
     $('viewTopic').classList.toggle('hidden', on);
     $('tabs').classList.toggle('hidden', on);
-    if (on) renderSettings();
+    if (on && auth) openProtectedSettings();
+    else if (on) renderSettings();
   }
   $('btnSettings').addEventListener('click', () => showSettings(true));
   $('btnCloseSettings').addEventListener('click', () => { showSettings(false); renderTabs(); });
@@ -588,7 +693,7 @@
   }
   window.addEventListener('hashchange', route);
 
-  loadConfig().then(route).catch(e => { $('article').innerHTML = `<p class="muted">Nepodařilo se načíst nastavení: ${esc(e.message)}</p>`; });
+  loadAuth().catch(() => { auth = null; }).then(loadConfig).then(route).catch(e => { $('article').innerHTML = `<p class="muted">Nepodařilo se načíst nastavení: ${esc(e.message)}</p>`; });
 </script>
 
 </body>
