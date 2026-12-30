@@ -117,8 +117,9 @@
         {
           "type": "youtube",
           "handle": "@Prahatv.1",
-          "name": "",
-          "enabled": true
+          "name": "Praha TV",
+          "enabled": true,
+          "channel_id": "UC6Gcex2Q9-3BnS3HrsA8K8w"
         }
       ]
     }
