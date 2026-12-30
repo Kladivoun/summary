@@ -1,5 +1,162 @@
 [
   {
+    "id": "Ml9RZF04ZQI",
+    "title": "Otevřená performance nehraje roli",
+    "url": "https://www.youtube.com/watch?v=Ml9RZF04ZQI",
+    "published": "2026-12-30T11:00:37+00:00",
+    "source": "Financial Insider Dividend",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video vysvětluje, proč otevřená ztráta v investičním portfoliu neznamená špatnou investici a že úspěšné investování vyžaduje čas, disciplínu a dodržování investiční teze. Autor prezentuje výsledky obchodu v roce 2026, kde s průměrným zhodnocením 44 % uzavřeli 25 pozic, a rozebírá příklady jako British American Tobacco, Altria, Ford nebo Apple Hospitality REIT. Na historických datech Warrena Buffetta a společnosti Berkshire Hathaway ukazuje, že i nejlepší investoři čelí hlubokým poklesům. Klíčem k úspěchu je nenakupovat celou pozici najednou, ale postupně, vyhodnocovat fundamenty firem a nenechat se ovlivnit krátkodobými výkyvy trhu.",
+      "key_points": [
+        "V roce 2026 bylo uzavřeno 25 pozic s průměrným zhodnocením 44 %, přičemž v zisku bylo 24 pozic a ve ztrátě pouze 1.",
+        "Nejlepší výkonnost přinesly akcie Altria (+105 %), Ford (+84 %) a British American Tobacco (+80 %).",
+        "Akcie Euronet Worldwide přinesly ztrátu 36 % a byly jediným ztrátovým uzavřeným obchodem roku.",
+        "Tři základní investiční pravidla: nakupovat postupně, pravidelně prověřovat investiční tezi a nastavit pevnou váhu každé akcie v portfoliu.",
+        "Průměrná doba držení uzavřených pozic byla 1,5 roku před dosažením investiční teze a katalyzátoru růstu.",
+        "Historická analýza Berkshire Hathaway ukazuje, že i Buffett čelil hlubokým propadům u většiny svých nákupů a dlouho je držel."
+      ],
+      "tickers": [
+        {
+          "ticker": "BTI",
+          "company": "British American Tobacco",
+          "view": "prodej",
+          "note": "Akcie byla prodána po dvou letech s celkovým ziskem včetně dividend 80 %."
+        },
+        {
+          "ticker": "STLA",
+          "company": "Stellantis",
+          "view": "negativní",
+          "note": "Drží pozici v mínusu kvůli špatnému rozhodnutí v oblasti elektromobility."
+        },
+        {
+          "ticker": "LULU",
+          "company": "Lululemon",
+          "view": "negativní",
+          "note": "Drží pozici v mínusu kvůli chybám a dalším menším faktorům."
+        },
+        {
+          "ticker": "EEFT",
+          "company": "Euronet Worldwide",
+          "view": "prodej",
+          "note": "Jediná uzavřená pozice ve ztrátě, kde byl realizován mínus 36 %."
+        },
+        {
+          "ticker": "MO",
+          "company": "Altria",
+          "view": "prodej",
+          "note": "Nejúspěšnější akcie, která po vyčkání přinesla zisk 105 %."
+        },
+        {
+          "ticker": "F",
+          "company": "Ford Motor Co.",
+          "view": "prodej",
+          "note": "Úspěšná pozice uzavřená se ziskem 84 %."
+        },
+        {
+          "ticker": "APLE",
+          "company": "Apple Hospitality REIT",
+          "view": "prodej",
+          "note": "Pozice byla držena 1,5 roku a přinesla zisk přes 70 %."
+        },
+        {
+          "ticker": "HASI",
+          "company": "Hannon Armstrong",
+          "view": "prodej",
+          "note": "Pozice držena zhruba rok a půl s výsledným ročním zhodnocením 29 % p.a."
+        },
+        {
+          "ticker": "USB",
+          "company": "U.S. Bancorp",
+          "view": "pozitivní",
+          "note": "Warren Buffett držel akcie navzdory 3,5 letům v mínusu a propadu až o 72 %, nakonec prodal se ziskem 46 %."
+        },
+        {
+          "ticker": "SINO",
+          "company": "SentinelOne",
+          "view": "prodej",
+          "note": "Po prudkém poklesu a následném růstu byla pozice uzavřena se ziskem 49 %."
+        }
+      ],
+      "takeaway": "Investování je hra o čase a disciplíně, kde krátkodobé ztráty a výkyvy trhu nehrají roli, pokud fundamenty a investiční teze kvalitní firmy stále platí.",
+      "tokens": 90757
+    },
+    "error": null,
+    "processed": "2026-12-30T11:55:44.266179+00:00"
+  },
+  {
+    "id": "c5dw6LWyY64",
+    "title": "Nejzásadnější událost konce roku?! | Bulios LIVE #70",
+    "url": "https://www.youtube.com/watch?v=c5dw6LWyY64",
+    "published": "2026-12-30T10:14:24+00:00",
+    "source": "Bulios",
+    "status": "error",
+    "attempts": 3,
+    "error": "Video není veřejně dostupné (členské, soukromé nebo živý přenos).",
+    "processed": "2026-12-30T11:55:44.266179+00:00"
+  },
+  {
+    "id": "PuvhdfuFXwE",
+    "title": "Nahradí AI tento rostoucí byznys?! | Analýza $NOW | Bulios",
+    "url": "https://www.youtube.com/watch?v=PuvhdfuFXwE",
+    "published": "2026-12-30T10:01:10+00:00",
+    "source": "Bulios",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Analýza představuje akcie společnosti ServiceNow, které od svého lednového maxima 2025 ztratily přes 66 % a pohybují se pod 80 USD za akcii. Navzdory propadu má firma solidní ziskovost, hrubou marži přes 73 % a vysoký růst tržeb i zisku, byť analytici upozorňují na zpomalování růstu cRPO. Akcie jsou podle férové ceny v Bulios Fair Price nadhodnocené, ale technická analýza ukazuje silnou zónu podpory mezi 70 a 80 USD.",
+      "key_points": [
+        "Akcie ServiceNow od lednového maxima ztratily přes 66 %, aktuálně se obchodují pod 80 USD za akcii.",
+        "Hrubá marže společnosti je 73,1 % a čistá marže činí 9,4 %.",
+        "Tržby za posledních 12 měsíců dosáhly 15,4 miliardy USD a tržní hodnota je 29 miliard USD.",
+        "Růst cRPO ve 4. čtvrtletí zpomalil, což investoři vnímají negativně.",
+        "Firma čelí hromadné žalobě investorů kvůli přecenění smluv a nadhodnocení růstu cRPO.",
+        "Analytici Wall Street predikují průměrnou cílovou cenu kolem 160 USD, přičemž většina akci doporučuje k nákupu.",
+        "Bulios Fair Price odhaduje férovou cenu na 65,88 USD, což indikuje nadhodnocení akcií o cca 18 %.",
+        "Technická analýza identifikuje silnou podporu na hladině 70 až 80 USD, kde docházelo k obratům ceny."
+      ],
+      "tickers": [
+        {
+          "ticker": "NOW",
+          "company": "ServiceNow",
+          "view": "neutrální",
+          "note": "Akcie mají vysokou ziskovost a růst, ale jsou aktuálně nadhodnocené a čelí vyšetřování."
+        }
+      ],
+      "takeaway": "ServiceNow je kvalitní technologická firma s vysokou ziskovostí a růstem, avšak kvůli nadhodnocení a právním rizikům je nutné pečlivě zvážit vstup do pozice na základě technické podpory.",
+      "tokens": 132574
+    },
+    "error": null,
+    "processed": "2026-12-30T11:55:44.266179+00:00"
+  },
+  {
+    "id": "SZPFsiRd7OQ",
+    "title": "Dostaly děti pod stromeček peníze? Spořicí účet nemusí být nejlepší volba",
+    "url": "https://www.youtube.com/watch?v=SZPFsiRd7OQ",
+    "published": "2026-12-30T10:00:08+00:00",
+    "source": "Investiční web",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video rozebírá investování a spoření pro děti, které je stále populárnější mezi rodiči. Více než polovina rodičů již pro děti investuje nebo spoří, přičemž mnozí využívají dětské investiční účty. Hostka Anna Kortusová z Portu vysvětluje výhody dlouhodobého horizontu, složeného úročení a vhodné strategie pro děti. Diskutuje se také o tom, jak s dětmi o penězích komunikovat a jaké jsou podmínky pro převod investic na dospělé děti.",
+      "key_points": [
+        "Více než polovina rodičů nějakým způsobem investuje nebo spoří pro děti.",
+        "Kolem 18. roku věku dítěte často převládají výnosy nad vklady, což ukazuje sílu dlouhodobého horizontu.",
+        "Běžné účty pro děti nabízely loni nízké výnosy (kolem 40 % rodičů peníze nechávalo na běžných účtech, nyní podpora klesla).",
+        "Dětské investiční účty na Portu nabízejí zvýhodněný poplatek (čtvrtinu standardního poplatku).",
+        "Výběr peněz před 18. rokem věku může vyžadovat souhlas druhého rodiče nebo soudu, po 18. roce jsou peníze plně k dispozici dítěti.",
+        "Doporučuje se začít s investováním co nejdříve, ideálně již od narození dítěte.",
+        "Rodiče stále častěji volí diverzifikované portfolio s globálním záběrem."
+      ],
+      "tickers": [],
+      "takeaway": "Investování pro děti s dlouhým horizontem přináší díky složenému úročení skvělé výsledky a pomáhá finančně připravit děti na dospělost.",
+      "tokens": 66099
+    },
+    "error": null,
+    "processed": "2026-12-30T11:55:44.266179+00:00"
+  },
+  {
     "id": "-elvvvnpI1A",
     "title": "Takhle poznáš firmu, která umí vydělávat",
     "url": "https://www.youtube.com/watch?v=-elvvvnpI1A",
