@@ -1,5 +1,154 @@
 [
   {
+    "id": "eKaSQ1MsS0U",
+    "title": "TOP AKCIE PRO ROK 2027 PODLE VELKÝCH BANK",
+    "url": "https://www.youtube.com/watch?v=eKaSQ1MsS0U",
+    "published": "2026-12-30T19:00:25+00:00",
+    "source": "Hobby investor",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video se zabývá názory největších světových bankovních a finančních institucí na investování do akcií pro rok 2027 se zaměřením na technologické a čipové společnosti spojené s umělou inteligencí. Autor probírá konkrétní tipy bank jako Bank of America a JPMorgan na nejlepší akcie v oblasti AI infrastruktury, čipů a softwaru, jako jsou Broadcom, Micron, Synopsys, Arista, Autodesk, KLA, Mastercard, Microsoft, Moody's a Palantir. Dále zmiňuje odhady Goldman Sachs ohledně vývoje trhu datových center a infrastruktury umělé inteligence. Video slouží jako zábavný a informační přehled názorů analytiků, nikoliv jako investiční doporučení.",
+      "key_points": [
+        "Bank of America odhaluje své tipy na nejlepší akcie čipových společností pro rok 2027, mezi které patří Broadcom, Micron, Synopsys, Marvell Technology a Coherent Corp.",
+        "JPMorgan jmenuje 10 nejlepších technologických akcií k nákupu pro rok 2027 a snižuje svůj cenový cíl pro index S&P 500 na konci roku 2027 na 7 800 až 7 700 bodů kvůli rizikům spojeným s úrokovými sazbami a tlakem na obchody s umělou inteligencí.",
+        "Mezi top tipy JPMorgan patří Aramark (výkonnost +57 %, cílová cena +20 USD), Arista Networks (výkonnost +53 %, cílová cena +32 %), Autodesk (výkonnost -24 %, cílová cena +54 %), Broadcom (výkonnost +4 %, cílová cena +66 %), KLA Corporation (výkonnost +10 %, cílová cena +70 %), Mastercard (výkonnost +14 %, cílová cena +17 %), Microsoft (výkonnost -11 %, cílová cena +48 %), Moody's (výkonnost -7 %, cílová cena +19 %), Palantir (výkonnost +9 %, cílová cena +43 %) a Synopsys (výkonnost -6 %, cílová cena +33 %).",
+        "Goldman Sachs tvrdí, že boom datových center a umělé inteligence ještě nedosahuje vrcholu a očekává konstruktivní vývoj výstavby AI infrastruktury v roce 2027.",
+        "Goldman Sachs doporučuje akcie hardware, jako jsou Applied Materials (cílová cena 880 USD), Broadcom (cílová cena 460 USD), Lam Research (cílová cena 380 USD), Nvidia (cílová cena 220 USD), Micron (cílová cena 100 USD) a Analog Devices (cílová cena 420 USD).",
+        "Autor videa osobně sleduje a investuje do Microsoftu, který hodnotí jako dlouhodobě kvalitní společnost sice s problémy v softwaru, ale silnou pozicí v cloudové AI díky partnerství s OpenAI."
+      ],
+      "tickers": [
+        {
+          "ticker": "ARMK",
+          "company": "Aramark",
+          "view": "nákup",
+          "note": "JPMorgan vidí atraktivní a aditivní růstovou příležitost díky dlouhodobým kontraktům a růstu marží."
+        },
+        {
+          "ticker": "ANET",
+          "company": "Arista Networks",
+          "view": "nákup",
+          "note": "JPMorgan věří v robustní růst tržeb a zisků a růst podílu na trhu v oblasti AI inference."
+        },
+        {
+          "ticker": "ADSK",
+          "company": "Autodesk",
+          "view": "nákup",
+          "note": "Dominantní pozice v softwaru pro architekturu a inženýrství s růstovým potenciálem díky AI."
+        },
+        {
+          "ticker": "AVGO",
+          "company": "Broadcom",
+          "view": "nákup",
+          "note": "Očekává se silný růst tržeb z umělé inteligence a AI křemíku do roku 2028."
+        },
+        {
+          "ticker": "KLAC",
+          "company": "KLA Corporation",
+          "view": "nákup",
+          "note": "Zaujímá pozici číslo 1 na trhu v šesti z osmi segmentů řízení procesů v polovodičovém sektoru."
+        },
+        {
+          "ticker": "MA",
+          "company": "Mastercard",
+          "view": "nákup",
+          "note": "Potenciál růstu kolem 17 % díky tokenizaci a ekonomické komerci."
+        },
+        {
+          "ticker": "MSFT",
+          "company": "Microsoft",
+          "view": "nákup",
+          "note": "Autor videa ji bere jako dlouhodobou investici s silnou pozicí v cloudové infrastruktuře AI."
+        },
+        {
+          "ticker": "MCO",
+          "company": "Moody's",
+          "view": "nákup",
+          "note": "Očekává se stabilní růst díky emisím úvěrů a rozšiřování marží v oblasti datových center."
+        },
+        {
+          "ticker": "PLTR",
+          "company": "Palantir",
+          "view": "nákup",
+          "note": "Špičková platforma založená na umělé inteligenci s růstovým potenciálem a silným zapojením do Sovereign AI."
+        },
+        {
+          "ticker": "SNPS",
+          "company": "Synopsys",
+          "view": "nákup",
+          "note": "Klíčová výhoda v návrhu čipů oproti konkurenci a rozšiřování marží v oblasti hardwaru a softwaru."
+        },
+        {
+          "ticker": "AMAT",
+          "company": "Applied Materials",
+          "view": "nákup",
+          "note": "Goldman Sachs věří v potenciál překonat konkurenci díky GAA a vrstvené paměťové struktuře."
+        },
+        {
+          "ticker": "LRCX",
+          "company": "Lam Research",
+          "view": "nákup",
+          "note": "Nadměrná expozice v oblasti depozice a leptání a růst marží do roku 2028."
+        },
+        {
+          "ticker": "NVDA",
+          "company": "Nvidia",
+          "view": "nákup",
+          "note": "Odborníci věří v dlouhodobou udržitelnost modelů pro trénování umělé inteligence, i přes určité geopolitické nejistoty."
+        },
+        {
+          "ticker": "MU",
+          "company": "Micron Technology",
+          "view": "nákup",
+          "note": "Aktuální ocenění je považováno za nezaslouženě levné s velkým potenciálem pro růst paměťových zařízení do roku 2028."
+        },
+        {
+          "ticker": "ADI",
+          "company": "Analog Devices",
+          "view": "nákup",
+          "note": "Dobrá pozice k dlouhodobému ziskovému podílu na trhu v průmyslových trzích a datových centrech."
+        }
+      ],
+      "takeaway": "Investování do technologických a čipových akcií spojených s umělou inteligencí vyžaduje důkladné zvážení vlastních finančních prostředků a analýzu tržních trendů.",
+      "tokens": 104623
+    },
+    "error": null,
+    "processed": "2026-12-30T22:03:52.210648+00:00"
+  },
+  {
+    "id": "7A6SzarXzCI",
+    "title": "Takhle poznáš, kolik firma opravdu vydělá",
+    "url": "https://www.youtube.com/watch?v=7A6SzarXzCI",
+    "published": "2026-12-30T12:00:25+00:00",
+    "source": "OK Highlights",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Ve videu autor vysvětluje, jak správně číst výkazy zisku a ztráty (Income Statement) na příkladu společnosti Apple pomocí Yahoo Finance. Ukazuje tok peněz od celkových tržeb až po čistý zisk a popisuje klíčové položky jako Cost of Revenue, Gross Profit, Operating Expense, Operating Income a EPS. Dále zve investory na živý trénink, kde rozebírá svůj systém zhodnocování peněz.",
+      "key_points": [
+        "Výkaz zisku a ztráty sleduje tok peněz od hrubých tržeb (Total Revenue) až po čistý zisk (Net Income).",
+        "Cost of Revenue představuje náklady na výrobu a logistiku produktů, u Apple to činilo 212 miliard dolarů.",
+        "Gross profit je hrubý zisk, tedy tržby mínus náklady na tržby.",
+        "Operating Expense zahrnuje provozní náklady jako marketing, mzdy nebo výzkum a vývoj (Research & Development).",
+        "Operating Income je zisk před úroky a zdaněním.",
+        "Diluted EPS vyjadřuje zisk na akcii očištěný o kompenzace v akcii.",
+        "Vlastní roční zhodnocení autora za posledních 12 let činilo průměrně 19 %."
+      ],
+      "tickers": [
+        {
+          "ticker": "AAPL",
+          "company": "Apple",
+          "view": "pozitivní",
+          "note": "Apple vykazuje stabilní růst zisku na akcii a tržeb."
+        }
+      ],
+      "takeaway": "Pro pochopení finančního zdraví firmy je klíčové umět číst výkaz zisku a ztráty a sledovat cestu od tržeb až po čistý zisk.",
+      "tokens": 44709
+    },
+    "error": null,
+    "processed": "2026-12-30T22:03:52.210648+00:00"
+  },
+  {
     "id": "Ml9RZF04ZQI",
     "title": "Otevřená performance nehraje roli",
     "url": "https://www.youtube.com/watch?v=Ml9RZF04ZQI",

@@ -1,5 +1,30 @@
 [
   {
+    "id": "y0lOidMXZgs",
+    "title": "Zprávy 30. 12. 2026",
+    "url": "https://www.youtube.com/watch?v=y0lOidMXZgs",
+    "published": "2026-12-30T16:00:13+00:00",
+    "source": "Praha TV",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Praha zpřísnila zákaz ohňostrojů, který nyní platí i na Silvestra na 35 městských částech a v okolí zvířat či památek pod pokutou až 100 000 Kč. Praha na Nový rok nabízí zlevněné vstupy do kulturních a volnočasových institucí, jako je ZOO Praha nebo botanická zahrada, kde platí snížené vstupné o polovinu. Středočeský kraj schválil rozpočet na rok 2027 s výdaji přesahujícími 55 miliard korun, přičemž největší část směřuje do dopravy, školství a sociálních služeb. MČ Praha 10 nabízí kastrační program pro toulavé kočky a podporu pražské zvířecí záchranky. V Domě U Černé Matky Boží hostí nová výstava o architektuře, která přibližuje podobu továren a průmyslových staveb v letech 1945 až 1992, a Dětská opera Praha uvedla představení Smolíček.",
+      "key_points": [
+        "Zákaz ohňostrojů platí na 35 městských částech v Praze i na Silvestra, porušení hrozí pokutou až 100 000 Kč.",
+        "Praha nabízí na Nový rok zlevněné vstupné do ZOO Praha a botanické zahrady (vstupné za 100 Kč nebo slevy 50 %).",
+        "Středočeský kraj schválil rozpočet na rok 2027 s příjmy a výdaji přes 55 miliard korun.",
+        "MČ Praha 10 rozšiřuje kastrační program pro toulavé kočky a podporuje pražskou zvířecí záchranku.",
+        "Dům U Černé Matky Boží v Praze hostí výstavu o poválečné průmyslové architektuře.",
+        "Dětská opera Praha uvedla úspěšné představení Smolíček v Kolowratském paláci."
+      ],
+      "tickers": [],
+      "takeaway": "Praha zpřísnila pravidla pro ohňostroje, nabízí novoroční slevy do památek a institucí a Středočeský kraj schválil rozpočet na rok 2027.",
+      "tokens": 119930
+    },
+    "error": null,
+    "processed": "2026-12-30T22:03:52.210648+00:00"
+  },
+  {
     "id": "wAOjYy3Mb9M",
     "title": "Praha na Nový rok zlevní vstup do zoo, zahrad i památek",
     "url": "https://www.youtube.com/watch?v=wAOjYy3Mb9M",
