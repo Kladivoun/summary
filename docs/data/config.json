@@ -104,6 +104,23 @@
           "channel_id": "UCM2NY81-igMyfSDgH9eAocQ"
         }
       ]
+    },
+    {
+      "id": "praha",
+      "name": "Praha",
+      "schedule": {
+        "frequency": "weekly",
+        "weekday": 7
+      },
+      "email": true,
+      "sources": [
+        {
+          "type": "youtube",
+          "handle": "@Prahatv.1",
+          "name": "",
+          "enabled": true
+        }
+      ]
     }
   ]
 }
