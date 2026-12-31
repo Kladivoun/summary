@@ -1,5 +1,56 @@
 [
   {
+    "id": "7DPF7EAE6Nw",
+    "title": "Zprávy 31. 12. 2026",
+    "url": "https://www.youtube.com/watch?v=7DPF7EAE6Nw",
+    "published": "2026-12-31T16:00:04+00:00",
+    "source": "Praha TV",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Pražský zpravodajský přehled přináší informace o dění v metropoli a okolí. Mezi hlavní témata patří připravovaná rekonstrukce historického Dominikánského dvora v Braníku, obnova noclehárny Hermes za 44 milionů korun a výměna navigačních panelů na Pražském hradě. Dále se věnuje úspěšnému projektu dynamického svozu odpadu a 10. výročí Divadla Radka Brzobohatého.",
+      "key_points": [
+        "Dominikánský dvůr v Braníku čeká rekonstrukce a hledání nového využití, v úvahu připadá komunitní nebo zdravotnické centrum.",
+        "Praha opraví noclehárnu Hermes na lodi za 44 milionů korun po skončení zimních humanitárních opatření.",
+        "Pražský hrad dostává nový navigační systém v hodnotě zhruba 3 milionů korun, výměna 60 panelů potrvá do konce roku 2026.",
+        "Dynamický svoz skla a kovového odpadu pomocí senzorů ušetřil Praze přes 2,9 milionu korun a snížil počet výjezdů popelářů o 65 %.",
+        "Středočeský kraj podpořil devět mateřských škol částkou přes půl milionu korun na vybavení pro děti se specializovanými potřebami.",
+        "V Černošicích proběhl finálový večer 21. ročníku hudební soutěže Skutečná liga, vítězem se stala kapela Pan Demos.",
+        "Národopisné muzeum představuje výstavu 'Umění z vosku' mapující ceroplastiku od 16. do 19. století včetně busty císaře Rudolfa II."
+      ],
+      "tickers": [],
+      "takeaway": "Video přehledně sumarizuje aktuální investice, kulturní akce a rozvojové projekty v Praze a Středočeském kraji.",
+      "tokens": 111353
+    },
+    "error": null,
+    "processed": "2026-12-31T21:52:22.308250+00:00"
+  },
+  {
+    "id": "iv7rjwzXIuc",
+    "title": "Praha zpřísnila zákaz ohňostrojů: Platí i na Silvestra",
+    "url": "https://www.youtube.com/watch?v=iv7rjwzXIuc",
+    "published": "2026-12-31T15:36:02+00:00",
+    "source": "Praha TV",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Praha zpřísnila zákaz odpalování pyrotechniky, který se nyní vztahuje na většinu městských částí a platí i na Silvestra. Zákaz se týká historického centra, náplavek, parků, břehů řek a míst v okruhu 250 metrů od citlivých budov. Porušení zákazu může vést k pokutě až 10 000 Kč na místě nebo až 100 000 Kč ve správním řízení. Město posiluje hlídky městské i státní policii a chystá další opatření pro zajištění bezpečnosti během silvestrovské noci.",
+      "key_points": [
+        "Zákaz odpalování pyrotechniky platí v Praze na většině míst včetně Silvestra.",
+        "Omezení se týká historického centra, náplavek, parků a míst v okruhu 250 metrů od nemocnic, domovů pro seniory či škol.",
+        "Výjimka platí v 22 městských částech pouze na Silvestra od 17:00 do 02:00 hodin, nikoliv však všude.",
+        "Pokuty za porušení zákazu jsou až 10 000 Kč na místě a až 100 000 Kč ve správním řízení.",
+        "Městská policie posílí hlídky na trojnásobek a v centru budou uzavřena některá místa pro zajištění bezpečnosti.",
+        "Pražské metro a noční tramvaje posílí provoz během silvestrovské noci."
+      ],
+      "tickers": [],
+      "takeaway": "Před odpalováním pyrotechniky v Praze je nutné ověřit na interaktivní mapě města, zda se daná lokalita nenachází v zakázané zóně.",
+      "tokens": 21958
+    },
+    "error": null,
+    "processed": "2026-12-31T21:52:22.308250+00:00"
+  },
+  {
     "id": "y0lOidMXZgs",
     "title": "Zprávy 30. 12. 2026",
     "url": "https://www.youtube.com/watch?v=y0lOidMXZgs",
