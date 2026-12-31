@@ -1,5 +1,50 @@
 [
   {
+    "id": "-fEFhLk21Ag",
+    "title": "To byl zase rok... | Bulios LIVE #71",
+    "url": "https://www.youtube.com/watch?v=-fEFhLk21Ag",
+    "published": "2026-12-31T11:22:29+00:00",
+    "source": "Bulios",
+    "status": "error",
+    "attempts": 3,
+    "error": "Video není veřejně dostupné (členské, soukromé nebo živý přenos).",
+    "processed": "2026-12-31T12:23:05.282540+00:00"
+  },
+  {
+    "id": "c4UW8G6GjDs",
+    "title": "Dividenda přes 5,5 %, která roste 31 let v řadě?! | Analýza $O | Bulios",
+    "url": "https://www.youtube.com/watch?v=c4UW8G6GjDs",
+    "published": "2026-12-31T10:31:51+00:00",
+    "source": "Bulios",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video představuje detailní analýzu společnosti Realty Income na platformě Bulios, která se zaměřuje na nemovitostní investice a vyplácí dividendu každý měsíc. Analytik rozebírá historický vývoj ceny akcií, fundamentální ukazatele, hospodářské výsledky, rizika spojená s růstem úrokových sazeb i technickou analýzu. Upozorňuje na vysoký dividendový výnos okolo 5,4 %, avšak varuje před vyšším zadlužením a dopadem makroekonomických faktorů. Celkově je společnost hodnocena neutrálně s ohledem na aktuální férovou cenu a podmínky na trhu.",
+      "key_points": [
+        "Realty Income má dividendový výnos přibližně 5,4 % a dividendu vyplácí každý měsíc.",
+        "Společnost vlastní přes 15 500 budov pronajatých hlavně řetězcům s potravinami, lékárnám a smíšeným zbožím.",
+        "Tržní hodnota společnosti činí okolo 57 miliard dolarů při 544 zaměstnancích.",
+        "V roce 2026 a 2027 se očekává dvojí až trojí zvýšení úrokových sazeb centrální bankou, což může zatížit zisky.",
+        "AFFO na akcii v roce 2026 bylo zvýšeno na rozmezí 4,45 až 4,46 dolaru.",
+        "Provozní marže je téměř 30 % a čistá marže dosahuje zhruba 22 %.",
+        "Firma čelí rizikům spojeným s vysokými úrokovými sazbami a závislostí na refinancování dluhu.",
+        "Technická analýza ukazuje, že akcie se dlouhodobě drží v bočním trendu mezi 50 a 70 dolary."
+      ],
+      "tickers": [
+        {
+          "ticker": "O",
+          "company": "Realty Income",
+          "view": "neutrální",
+          "note": "Stabilní dividendová akcie, ale aktuální ocenění a vysoké úrokové sazby brzdí výrazný růst."
+        }
+      ],
+      "takeaway": "Realty Income je stabilní dividendová společnost, ale kvůli vysokým úrokovým sazbám a dluhu je nutné při investování pečlivě zvažovat rizika.",
+      "tokens": 141853
+    },
+    "error": null,
+    "processed": "2026-12-31T12:23:05.282540+00:00"
+  },
+  {
     "id": "eKaSQ1MsS0U",
     "title": "TOP AKCIE PRO ROK 2027 PODLE VELKÝCH BANK",
     "url": "https://www.youtube.com/watch?v=eKaSQ1MsS0U",
