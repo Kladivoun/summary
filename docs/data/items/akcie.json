@@ -1,5 +1,75 @@
 [
   {
+    "id": "40gNCeBwa0A",
+    "title": "TOP 10 akcií na rok 2027 🚀 Potenciál až +109 %",
+    "url": "https://www.youtube.com/watch?v=40gNCeBwa0A",
+    "published": "2027-01-01T13:30:26+00:00",
+    "source": "Obyčejný investor",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video rozebírá top 10 společností, které mají v roce 2027 překonat index S&P 500, přičemž se zaměřuje na společnosti jako NVIDIA, Micron, MercadoLibre, Vistra, Credo, Robinhood a AMD. Autor u vybraných firem detailně rozebírá finanční výsledky, tržby, odhady růstu, ocenění pomocí DCF modelu a názory analytiků z Wall Street. Speciální pozornost věnuje růstu poptávky po čipech, pamětech, umělé inteligenci a financování datových center. Video také ukazuje rizika spojená s dluhy, úrokovými sazbami a cykličností jednotlivých odvětví.",
+      "key_points": [
+        "Index S&P 500 v roce 2027 vzrostl zhruba o 8 %.",
+        "Na 10. místě se nachází NVIDIA s obrovským růstem tržeb z datových center, přestože akcie klesly o 42 % od historického maxima.",
+        "Micron (9. místo) těží z poptávky po pamětech DRAM, NAND a HBM pro umělou inteligenci a uzavřel dlouhodobé kontrakty do roku 2031.",
+        "MercadoLibre (8. místo) roste v e-commerce a fintech službách v Latinské Americe s atraktivním forward P/E.",
+        "Vistra (7. místo) a Credo (6. místo) se zaměřují na energetiku pro datová centra a vývoj vysokorychlostních čipů a kabelů.",
+        "Robinhood (5. místo) těží z mladých investorů a růstu předplatného Robinhood Gold.",
+        "AMD (4. místo) se umisťuje na čtvrtém místě a uzavírá významné dohody s Metou na dodávky čipů pro umělou inteligenci.",
+        "Autor u všech rozebíraných firem aplikuje DCF model a porovnává reálnou hodnotu s aktuální tržní cenou."
+      ],
+      "tickers": [
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA",
+          "view": "nákup",
+          "note": "Akcie jsou silně podhodnocené a představují skvělou příležitost k nákupu."
+        },
+        {
+          "ticker": "MU",
+          "company": "Micron Technology",
+          "view": "nákup",
+          "note": "Firma je podhodnocená a má silné dlouhodobé kontrakty do roku 2031."
+        },
+        {
+          "ticker": "MELI",
+          "company": "MercadoLibre",
+          "view": "nákup",
+          "note": "Akcie se nacházejí na férových hodnotách a nabízejí atraktivní růst."
+        },
+        {
+          "ticker": "VST",
+          "company": "Vistra",
+          "view": "nákup",
+          "note": "Společnost je férově oceněna s výhledem na růst a silnou poptávku po energii."
+        },
+        {
+          "ticker": "CRDO",
+          "company": "Credo Technology",
+          "view": "nákup",
+          "note": "Rychlý růst tržeb a zisku dělá z firmy velmi atraktivní investici."
+        },
+        {
+          "ticker": "HOOD",
+          "company": "Robinhood",
+          "view": "nákup",
+          "note": "Akcie jsou podhodnocené a těží z rostoucí základny uživatelů a fintech produktů."
+        },
+        {
+          "ticker": "AMD",
+          "company": "Advanced Micro Devices",
+          "view": "nákup",
+          "note": "Firma má obrovský potenciál ukrajovat podíl na trhu s čipy pro umělou inteligenci."
+        }
+      ],
+      "takeaway": "Investování do společností zaměřených na umělou inteligenci a datová centra nabízí v roce 2027 obrovský potenciál, pokud si investor dokáže spočítat reálnou hodnotu a unést krátkodobou volatilitu.",
+      "tokens": 113285
+    },
+    "error": null,
+    "processed": "2027-01-01T22:15:24.343579+00:00"
+  },
+  {
     "id": "8fIPCekUdVU",
     "title": "Takhle poznáš levnou bankovní akcii",
     "url": "https://www.youtube.com/watch?v=8fIPCekUdVU",

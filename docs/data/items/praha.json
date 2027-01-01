@@ -1,5 +1,31 @@
 [
   {
+    "id": "lSYFuxnCg1k",
+    "title": "Zprávy 1. 1. 2027",
+    "url": "https://www.youtube.com/watch?v=lSYFuxnCg1k",
+    "published": "2027-01-01T16:00:17+00:00",
+    "source": "Praha TV",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Pražské vodovody a kanalizace zvýší v roce 2027 cenu vodného a stočné o 4,2 procenta kvůli nutným investicím do vodohospodářské infrastruktury. V Přerově nad Labem byl otevřen nový návštěvnický vstup v Polabském národopisném muzeu, jenž nabízí větší komfort a automatizované turnikety. Správa železnic zřídila centrální dispečerské pracoviště v Praze pro řízení provozu na stovkách kilometrů tratí. Park Kampa na Malé Straně čeká revitalizace spojená s výměnou osvětlení a úpravou chodníků i dětského hřiště. Galerie hlavního města Prahy představila rozsáhlou retrospektivní výstavu děl malíře Jaroslava Čermáka.",
+      "key_points": [
+        "Voda v Praze zdraží v roce 2027 o 4,2 procenta.",
+        "Cena vody se zvýší na zhruba 163,81 Kč za kubík včetně DPH.",
+        "Investice do vodohospodářské infrastruktury dosáhnou rekordních 4,4 miliardy korun.",
+        "Skanzen v Přerově nad Labem získal nový návštěvnický vstup za 5 milionů korun.",
+        "Centrální dispečerské pracoviště v Praze řídí vlaky v celých Čechách.",
+        "Revitalizace parku Kampa začne v březnu 2027 a potrvá do konce května.",
+        "Galerie hl. m. Prahy otevřela výstavu Jaroslava Čermáka s díly ze světových galerií."
+      ],
+      "tickers": [],
+      "takeaway": "Investice do infrastruktury v Praze a okolí ovlivňují ceny služeb a podobu veřejných prostor, zatímco kulturní instituce rozšiřují nabídku pro veřejnost.",
+      "tokens": 112073
+    },
+    "error": null,
+    "processed": "2027-01-01T22:15:24.343579+00:00"
+  },
+  {
     "id": "d2O9XqCV5TI",
     "title": "Pražský lampář se vrátí na Karlův most: Od 9. ledna bude ručně rozsvěcet plynové lucerny",
     "url": "https://www.youtube.com/watch?v=d2O9XqCV5TI",
