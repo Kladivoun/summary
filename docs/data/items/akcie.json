@@ -1,5 +1,128 @@
 [
   {
+    "id": "8fIPCekUdVU",
+    "title": "Takhle poznáš levnou bankovní akcii",
+    "url": "https://www.youtube.com/watch?v=8fIPCekUdVU",
+    "published": "2027-01-01T12:23:25+00:00",
+    "source": "OK Highlights",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video vysvětluje dva hlavní přístupy k oceňování bankovních akcií: hodnotový přístup benjamina Grahama a relativní přístup porovnávající ukazatele s konkurencí. Autor rozebírá důležitost ukazatelů jako Price-to-Book (PB) ratio a návratnost vlastního kapitálu (ROE). Jako příklady používá banky Bank of America a JPMorgan Chase, u kterých na datech ilustruje výhodnost nákupu pod účetní hodnotou v krizových obdobích. Na závěr diváky zve na bezplatný živý trénink pro investory.",
+      "key_points": [
+        "Banky lze hodnotit pomocí dvou přístupů: hodnotového (dle Benjamina Grahama) a relativního (porovnání s konkurencí).",
+        "Price-to-Book (PB) ratio porovnává cenu na trhu s účetní hodnotou banky.",
+        "Během finanční krize v roce 2008 bylo možné koupit kvalitní banky pod 1 PB.",
+        "Ukazatel ROE (návratnost vlastního kapitálu) měří ziskovost podniku ve vztahu k vlastnímu kapitálu.",
+        "U bank je obecně velmi dobré, když je hodnota ROE nad 10 %.",
+        "JPMorgan Chase vykazuje vyšší ROE a je celkově lépe vydělávající bankou než Bank of America, což odůvodňuje její vyšší ocenění."
+      ],
+      "tickers": [
+        {
+          "ticker": "BAC",
+          "company": "Bank of America",
+          "view": "nákup",
+          "note": "V krizových obdobích se dala koupit pod účetní hodnotou při atraktivním PB ratio."
+        },
+        {
+          "ticker": "JPM",
+          "company": "JPMorgan Chase",
+          "view": "nákup",
+          "note": "Je lépe vydělávající bankou s vyšší rentabilitou vlastního kapitálu (ROE)."
+        }
+      ],
+      "takeaway": "Při investování do bank sledujte ukazatele Price-to-Book a ROE a porovnávejte nejlepší hráče na trhu mezi sebou.",
+      "tokens": 36869
+    },
+    "error": null,
+    "processed": "2027-01-01T12:52:51.936808+00:00"
+  },
+  {
+    "id": "6Mmv2qePZCE",
+    "title": "Nahoru, nebo dolů SPECIÁL: Nvidia, ropa, SpaceX i české dluhopisy. Co čekat v roce 2027?",
+    "url": "https://www.youtube.com/watch?v=6Mmv2qePZCE",
+    "published": "2027-01-01T10:00:17+00:00",
+    "source": "Investiční web",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Podcast Investičního webu \"Nahoru dolů\" se ohlíží za investičním rokem 2026. Hosté Vendula Pokorná, Petr Žabža a Jan Berka diskutují o klíčových událostech na trzích, politických vlivech, inflaci a vývoji technologií, zejména v kontextu umělé inteligence. Rozebírají také očekávání a rizika pro nadcházející období. Diskuse přináší pohledy na chování centrálních bank, vývoj komodit a měnových kurzů.",
+      "key_points": [
+        "Rok 2026 přinesl na trzích řadu nečekaných momentů, přestože inflace a úrokové sazby zůstaly hlavními tématy.",
+        "Diskuse o vlivu politických osobností a centrálních bank na finanční trhy a investiční klima.",
+        "Zhodnocení technologického sektoru, zejména AI a firem jako Nvidia, a jejich dopad na trhy.",
+        "Vývoj na komoditních trzích, včetně ropy, a jejich vliv na globální ekonomiku.",
+        "Analýza dluhopisových trhů a očekávání ohledně vývoje úrokových sazeb.",
+        "pohled na čínský trh a jeho specifika v rámci investic.",
+        "Diskuze o vlivu geopolitických konfliktů na akciové a dluhopisové trhy."
+      ],
+      "tickers": [
+        {
+          "ticker": "NVDA",
+          "company": "NVIDIA",
+          "view": "pozitivní",
+          "note": "Firma hraje klíčovou roli v technologickém sektoru a oblasti AI."
+        }
+      ],
+      "takeaway": "Investiční prostředí v roce 2026 ukázalo, že trhy se dokážou přizpůsobit geopolitickým i ekonomickým změnám, ale klíčem zůstává sledování inflace a kroků centrálních bank.",
+      "tokens": 322940
+    },
+    "error": null,
+    "processed": "2027-01-01T12:52:51.936808+00:00"
+  },
+  {
+    "id": "BPkqvjMfxCo",
+    "title": "VELKÉ SROVNÁNÍ BROKERŮ | Který je nejlepší? (2027)",
+    "url": "https://www.youtube.com/watch?v=BPkqvjMfxCo",
+    "published": "2027-01-01T09:00:23+00:00",
+    "source": "Lukáš investor",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Video porovnává sedm populárních brokerských společností pro investování do akcií a ETF se zaměřením na poplatky, měnové konverze, bezpečnost, výběr instrumentů, platformy, speciální funkce a zákaznickou podporu. Autor detailně rozebírá výhody a nevýhody brokerů jako eToro, Trading 212, XTB, Degiro, Interactive Brokers, Fio banka a Freedom 24 pro začínající i pokročilé investory. Ukazuje, že volba brokera závisí na objemu investovaných peněz, frekvenci obchodování a preferovaných trzích, přičemž poplatky za konverzi měn a poplatky za burzy mohou výrazně ovlivnit celkovou výnosnost. V závěru autor shrnuje, který broker je nejvhodnější pro menší a větší částky a doporučuje diverzifikaci peněz mezi více brokerů pro větší klid a bezpečí.",
+      "key_points": [
+        "Poplatky za obchodování akcií a ETF jsou u Trading 212 a XTB nulové (do určitého limitu u XTB), zatímco eToro, Degiro, Interactive Brokers, Freedom 24 a Fio účtují různé provize a poplatky za burzy.",
+        "Měnové konverze se u brokerů velmi liší; nejnižší poplatek má Interactive Brokers (0,03 %), zatímco Fio banka a eToro mohou mít poplatky za konverzi až kolem 1 % až 3 %.",
+        "Degiro a Interactive Brokers účtují roční poplatky za připojení k burzám nebo poplatky za neaktivitu (u XTB), což při pasivním držení menších portfolií zvyšuje náklady.",
+        "Vklady a výběry jsou většinou přes bankovní převod zdarma, ale vklady v CZK nepodporují všichni brokeři bez nutnosti měnové konverze (např. Freedom 24 vyžaduje Eura nebo USD).",
+        "Bezpečnost a regulace: Všichni porovnávaní brokeři jsou regulováni (např. CySEC, BaFin, ČNB, Irská centrální banka), přičemž ochrana vkladů se pohybuje obvykle do 20 000 EUR až 100 000 EUR podle typu aktiv a instituce.",
+        "Výběr instrumentů se liší: Interactive Brokers nabízí přes 70 000 akcií z celého světa, Trading 212 a XTB přes 13 000 respektive 7 300 akcií, zatímco eToro a Degiro mají užší výběr.",
+        "Speciální funkce, jako je úročení neinvestované hotovosti (nabízí např. Trading 212, XTB, eToro), investiční plány, frakční akcie nebo debetní karty s cashbackem, hrají při výběru brokera velkou roli.",
+        "Pro menší částky jsou nejvhodnější Trading 212 nebo XTB kvůli nulovým poplatkům za obchodování a levným konverzím, pro velké částky a mezinárodní trhy dává větší smysl Interactive Brokers."
+      ],
+      "tickers": [
+        {
+          "ticker": "AAPL",
+          "company": "Apple",
+          "view": "nákup",
+          "note": "Akcie Apple jsou zmiňovány jako příklad velkých společností dostupných u všech brokerů."
+        },
+        {
+          "ticker": "MSFT",
+          "company": "Microsoft",
+          "view": "nákup",
+          "note": "Microsoft je uváděn jako příklad populární americké akcie pro bezpoplatkové transakce."
+        },
+        {
+          "ticker": "BRK.B",
+          "company": "Berkshire Hathaway",
+          "view": "nákup",
+          "note": "Akcie Berkshire Hathaway slouží jako příklad pro ukázku výpočtu poplatků za obchod v USA."
+        },
+        {
+          "ticker": "ASML",
+          "company": "ASML Holding",
+          "view": "nákup",
+          "note": "Společnost ASML je použita jako modelový příklad pro výpočet poplatků na evropských burzách u Interactive Brokers."
+        }
+      ],
+      "takeaway": "Nejlepší broker neexistuje, volba závisí na velikosti vašich investic, četnosti obchodů a preferovaných trzích, přičemž pro klid a bezpečnost se vyplatí rozdělit peníze mezi více ověřených poskytovatelů.",
+      "tokens": 204542
+    },
+    "error": null,
+    "processed": "2027-01-01T12:52:51.936808+00:00"
+  },
+  {
     "id": "BhcnjEToeF8",
     "title": "VYJDE PŘEDPOVĚĎ EXPERTŮ, NEBO NÁS V ROCE 2027 ČEKÁ ŠOK?",
     "url": "https://www.youtube.com/watch?v=BhcnjEToeF8",
