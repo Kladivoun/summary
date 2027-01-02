@@ -1,9 +1,9 @@
-# (c) 2026 KeCl v1.4
+# © 2026 KeCl · v1.5
 """Kefův sumarizátor - zpracování zdrojů a tvorba souhrnů.
 
 Spouští GitHub Actions (denně + ručně). Pro každé téma:
- 1. načte RSS veřejných YouTube kanálů a najde nová videa,
- 2. každé nové video nechá shrnout Gemini API (video podle URL),
+ 1. načte RSS veřejných YouTube kanálů, podcastů a webů a najde nové položky,
+ 2. každou novou položku nechá shrnout Gemini API (video podle URL, podcasty a články viz sources.py),
  3. když je téma "na řadě" (denně / týdně / ručně), napíše z nových shrnutí souhrnný článek,
  4. článek uloží do docs/data a případně pošle e-mailem.
 
@@ -22,6 +22,7 @@ import smtplib
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from email.mime.multipart import MIMEMultipart
@@ -36,7 +37,8 @@ TZ = ZoneInfo("Europe/Prague")
 NOW = dt.datetime.now(dt.timezone.utc)
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
-MAX_ITEMS = 400          # kolik shrnutí videí držet na téma
+MAX_ITEMS = 400          # kolik shrnutí držet na téma
+MAX_WEB_PER_RUN = 5      # kolik článků z jednoho webu za běh (zpravodajské weby jich vydávají desítky denně)
 MAX_ATTEMPTS = 3         # kolikrát zkusit video, které selhává (premiéra, členské video...)
 PAUSE = 6                # pauza mezi dotazy na Gemini (free tier má limit dotazů za minutu)
 DELETE_ACTIONS = ("article_return", "article", "podcast")  # článek a videa vrátit / článek a videa nevracet / jen podcast
@@ -64,10 +66,15 @@ def save(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def http_get(url):
+def http_open(url):
+    url = urllib.parse.quote(url, safe="%/:=&?~#+!$,;'@()*[]")  # adresy s diakritikou nebo mezerou
     req = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (KefovaSummary)", "Accept-Language": "cs,en", "Cookie": "CONSENT=YES+1"})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    return urllib.request.urlopen(req, timeout=60)
+
+
+def http_get(url):
+    with http_open(url) as r:
         return r.read()
 
 
@@ -111,30 +118,40 @@ def gemini(model, parts, json_mode=False, low_res=False):
     return text.strip(), usage
 
 
-VIDEO_PROMPT = """Jsi analytik, který pro investora shrnuje videa z YouTube. Video je česky, slovensky nebo anglicky.
+SOURCE_PROMPT = """Jsi analytik, který shrnuje {what}. Obsah je česky, slovensky nebo anglicky.
 Odpovídej VŽDY česky. Vrať pouze JSON v tomto tvaru:
 {
-  "summary": "shrnutí videa v 3 až 6 větách",
+  "summary": "shrnutí v 3 až 6 větách",
   "key_points": ["nejdůležitější body, fakta a čísla, max. 8 bodů"],
   "tickers": [{"ticker": "AAPL", "company": "Apple", "view": "pozitivní|negativní|neutrální|nákup|prodej", "note": "proč, max. 1 věta"}],
-  "takeaway": "co si z videa odnést, 1 věta"
+  "takeaway": "co si z toho odnést, 1 věta"
 }
-Pokud video nezmiňuje konkrétní akcie, vrať prázdný seznam tickers. Nevymýšlej nic, co ve videu nezaznělo."""
+Pokud nejsou zmíněné konkrétní akcie, vrať prázdný seznam tickers. Nevymýšlej nic, co v obsahu nezaznělo. Reklamy vynech."""
+KINDS = {"youtube": ("Video", "video z YouTube"), "podcast": ("Podcast", "epizodu podcastu (zvuk)"), "web": ("Článek", "článek z webu")}
 
-DIGEST_PROMPT = """Jsi redaktor osobního investičního zpravodaje. Níže jsou shrnutí videí z YouTube kanálů za období {period} k tématu „{topic}“.
-Napiš z nich česky souhrnný článek v Markdownu pro jednoho čtenáře (investora), který videa neviděl. Struktura:
+
+def kind_of(it):
+    return it.get("kind", "youtube")
+
+
+def source_prompt(kind):
+    return SOURCE_PROMPT.replace("{what}", KINDS[kind][1])
+
+
+DIGEST_PROMPT = """Jsi redaktor osobního zpravodaje. Níže jsou shrnutí videí, podcastů a článků za období {period} k tématu „{topic}“.
+Napiš z nich česky souhrnný článek v Markdownu pro jednoho čtenáře, který zdroje neviděl, neslyšel ani nečetl. Struktura:
 # výstižný titulek
 krátký úvod (2-3 věty: co bylo hlavním tématem období)
 ## Hlavní témata
-3-6 témat napříč kanály, u každého kdo co tvrdí (jméno kanálu tučně)
+3-6 témat napříč zdroji, u každého kdo co tvrdí (jméno kanálu, podcastu nebo webu tučně)
 ## Zmíněné akcie
-tabulka | Akcie | Kanál | Názor | Poznámka | — jen akcie, které skutečně zazněly
+tabulka | Akcie | Zdroj | Názor | Poznámka | — jen akcie, které skutečně zazněly; když žádné nezazněly, celou tuto sekci vynech
 ## Kde se autoři shodují a kde ne
 ## Co si odnést
 3-5 odrážek
 Piš věcně, bez úvodních frází, nic si nevymýšlej. Na konci nepřidávej seznam zdrojů (doplní se automaticky).
 
-SHRNUTÍ VIDEÍ:
+SHRNUTÍ ZDROJŮ:
 {items}"""
 
 
@@ -176,9 +193,7 @@ def channel_videos(src):
 
 # ---------------------------------------------------------------- Zpracování
 
-def summarize_video(model, v):
-    text, usage = gemini(model, [{"file_data": {"file_uri": v["url"]}}, {"text": VIDEO_PROMPT}],
-                         json_mode=True, low_res=True)
+def parse_summary(text, usage):
     try:
         data = json.loads(text)
         if isinstance(data, list) and data and isinstance(data[0], dict):  # Gemini občas zabalí objekt do seznamu
@@ -191,9 +206,24 @@ def summarize_video(model, v):
     return data
 
 
+def summarize_item(model, v):
+    if kind_of(v) != "youtube":
+        import sources
+        return sources.summarize(model, v)
+    return parse_summary(*gemini(model, [{"file_data": {"file_uri": v["url"]}}, {"text": source_prompt("youtube")}],
+                                 json_mode=True, low_res=True))
+
+
+def source_items(src):
+    if src.get("type") == "youtube":
+        return channel_videos(src)
+    import sources
+    return sources.new_items(src)
+
+
 def item_text(it):
     s = it.get("summary_data") or {}
-    lines = [f"### {it['source']}: {it['title']} ({it['published'][:10]})", s.get("summary", "")]
+    lines = [f"### {KINDS[kind_of(it)][0]} – {it['source']}: {it['title']} ({(it.get('original') or it['published'])[:10]})", s.get("summary", "")]
     lines += ["- " + p for p in s.get("key_points", [])]
     for t in s.get("tickers", []):
         lines.append(f"- Akcie {t.get('ticker')} ({t.get('company')}): {t.get('view')} – {t.get('note')}")
@@ -260,7 +290,9 @@ def make_digest(cfg, topic, items, trial=False):
     prompt = DIGEST_PROMPT.format(period=period, topic=topic["name"], items="\n\n".join(item_text(i) for i in new))
     md, usage = gemini(cfg.get("digest_model") or cfg["model"], [{"text": prompt}])
     md = re.sub(r"^```(?:markdown)?\s*|\s*```$", "", md.strip())
-    md += "\n\n## Zdroje\n\n" + "\n".join(f"- **{i['source']}**: [{i['title']}]({i['url']})" for i in reversed(new))
+    md += "\n\n## Zdroje\n\n" + "\n".join(
+        f"- **{i['source']}**: [{i['title'].replace('[', '(').replace(']', ')')}]({i['url'].replace('(', '%28').replace(')', '%29')})"
+        for i in reversed(new))
     title = next((l[2:].strip() for l in md.splitlines() if l.startswith("# ")), f"{topic['name']} – souhrn")
     # Čas v ID: více článků za den se nepřepíše a po smazání se stejná adresa epizody nepoužije znovu.
     did = NOW.astimezone(TZ).strftime("%Y-%m-%d-%H%M%S")
@@ -274,7 +306,7 @@ def make_digest(cfg, topic, items, trial=False):
     save(digest_path(topic["id"], did), digest)
     idx.insert(0, {k: digest[k] for k in ("id", "title", "created", "period_from", "period_to", "count", "items", "trial") if k in digest})
     save(index_path(topic["id"]), idx)
-    log(f"  Článek {did}: {title} ({len(new)} videí)")
+    log(f"  Článek {did}: {title} ({len(new)} zdrojů)")
     return digest
 
 
@@ -318,34 +350,44 @@ def process_topic(cfg, topic, state, force, trial=False, trial_podcast=False):
     for src in topic.get("sources", []):
         if quota_hit:
             break
-        if not src.get("enabled", True) or src.get("type") != "youtube":
+        if not src.get("enabled", True) or src.get("type") not in KINDS:
             continue
         try:
-            vids = channel_videos(src)
+            vids = source_items(src)
+            src.pop("error", None)
         except Exception as e:  # noqa: BLE001
-            log(f"  ! {src.get('handle')}: {e}")
+            src["error"] = str(e)[:200]  # ukáže se v nastavení u zdroje
+            log(f"  ! {src.get('handle') or src.get('url')}: {e}")
             continue
-        for v in vids:
-            if quota_hit:
+        web_done = 0
+        for v in sorted(vids, key=lambda x: x["published"], reverse=True):
+            if quota_hit or web_done >= MAX_WEB_PER_RUN:
                 break
             old = by_id.get(v["id"])
+            if old and old["status"] == "ok" and src.get("single"):
+                src["done"] = True
             if old and (old["status"] == "ok" or old.get("attempts", 0) >= MAX_ATTEMPTS):
                 continue
-            if not old and v["published"] < cutoff:
+            if not old and not src.get("single") and v["published"] < cutoff:
                 continue
-            it = old or {**v, "status": "new", "attempts": 0}
-            log(f"  Video: {v['source']} – {v['title']}")
+            web_done += kind_of(v) == "web"
+            it = old or {**{k: x for k, x in v.items() if not k.startswith("_")}, "status": "new", "attempts": 0}
+            log(f"  {KINDS[kind_of(v)][0]}: {v['source']} – {v['title']}")
             try:
-                it["summary_data"] = summarize_video(cfg["model"], v)
+                it["summary_data"] = summarize_item(cfg["model"], v)
                 it["status"], it["error"] = "ok", None
+                if src.get("single"):
+                    src["done"] = True
             except QuotaError as e:
-                log(f"    ! {e} -> zbytek videí zpracuji při dalším běhu")
+                log(f"    ! {e} -> zbytek zpracuji při dalším běhu")
                 quota_hit = True
                 continue
             except Exception as e:  # noqa: BLE001
                 it["attempts"] = it.get("attempts", 0) + 1
                 it["status"], it["error"] = "error", str(e)[:300]
-                if "HTTP 403" in it["error"]:  # členské, soukromé nebo živé video: Gemini ho nenačte
+                if type(e).__name__ == "Unavailable":
+                    it["attempts"] = MAX_ATTEMPTS
+                if "Gemini HTTP 403" in it["error"] and kind_of(v) == "youtube":  # členské, soukromé nebo živé video: Gemini ho nenačte
                     it["attempts"] = MAX_ATTEMPTS
                     it["error"] = "Video není veřejně dostupné (členské, soukromé nebo živý přenos)."
                 log(f"    ! {it['error']}")
@@ -463,7 +505,7 @@ def main():
             process_topic(cfg, topic, state, force)
     state["last_run"] = NOW.isoformat()
     save(DATA / "state.json", state)
-    save(DATA / "config.json", cfg)  # doplněná ID kanálů
+    save(DATA / "config.json", cfg)  # doplněná ID kanálů, adresy RSS a chyby zdrojů
 
 
 if __name__ == "__main__":

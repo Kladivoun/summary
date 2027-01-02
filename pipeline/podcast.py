@@ -1,4 +1,4 @@
-# (c) 2026 KeCl v1.4
+# © 2026 KeCl · v1.5
 """Kefův sumarizátor - audio podcast ze souhrnného článku.
 
 1. Gemini napíše z článku scénář rozhovoru dvou moderátorů (česky).
@@ -31,10 +31,10 @@ SCRIPT_PROMPT = """Napiš česky scénář podcastu „Kefův sumarizátor – {
 Moderují ho dva lidé: Adam a Eva. Mluví přirozeně, věcně a s lehkým nadhledem, střídají se, doplňují a občas si oponují.
 Délka je důležitá: celkem MINIMÁLNĚ {words} slov (asi {minutes} minut poslechu), tedy zhruba {turns} replik po 3 až 6 větách.
 Raději jdi do hloubky: u každého tématu a akcie vysvětli souvislosti a argumenty autorů z článku. Vycházej POUZE z článku níže, nic si nevymýšlej.
-Struktura: krátké přivítání a o čem díl bude, hlavní témata týdne (u každého, který kanál co tvrdí),
-zmíněné akcie a názory autorů, kde se autoři shodují a kde ne, co si z týdne odnést, krátké rozloučení.
+Struktura: krátké přivítání a o čem díl bude, hlavní témata týdne (u každého, který zdroj co tvrdí),
+zmíněné akcie a názory autorů (jen pokud v článku jsou), kde se autoři shodují a kde ne, co si z týdne odnést, krátké rozloučení.
 Piš pro poslech: žádné tabulky, odrážky, emoji ani zkratky; čísla a tickery piš tak, jak se vyslovují
-(„Nvidia“, „dvacet šest procent“, „ticker M U, tedy Micron“). Kanály jmenuj jejich názvy.
+(„Nvidia“, „dvacet šest procent“, „ticker M U, tedy Micron“). Kanály, podcasty a weby jmenuj jejich názvy.
 Vrať pouze JSON: {{"title": "název dílu", "turns": [{{"speaker": "Adam", "text": "..."}}, {{"speaker": "Eva", "text": "..."}}]}}
 
 ČLÁNEK:
@@ -212,7 +212,7 @@ def write_feed(topic, eps, base):
         dt_pub = run.dt.datetime.fromisoformat(e["published"])
         items.append(f"""    <item>
       <title>{escape(e['title'])}</title>
-      <description>{escape('Souhrn videí z YouTube k tématu ' + topic['name'] + '. Článek: ' + page + '/' + e['digest'])}</description>
+      <description>{escape('Souhrn videí, podcastů a článků k tématu ' + topic['name'] + '. Článek: ' + page + '/' + e['digest'])}</description>
       <enclosure url="{escape(e['url'])}" length="{e['bytes']}" type="audio/mpeg"/>
       <guid isPermaLink="false">{escape(e['url'])}</guid>
       <pubDate>{format_datetime(dt_pub)}</pubDate>
@@ -226,7 +226,7 @@ def write_feed(topic, eps, base):
     <link>{escape(page)}</link>
     <atom:link href="{escape(base + 'podcast/' + topic['id'] + '.xml')}" rel="self" type="application/rss+xml"/>
     <language>cs</language>
-    <description>{escape('Týdenní audio souhrn YouTube kanálů k tématu ' + topic['name'] + '. Generuje Kefův sumarizátor.')}</description>
+    <description>{escape('Audio souhrn videí, podcastů a článků k tématu ' + topic['name'] + '. Generuje Kefův sumarizátor.')}</description>
     <itunes:author>Kefův sumarizátor</itunes:author>
     <itunes:image href="{escape(cover)}"/>
     <image><url>{escape(cover)}</url><title>{escape('Kefův sumarizátor – ' + topic['name'])}</title><link>{escape(page)}</link></image>
