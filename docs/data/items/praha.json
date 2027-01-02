@@ -1,5 +1,57 @@
 [
   {
+    "id": "15rWpoALl1U",
+    "title": "V Praze 8 běží Sbírka pro dobrou věc: Potrvá do poloviny ledna",
+    "url": "https://www.youtube.com/watch?v=15rWpoALl1U",
+    "published": "2027-01-02T07:00:38+00:00",
+    "source": "Praha TV",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "V Praze 8 probíhá již více než deset let charitativní sbírka pro dobrou věc, která potrvá do poloviny ledna. Do sbírky se zapojilo celkem 20 základních a mateřských škol, kde mohou žáci, rodiče a veřejnost odevzdávat nepotřebné věci pro děti do 15 let. Sbírá se oblečení, hračky, kočárky, autosedačky i knížky. Shromážděné věci budou roztříděny a nabídnuty na speciálním trhu, přičemž výtěžek podpoří klokánky a centrum integrace dětí a mládeže.",
+      "key_points": [
+        "Praha 8 pořádá charitativní sbírku pro dobrou věc již více než 10 let.",
+        "Sbírka probíhá do poloviny ledna a zapojilo se do ní 20 základních a mateřských škol.",
+        "Sbírají se věci pro děti do 15 let, včetně oblečení, hraček, knížek či autosedaček.",
+        "Nasbírané věci putují do kulturního domu k roztřídění.",
+        "Na konci ledna proběhne speciální trh, kde si lidé mohou věci vzít zdarma nebo za symbolický příspěvek.",
+        "Výtěžek ze sbírky podpoří klokánky a centrum integrace dětí a mládeže.",
+        "Neprodané věci budou odvezeny Diecézní charitě Broumov."
+      ],
+      "tickers": [],
+      "takeaway": "Charitativní sbírka v Praze 8 umožňuje veřejnosti darovat nepotřebné věci pro děti do 15 let prostřednictvím místních škol a podpořit tak dobrou věc.",
+      "tokens": 8405
+    },
+    "error": null,
+    "processed": "2027-01-02T11:31:59.908967+00:00"
+  },
+  {
+    "id": "GnmHO6FGP5I",
+    "title": "Roční Lítačka má v Praze zdražit o 1 100 korun: O novém tarifu bude vedení města ještě hlasovat",
+    "url": "https://www.youtube.com/watch?v=GnmHO6FGP5I",
+    "published": "2027-01-02T07:00:32+00:00",
+    "source": "Praha TV",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Magistrátní koalice v Praze se shodla na zdražení ročního kupónu na MHD o 1 100 korun od července 2027. Cena tak vzroste ze současných 3 650 korun na 4 750 korun, což představuje nárůst zhruba o 30 procent. Vedení města chce tímto krokem vyrovnat inflaci a financovat rozvoj dopravy, jako jsou nové tramvajové tratě a linky metra D. Obyvatelé Prahy v anketě zdražení vesměs kritizují, ale někteří uznávají, že se jedná o reakci na ekonomickou situaci. Změny by se v budoucnu mohly dotknout i cen měsíčních a čtvrtletních kupónů, což zatím není definitivní.",
+      "key_points": [
+        "Roční kupón na pražskou MHD (Litačka) má zdražit o 1 100 korun od července 2027.",
+        "Cena ročního předplatného stoupne z 3 650 Kč na 4 750 Kč (nárůst o cca 30 %).",
+        "Průměrné denní náklady cestujících se zvýší z 10 Kč na zhruba 13 Kč.",
+        "Zdražení má pomoci financovat provoz, nové tramvajové tratě a linku metra D.",
+        "Vedení města obhajuje krok snahou navázat cenu kupónu na vývoj inflace a vyrovnat náklady.",
+        "Zatím není jasné, zda se zdražení dotkne i měsíčních a čtvrtletních kupónů.",
+        "Elektronický kupón si cestující mohou v současnosti pořídit až 60 dní před začátkem jeho platnosti."
+      ],
+      "tickers": [],
+      "takeaway": "Cestující v Praze si od července 2027 připlatí za roční kupón na MHD o 1 100 korun více kvůli inflaci a rozvoji dopravy.",
+      "tokens": 19460
+    },
+    "error": null,
+    "processed": "2027-01-02T11:31:59.908967+00:00"
+  },
+  {
     "id": "lSYFuxnCg1k",
     "title": "Zprávy 1. 1. 2027",
     "url": "https://www.youtube.com/watch?v=lSYFuxnCg1k",
