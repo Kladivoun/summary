@@ -139,6 +139,32 @@
           "enabled": true
         }
       ]
+    },
+    {
+      "id": "test",
+      "name": "Test",
+      "schedule": {
+        "frequency": "manual"
+      },
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.investicniweb.cz/",
+          "enabled": true
+        },
+        {
+          "type": "web",
+          "url": "https://cs.wikipedia.org/wiki/Inflace",
+          "single": true,
+          "enabled": true
+        },
+        {
+          "type": "podcast",
+          "url": "https://podcasts.apple.com/cz/podcast/kecy-a-politika/id1566153429?l=cs&i=1000809856929",
+          "single": true,
+          "enabled": true
+        }
+      ]
     }
   ]
 }
