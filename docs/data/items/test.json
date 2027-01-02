@@ -1,0 +1,187 @@
+[
+  {
+    "id": "web-056acfbe2c9810df",
+    "kind": "web",
+    "title": "Inflace – Wikipedie",
+    "url": "https://cs.wikipedia.org/wiki/Inflace",
+    "published": "2027-01-02T11:17:30.516460+00:00",
+    "source": "nadace Wikimedia",
+    "original": "2004-05-05T00:00:00+00:00",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Článek komplexně rozebírá pojem inflace, její definice, různé ekonomické pohledy na její příčiny a dopady na hospodářství. Věnuje se jak straně poptávky, tak nabídky, přičemž zohledňuje přístupy hlavního proudu, monetaristů, rakouské školy i postkeynesovců. Dále text popisuje historické příklady významných hyperinflací a vývoj inflace v českých zemích a samostatné České republice. Závěrem se zabývá nástroji měnové politiky a regulací inflace, včetně kritiky cílování inflace centrálními bankami.",
+      "key_points": [
+        "Inflace je definována jako nárůst všeobecné cenové hladiny zboží a služeb, případně jako snížení kupní síly peněz.",
+        "Hlavní proud ekonomie vidí hlavní příčinu v nadměrném růstu peněžní zásoby, zatímco jiné školy poukazují na poptávkové či nabídkové šoky a distribuční konflikty.",
+        "Mezi hlavní ukazatele míry inflace patří index spotřebitelských cen (CPI), index cen výrobců (PPI) a deflátor HDP.",
+        "Negativní dopady zahrnují snižování reálné hodnoty úspor, mzdově-cenovou spirálu, alokační neefektivnost a v nejhorším případě hyperinflaci.",
+        "Historické příklady hyperinflace zahrnují Výmarskou republiku, Zimbabwe nebo Venezuelu, kde roli sehrálo nadměrné tisknutí peněz či monetizace dluhu.",
+        "V České republice dosáhla po roce 1989 výrazné hodnoty porevoluční liberalizace a následně pak vysoká inflace v letech 2021 až 2023.",
+        "Centrální banky bojují proti inflaci především pomocí měnové politiky, zejména zvyšováním úrokových sazeb.",
+        "Kritici cílování inflace z řad rakouské školy či postkeynesovců považují centrální plánování úrokových sazeb za škodlivé pro reálnou ekonomiku."
+      ],
+      "tickers": [],
+      "takeaway": "Inflace představuje složitý makroekonomický jev ovlivněný peněžní zásobou, poptávkou, nabídkou i očekáváními, přičemž její kontrola zůstává klíčovým a často diskutovaným úkolem centrálních bank.",
+      "tokens": 22383
+    },
+    "error": null,
+    "processed": "2027-01-02T11:17:30.516460+00:00"
+  },
+  {
+    "id": "web-2f5ecb7fe6e3b5d8",
+    "kind": "web",
+    "title": "AI revoluci Evropa totálně zaspala. Dokáže se ještě vrátit do hry?",
+    "url": "https://www.investicniweb.cz/akcie/334856-evropa-zaspala-ai-revoluci",
+    "published": "2027-01-02T10:55:00+00:00",
+    "source": "Investiční web",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Evropská unie výrazně zaostává v oblasti umělé inteligence za USA a Čínou, přičemž disponuje pouhými pěti procenty globálního výpočetního výkonu. EU sice plánuje zvýšit svůj podíl do roku 2030 na patnáct procent, tyto plány však narážejí na pomalé byrokratické procesy a nutnost masivních investic do infrastruktury. V USA mezitím investice do AI dosahují rekordních rozměrů a překonávají historické megaprojekty, jako byla výstavba železnic. Tento technologický boom však zároveň prohlubuje ekonomickou nerovnost, kdy z růstu produktivity těží především vlastníci kapitálu na úkor zaměstnanců.",
+      "key_points": [
+        "Spojené státy disponují 78 % globálního výpočetního výkonu pro AI, Čína 11 % a Evropa pouze 5 %.",
+        "EU plánuje do roku 2030 ztrojnásobit svůj podíl na výpočetním výkonu na 15 %.",
+        "Dosažení evropských cílů vyžaduje masivní výstavbu datových center a posílení energetické infrastruktury.",
+        "Podíl výdajů na AI infrastrukturu v USA by mohl dosáhnout 3,63 % HDP.",
+        "Produktivita amerických pracovníků vzrostla od roku 2000 o 72 %, ale reálná hodinová mzda jen o 25 %.",
+        "Reálné firemní zisky v USA vzrostly od roku 2000 o 237 %.",
+        "Od spuštění ChatGPT v listopadu 2022 se ekonomická nerovnost a rozdíl mezi mzdami a produktivitou dále prohloubily."
+      ],
+      "tickers": [],
+      "takeaway": "Zatímco USA a Čína dominují v budování AI infrastruktury, Evropa zaostává a čelí výzvám spojeným s nutností masivních investic, které navíc urychlují růst ekonomické nerovnosti ve prospěch vlastníků kapitálu.",
+      "tokens": 1380
+    },
+    "error": null,
+    "processed": "2027-01-02T11:17:30.516460+00:00"
+  },
+  {
+    "id": "web-02bb9ab0075199cc",
+    "kind": "web",
+    "title": "Nový rok, lepší investice? 10 otázek, které byste si měli položit",
+    "url": "https://www.investicniweb.cz/financni-gramotnost/334551-chcete-v-novem-roce-investovat-lepe-zacnete-temito-10-otazkami",
+    "published": "2027-01-02T05:32:00+00:00",
+    "source": "Investiční web",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Začátek nového roku je ideální příležitostí k revizi investiční strategie a kontrole, zda portfolio odpovídá vašim cílům. Úspěšné investování nestojí na předvídání trhu či časování, nýbrž na kvalitní strategii, disciplíně a dodržování základních pravidel. Článek nabízí deset klíčových otázek od prověření účelu portfolia a diverzifikace až po minimalizaci poplatků a zvládání emocí. Největším nepřítelem investora bývá on sám, a proto někdy představuje nejlepší krok právě žádná aktivní změna.",
+      "key_points": [
+        "Úspěšné investování stojí na kvalitní strategii, disciplíně a vyhýbání se chybám.",
+        "Portfolio musí mít jasný účel a odpovídat investičnímu horizontu i finančním možnostem.",
+        "Diverzifikace napříč regiony a sektory snižuje závislost na jediném scénáři.",
+        "Poplatky významně ovlivňují konečný kapitál, přičemž nízké náklady jsou předvídatelnou výhodou.",
+        "Likvidní finanční rezerva zabraňuje nutnosti prodávat investice v nevhodnou chvíli.",
+        "Pravidelné investování bez ohledu na náladu na trzích omezuje riziko špatného načasování.",
+        "Pravidelné rebalancování vrací portfolio k původní cílové alokaci.",
+        "Častá kontrola účtu představuje behaviorální past vedoucí k impulzivním rozhodnutím."
+      ],
+      "tickers": [],
+      "takeaway": "Pro dlouhodobý investiční úspěch je klíčová jednoduchost, globální diverzifikace, nízké poplatky a disciplína, přičemž nejlepší volbou může být v novém roce nic neměnit.",
+      "tokens": 2613
+    },
+    "error": null,
+    "processed": "2027-01-02T11:17:30.516460+00:00"
+  },
+  {
+    "id": "web-c6376d7fe842b03b",
+    "kind": "web",
+    "title": "Rok 2026 investory zaskočil. Kdo vydělal, kde se nafoukla bublina a co přijde dál?",
+    "url": "https://www.investicniweb.cz/video/334810-investicni-rok-2026-zabza-berka",
+    "published": "2027-01-01T14:55:00+00:00",
+    "source": "Investiční web",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "{\n  \"summary\": \"Novoroční speciál podcastu Nahoru, nebo dolů s Petrem Žabžou z Air Bank a Janem Berkou z Portu bilancuje investiční rok 2026 a přináší výhled na rok 2027. Odborníci se shodují, že investoři by měli být v příštím roce obezřetnější vůči přetrvávajícím rizikům. Diskutují o klíčových momentech roku, mezi které patřilo fungování Fedu, dění na ropném trhu nebo vývoj kolem technologických společností. Článek rovněž upozorňuje na překvapivý propad některých akcií navzdory rostoucím tržbám.\",\n  \"key_points\": [\n    \"Petr Žabža označil za osobnost roku šéfa Fedu Kevina Warshe, který podle něj ustál politický tlak Bílého domu.\",\n    \"Jan Berka kritizoval šéfa SEC Paula Atkinse kvůli podezřením z obchodování na základě neveřejných informací.\",\n    \"Největším dramatem na trhu s ropou byl konflikt s Íránem a uzavření Hormuzského průlivu.\",\n    \"Jan Berka označil za drama roku kauzu kolem společnosti NVIDIA a jejího šéfa Jensena Huanga.\",\n    \"Petr Žabža upozornil na propad akcií společnosti NVIDIA navzdory jejímu silnému růstu tržeb.\",\n    \"Jan Berka považoval za překvapení nečekaný klid a nízkou volatilitu na dluhopisových trzích během roku 2026.\"\n  ],\n  \"tickers\": [\n    {\n      \"ticker\": \"NVDA\",\n      \"company\": \"NVIDIA\",\n      \"negativní\",\n      \"note\": \"Akcie prudce propadly navzdory růstu tržeb kvůli obavám z řízení firmy a závislosti na šéfovi.\"\n    }\n  ],\n  \"takeaway\": \"Investoři by měli v novém roce zachovat obezřetnost, protože trhy v uplynulém období čelily řadě geopolitických rizik a nečekaných zvratů.\"\n}",
+      "key_points": [],
+      "tickers": [],
+      "takeaway": "",
+      "tokens": 2278
+    },
+    "error": null,
+    "processed": "2027-01-02T11:17:30.516460+00:00"
+  },
+  {
+    "id": "web-a225996d66e17705",
+    "kind": "web",
+    "title": "Nový rok, lepší investor? Sedm návyků, které mohou zachránit vaše portfolio před zbytečnými chybami",
+    "url": "https://www.investicniweb.cz/investicni-strategie/334682-sedm-investicnich-predsevzeti-na-novy-rok-pro-chytrejsi-investovani-v-novem-roce",
+    "published": "2027-01-01T10:58:00+00:00",
+    "source": "Investiční web",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Článek představuje sedm investičních předsevzetí pro nový rok, která se zaměřují na potlačení vlastních chyb a emocí namísto neustálého hledání nových příležitostí. Klíčem k dlouhodobému úspěchu je omezení každodenního sledování portfolia, dodržování stanoveného plánu a automatizace pravidelných nákupů. Autor doporučuje vyhýbat se nahánění minulých vítězů a zbytečné složitosti portfolia, které často vedou k impulzivním rozhodnutím. Závěrem vyzývá k pravidelnému vyhodnocování vlastního investičního chování a potlačení snahy předpovídat krátkodobé tržní krize.",
+      "key_points": [
+        "Omezit sledování portfolia na maximálně jednou měsíčně a vyhnout se pozornosti věnované krátkodobé volatilitě.",
+        "Přestat nahánět minulé vítěze a zaměňovat historickou výkonnost za budoucí potenciál.",
+        "Sepsat si jasný investiční plán definující horizont, toleranci k riziku a pravidla pro rebalancování.",
+        "Využít automatizaci pravidelných investic a nesnažit se neustále odhadovat ideální okamžik pro vstup na trh.",
+        "Odstranit zbytečnou komplexitu portfolia a vyhnout se nadbytečným tematickým ETF, které nepřinášejí skutečnou diverzifikaci.",
+        "Ignorovat každodenní mediální šum a nesnažit se předpovídat každou makroekonomickou krizi.",
+        "Provádět pravidelný roční behaviorální audit zaměřený na kvalitu vlastních rozhodnutí.",
+        "Dlouhodobý úspěch často závisí na menším množství obchodování a vyšší disciplíně."
+      ],
+      "tickers": [],
+      "takeaway": "Lepších investičních výsledků nedosáhnete složitější analýzou, ale potlačením vlastních chyb, menším počtem impulzivních obchodů a dodržováním disciplíny.",
+      "tokens": 3801
+    },
+    "error": null,
+    "processed": "2027-01-02T11:17:30.516460+00:00"
+  },
+  {
+    "id": "web-d20e503e6b4ec935",
+    "kind": "web",
+    "title": "Investiční past roku 2027? Experti radí zapomenout na staré triky a změnit taktiku",
+    "url": "https://www.investicniweb.cz/akcie/334675-kam-investovat-v-roce-2027",
+    "published": "2027-01-01T05:32:00+00:00",
+    "source": "Investiční web",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Článek přináší pohled pěti českých expertů na investiční strategie a očekávaný vývoj finančních trhů v roce 2027. Shodují se, že skončila éra plošného nakupování při každém poklesu a do popředí se dostává selektivita, kvalita firem, cash flow a reálné valuace. Mezi hlavní zmiňovaná rizika patří přetrvávající inflace, možný růst sazeb Fedu, geopolitika a nejistota spojená s návratností investic do umělé inteligence. Jako atraktivní oblasti experti vidí širší využití AI, energetickou infrastrukturu, dluhopisy či defenzivní sektory jako zdravotnictví.",
+      "key_points": [
+        "Rok 2027 bude vyžadovat větší selektivitu a zaměření na fundamenty firem namísto plošného dokupování poklesů.",
+        "Inflace v USA se drží nad 3 % a americká centrální banka může dále zvyšovat úrokové sazby.",
+        "Americké akcie nadále nabízejí příležitosti, zejména u firem, které dokážou AI proměnit ve vyšší marže.",
+        "Velký potenciál má energetická infrastruktura, výroba elektřiny a přenosové sítě těžící z rozvoje datových center.",
+        "Konzervativní investoři nacházejí po letech zajímavé výnosy u kvalitních státních dluhopisů.",
+        "Hlavními riziky pro trhy jsou lepivá inflace, vyšší sazby, geopolitické napětí a případné splasknutí AI bubliny.",
+        "Někteří experti doporučují opatrnost u předražených technologických titulů a preferují defenzivní sektory jako farmacii nebo utility.",
+        "Pro začínající investory a děti experti doporučují nákup konkrétních známých akcií či globálních ETF jako edukační nástroj."
+      ],
+      "tickers": [],
+      "takeaway": "V roce 2027 se vyplatí zapomenout na staré triky, vinit trh z emocí a sázet na slepý růst; úspěch bude stát na pečlivé selekci, kvalitních fundamentech firem a diverzifikaci.",
+      "tokens": 4303
+    },
+    "error": null,
+    "processed": "2027-01-02T11:17:30.516460+00:00"
+  },
+  {
+    "id": "pod-3a71ad1f409ca33d",
+    "kind": "podcast",
+    "title": "Kecy a politika 298: Nominace Zlatá kozenka 2026",
+    "url": "https://podcasts.apple.com/cz/podcast/kecy-a-politika/id1566153429?l=cs&i=1000809856929",
+    "published": "2026-12-28T23:00:00+00:00",
+    "source": "Kecy a politika",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Podcast Kecy a politika probírá nominace na Zlatou kozenku 2023, události kolem Vánoc a politické dění. Diskutují se nominovaní v deseti kategoriích a blížící se vyhlášení vítězů, které proběhne 21. ledna. Probírá se také situace v médiích, jako je rozhlas či televize, a politické kauzy. V závěru se autoři zaměřují na otázky zahraniční politiky a financování.",
+      "key_points": [
+        "Nominace na Zlatou kozenku 2023 probíhají a vyhlášení vítězů bude 21. ledna.",
+        "Diskuse o politických kauzách, médiích a stavu společnosti.",
+        "Zmínka o úspěších ve střelnici v Bílsku a provozu tamního hostince.",
+        "Komentáře k politické situaci, financování a dalším aktuálním tématům.",
+        "Zmínka o divadelních zájezdech a dalších kulturních aktivitách."
+      ],
+      "tickers": [],
+      "takeaway": "Podcast přináší přehled nominací na Zlatou kozenku a komentuje aktuální společenské a politické dění.",
+      "tokens": 114814,
+      "minutes": 76
+    },
+    "error": null,
+    "processed": "2027-01-02T11:17:30.516460+00:00"
+  }
+]

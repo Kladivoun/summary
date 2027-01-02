@@ -150,19 +150,25 @@
         {
           "type": "web",
           "url": "https://www.investicniweb.cz/",
-          "enabled": true
+          "enabled": true,
+          "feed_url": "https://www.investicniweb.cz/rss.xml",
+          "name": "Investiční web"
         },
         {
           "type": "web",
           "url": "https://cs.wikipedia.org/wiki/Inflace",
           "single": true,
-          "enabled": true
+          "enabled": true,
+          "name": "Inflace – Wikipedie",
+          "done": true
         },
         {
           "type": "podcast",
           "url": "https://podcasts.apple.com/cz/podcast/kecy-a-politika/id1566153429?l=cs&i=1000809856929",
           "single": true,
-          "enabled": true
+          "enabled": true,
+          "name": "Kecy a politika 298: Nominace Zlatá kozenka 2026",
+          "done": true
         }
       ]
     }
