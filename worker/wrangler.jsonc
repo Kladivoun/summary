@@ -1,4 +1,4 @@
-// (c) 2026 KeCl v1.4
+// © 2026 KeCl · v1.7
 {
   "name": "kefa-summary-auth",
   "main": "src/index.js",
@@ -10,7 +10,10 @@
   "vars": {
     "GITHUB_REPO": "kladivoun/summary",
     "ALLOWED_ORIGIN": "https://kladivoun.github.io"
-  }
+  },
+  // počítadlo návštěv, úložiště se založí samo při nasazení
+  "durable_objects": { "bindings": [{ "name": "COUNTER", "class_name": "Counter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }]
   // V administraci Cloudflare (Settings → Variables and Secrets, typ Secret):
   // GITHUB_TOKEN, GOOGLE_CLIENT_ID, ALLOWED_EMAIL
 }

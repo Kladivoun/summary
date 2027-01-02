@@ -1,6 +1,7 @@
-// (c) 2026 KeCl v1.4
+// © 2026 KeCl · v1.7
 // Ověří Google přihlášení a teprve pak sáhne tokenem na GitHub.
 // Umí jen: přečíst a uložit nastavení, spustit řádný nebo zkušební článek, vytvořit podcast k článku, smazat článek nebo podcast.
+// Bez přihlášení jen počítá návštěvy webu: ukládá jediné číslo, žádné údaje o návštěvnících.
 
 const CONFIG_PATH = 'docs/data/config.json';
 const WORKFLOW = 'kefa_summary.yml';
@@ -9,6 +10,16 @@ const CERTS_URL = 'https://www.googleapis.com/oauth2/v3/certs';
 const DELETE_ACTIONS = ['article_return', 'article', 'podcast'];
 const MAX_BODY = 200_000;
 const SKEW = 60; // tolerance hodin v sekundách
+
+export class Counter {
+  constructor(state) { this.db = state.storage; }
+
+  async fetch(request) {
+    let count = (await this.db.get('count')) || 0;
+    if (request.method === 'POST') await this.db.put('count', ++count);
+    return Response.json({ count });
+  }
+}
 
 class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -96,8 +107,16 @@ function validConfig(c) {
       && Array.isArray(t.sources) && t.sources.every(s => s && typeof s === 'object'));
 }
 
+async function visits(request, env, route) {
+  // Přičítá jen web sumarizátoru. Brání náhodnému, ne úmyslnému navyšování.
+  if (route === 'POST /hit' && request.headers.get('Origin') !== env.ALLOWED_ORIGIN) throw new HttpError(403, 'Nepovolený zdroj.');
+  const stub = env.COUNTER.get(env.COUNTER.idFromName('summary'));
+  return (await stub.fetch('https://counter/', { method: request.method })).json();
+}
+
 async function handle(request, env) {
   const route = `${request.method} ${new URL(request.url).pathname}`;
+  if (route === 'POST /hit' || route === 'GET /count') return visits(request, env, route);
   if (!['GET /config', 'PUT /config', 'POST /run', 'POST /trial', 'POST /podcast', 'POST /delete'].includes(route)) throw new HttpError(404, 'Neznámá adresa.');
   for (const name of ['GITHUB_TOKEN', 'GOOGLE_CLIENT_ID', 'ALLOWED_EMAIL'])
     if (!env[name]?.trim()) throw new HttpError(500, `Ve službě chybí hodnota ${name}.`);

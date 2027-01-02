@@ -111,16 +111,19 @@
 
   /* === ZÁPATÍ ============================================== */
   .app-footer {
-    padding: 12px 24px;
+    padding: 16px 12px;
     text-align: center;
     font-size: 0.8rem;
-    color: var(--text-muted);
-    background: var(--surface);
-    border-top: 1px solid var(--border);
+    opacity: 0.6;
+    white-space: nowrap;
   }
+  .app-footer .eye { width: 15px; height: 15px; margin-right: 4px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   /* === SUMARIZÁTOR ======================================== */
-  .header-actions { display: flex; gap: 8px; align-items: center; }
+  .header-actions { display: flex; gap: 8px; align-items: center; flex: none; }
+  /* Odkaz na Kefův portál: obrázek 40 px, dotyková plocha 44 px jako v ostatních aplikacích */
+  .portal { flex: none; width: 44px; height: 44px; padding: 2px; }
+  .portal img { display: block; width: 40px; height: 40px; border-radius: 10px; }
   .btn {
     font: inherit; font-size: 0.85rem; padding: 6px 14px; border-radius: 8px;
     border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer;
@@ -213,7 +216,7 @@
   .toast { position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 8px; font-size: 0.9rem; display: none; z-index: 10; }
   .hidden { display: none !important; }
   #audioBox audio { width: 100%; margin: 8px 0; }
-  @media (max-width: 350px) { .theme-toggle-hint { display: none; } }
+  @media (max-width: 385px) { .theme-toggle-hint { display: none; } }
   @media (max-width: 600px) {
     .app-header { padding: 10px 12px; }
     main { padding: 12px; }
@@ -245,6 +248,7 @@
     <span class="theme-toggle-label" id="themeLabel">Auto</span>
     <span class="theme-toggle-hint" id="themeHint">(noc)</span>
   </button>
+  <a class="portal" href="https://kladivoun.github.io/portal/" title="Kefův portál"><img src="icons/portal.png" alt="Kefův portál"></a>
   </div>
 </header>
 
@@ -358,7 +362,7 @@
 <div class="toast" id="toast"></div>
 
 <footer class="app-footer">
-  © 2026 KeCl · v1.6
+  © 2026 KeCl · v1.7<span id="visits" hidden> · <svg class="eye" viewBox="0 0 24 24" role="img" aria-label="Počet návštěv"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="visitCount"></span></span>
 </footer>
 
 <script>
@@ -423,7 +427,7 @@
 
 <script>
   // === SUMARIZÁTOR LOGIKA ===================================
-  const APP_VERSION = 'v1.6';
+  const APP_VERSION = 'v1.7';
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const WEEKDAYS = ['', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota', 'neděle'];
@@ -1007,7 +1011,26 @@
   }
   window.addEventListener('hashchange', route);
 
-  loadAuth().catch(() => { auth = null; }).then(loadConfig).then(route).catch(e => { $('article').innerHTML = `<p class="muted">Nepodařilo se načíst nastavení: ${esc(e.message)}</p>`; });
+  // --- Počítadlo návštěv ---
+  // Otevření webu = 1 návštěva, obnovení stejné karty se nepočítá.
+  // Číslo drží služba na Cloudflare, bez její odpovědi zůstane počítadlo skryté.
+  async function countVisit() {
+    if (!auth || location.hostname !== 'kladivoun.github.io') return; // místní kopie se nepočítá
+    try {
+      const KEY = 'summary-visit-counted', seen = sessionStorage.getItem(KEY);
+      const r = await fetch(auth.service_url.replace(/\/+$/, '') + (seen ? '/count' : '/hit'), { method: seen ? 'GET' : 'POST' });
+      if (!r.ok) return;
+      const { count } = await r.json();
+      if (!Number.isInteger(count)) return;
+      sessionStorage.setItem(KEY, '1');
+      $('visitCount').textContent = count.toLocaleString('cs-CZ');
+      $('visits').hidden = false;
+    } catch { /* služba je nedostupná */ }
+  }
+
+  const authLoaded = loadAuth().catch(() => { auth = null; });
+  authLoaded.then(countVisit);
+  authLoaded.then(loadConfig).then(route).catch(e => { $('article').innerHTML = `<p class="muted">Nepodařilo se načíst nastavení: ${esc(e.message)}</p>`; });
 </script>
 
 </body>
