@@ -216,12 +216,15 @@
   .toast { position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 8px; font-size: 0.9rem; display: none; z-index: 10; }
   .hidden { display: none !important; }
   #audioBox audio { width: 100%; margin: 8px 0; }
-  @media (max-width: 385px) { .theme-toggle-hint { display: none; } }
   @media (max-width: 600px) {
     .app-header { padding: 10px 12px; }
     main { padding: 12px; }
     .card { padding: 12px 14px; }
     #btnSettings { padding: 6px 10px; }
+    /* Na mobilu má přepínač režimu jen ikonu, text zůstává v aria-label */
+    .theme-toggle { width: 36px; height: 36px; padding: 0; justify-content: center; }
+    .theme-toggle .theme-toggle-label, .theme-toggle .theme-toggle-hint { display: none !important; }
+    .theme-toggle-icon { font-size: 1.2rem; }
     #btnSettings .lbl { display: none; }
     .app-header h1 { font-size: 1.05rem; }
     #digestTitle { font-size: 1.15rem; padding-left: 10px; }
@@ -409,6 +412,7 @@
         labelEl.textContent = 'Noc';
         hintEl.style.display = 'none';
       }
+      btn.setAttribute('aria-label', `Režim zobrazení: ${labelEl.textContent}. Přepnout.`);
     }
 
     btn.addEventListener('click', () => {
