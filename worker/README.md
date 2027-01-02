@@ -1,6 +1,6 @@
 # Google přihlášení do nastavení
 
-(c) 2026 KeCl v1.4
+© 2026 KeCl · v1.7
 
 Služba na Cloudflare Workers ověří Google účet a teprve pak přečte nebo uloží nastavení, případně spustí zpracování nebo mazání. GitHub token drží u sebe, do prohlížeče se nedostane. Vše se vejde do bezplatných tarifů (Workers: 100 000 požadavků denně, sestavení 3 000 minut měsíčně).
 
@@ -35,6 +35,10 @@ Dokud je `docs/data/auth.json` prázdný, web funguje postaru s tokenem v prohl�
 ## 4. Zapnutí na webu
 
 Do `docs/data/auth.json` doplň adresu služby (`https://kefa-summary-auth.….workers.dev`) a Client ID. Ani jedno není tajné.
+
+## Počítadlo návštěv
+
+Stejná služba drží i počet návštěv webu (`POST /hit` přičte, `GET /count` jen čte). Ukládá jediné číslo, žádné údaje o návštěvnících. Úložiště se založí samo při nasazení, nic se nenastavuje.
 
 ## Testy
 

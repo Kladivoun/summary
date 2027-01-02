@@ -1,7 +1,7 @@
-// (c) 2026 KeCl v1.4
+// © 2026 KeCl · v1.7
 import { test, before, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import worker from '../src/index.js';
+import worker, { Counter } from '../src/index.js';
 
 const env = { GITHUB_TOKEN: 'gh-secret', GOOGLE_CLIENT_ID: 'client-1', ALLOWED_EMAIL: 'Owner@example.com', GITHUB_REPO: 'o/r', ALLOWED_ORIGIN: 'https://web.example' };
 const b64u = x => Buffer.from(typeof x === 'string' ? x : JSON.stringify(x)).toString('base64url');
@@ -104,4 +104,17 @@ test('chybějící hodnota a chyba GitHubu mají srozumitelnou hlášku', async 
   const c = await call(await jwt(), 'PUT', '/config', { config: { topics: [] }, sha: 'x' });
   assert.equal(c.status, 409);
   assert.doesNotMatch(await c.text(), /gh-secret/);
+});
+
+test('počítadlo přičítá jen vlastnímu webu a nepotřebuje přihlášení', async () => {
+  const db = new Map();
+  const counter = new Counter({ storage: { get: async k => db.get(k), put: async (k, v) => void db.set(k, v) } });
+  const e = { ALLOWED_ORIGIN: env.ALLOWED_ORIGIN, COUNTER: { idFromName: n => n, get: () => ({ fetch: (u, o) => counter.fetch(new Request(u, o)) }) } };
+  const visit = (method, path, origin = env.ALLOWED_ORIGIN) => worker.fetch(new Request('https://w.example' + path, { method, headers: { Origin: origin } }), e);
+  assert.deepEqual(await (await visit('GET', '/count')).json(), { count: 0 });
+  assert.deepEqual(await (await visit('POST', '/hit')).json(), { count: 1 });
+  assert.equal((await visit('POST', '/hit', 'https://evil.example')).status, 403);
+  assert.equal((await visit('GET', '/hit')).status, 404);
+  assert.deepEqual(await (await visit('GET', '/count')).json(), { count: 1 });
+  assert.equal(calls.length, 0);
 });
