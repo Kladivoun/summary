@@ -136,7 +136,8 @@
           "type": "podcast",
           "url": "https://podcasts.apple.com/cz/podcast/kecy-a-politika/id1566153429",
           "name": "Kecy a politika",
-          "enabled": true
+          "enabled": true,
+          "feed_url": "https://anchor.fm/s/99c6e0b4/podcast/rss"
         }
       ]
     },

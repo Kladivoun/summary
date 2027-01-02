@@ -1,0 +1,54 @@
+[
+  {
+    "id": "pod-1e43e303e98d8f4d",
+    "kind": "podcast",
+    "title": "SPECIÁL Michal Steininger: Star Trek, nebo Star Wars? Knihy nezaniknou!",
+    "url": "https://podcasters.spotify.com/pod/show/kecyapolitika/episodes/SPECIL-Michal-Steininger-Star-Trek--nebo-Star-Wars--Knihy-nezaniknou-e3ud6cg",
+    "published": "2026-12-31T23:00:00+00:00",
+    "source": "Kecy a politika",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "V podcastu Kecy a politika hostí Michal Steinhauser diskuzi o knižním trhu, vydávání knih a vlivu umělé inteligence. Diskutuje se o tom, zda tištěné knihy ztrácejí na významu oproti audioknihám a e-knihám, a jak se mění role nakladatelů. Hosté rozebírají historický kontext knižního průmyslu, zájem čtenářů a vliv moderních technologií. Zaznívají názory na budoucnost knižního trhu a výzvy, kterým nakladatelství čelí.",
+      "key_points": [
+        "Michal Steinhauser hovoří o knižním trhu a vydávání knih.",
+        "Diskuse o klesajícím zájmu o tištěné knihy a růstu audioknih a e-knih.",
+        "Vliv umělé inteligence a nových technologií na knižní průmysl.",
+        "Historický pohled na vývoj čtenářství a knižní produkce za posledních 30 let.",
+        "Problémy spojené s distribucí a financováním knižních projektů.",
+        "Role nakladatelů v moderní době a adaptace na nové formáty."
+      ],
+      "tickers": [],
+      "takeaway": "Knižní trh prochází velkými změnami vlivem digitalizace a nových technologií, což mění způsob vydávání a konzumace knih.",
+      "tokens": 91003,
+      "minutes": 60
+    },
+    "error": null,
+    "processed": "2027-01-02T11:19:49.165690+00:00"
+  },
+  {
+    "id": "pod-3a71ad1f409ca33d",
+    "kind": "podcast",
+    "title": "Kecy a politika 298: Nominace Zlatá kozenka 2026",
+    "url": "https://podcasters.spotify.com/pod/show/kecyapolitika/episodes/Kecy-a-politika-298-Nominace-Zlat-kozenka-2026-e3v90t7",
+    "published": "2026-12-28T23:00:00+00:00",
+    "source": "Kecy a politika",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Podcast Kécy a politika probírá aktuální události a nominace na \"Zlatou kozenku\". Hosté komentují politické dění, volby a různé kauzy spojené s politiky a médii. Diskutují také o zahraniční politice, ekonomických otázkách a situaci na Ukrajině. V závěru hodnotí možné dopady politických rozhodnutí na společnost.",
+      "key_points": [
+        "Nominace na \"Zlatou kozenku\" a hodnocení politiků.",
+        "Diskuse o aktuálním politickém dění a volbách.",
+        "Komentáře k ekonomickým otázkám a situaci na Ukrajině.",
+        "Zhodnocení vlivu médií na veřejné mínění."
+      ],
+      "tickers": [],
+      "takeaway": "Politické dění přináší řadu kontroverzí a diskusí o směřování společnosti.",
+      "tokens": 114730,
+      "minutes": 76
+    },
+    "error": null,
+    "processed": "2027-01-02T11:19:49.165690+00:00"
+  }
+]
