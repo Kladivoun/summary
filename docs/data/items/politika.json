@@ -1,0 +1,56 @@
+[
+  {
+    "id": "pod-1e43e303e98d8f4d",
+    "kind": "podcast",
+    "title": "SPECIÁL Michal Steininger: Star Trek, nebo Star Wars? Knihy nezaniknou!",
+    "url": "https://podcasters.spotify.com/pod/show/kecyapolitika/episodes/SPECIL-Michal-Steininger-Star-Trek--nebo-Star-Wars--Knihy-nezaniknou-e3ud6cg",
+    "published": "2026-12-31T23:00:00+00:00",
+    "source": "Kecy a politika",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "V speciálním dílu podcastu Kecy a politika diskutují moderátoři s nakladatelem a publicistou Michalem Steiningerem o stavu a budoucnosti knižního trhu a literárním byznysu. Rozebírají historické trendy, úbytek čtenářů i nárůst vydaných titulů a porovnávají knižní průmysl se situací v oblasti Star Treku a Star Wars. Diskuse se dotýká také vlivu technologií a umělé inteligence na vydávání knih a role velkých hráčů na trhu.",
+      "key_points": [
+        "Michal Steininger je nakladatel a publicista s dlouholetou zkušeností v knižním odvětví.",
+        "Zatímco v posledních desetiletích rostl počet vydaných titulů, statistiky ukazují mírný pokles čtenářů nebo zájmu o určité typy literatury.",
+        "Diskuze srovnává dynamiku knižního trhu s fenomény jako Star Trek a Star Wars a rozebírá adaptaci na moderní technologie a e-shopy.",
+        "Růst trhu pohání digitalizace a rozvoj nových distribučních kanálů včetně audioknih.",
+        "Konkurence na knižním trhu je obrovská a prosadit se vyžaduje specifickou marketingovou a obsahovou strategii.",
+        "Knihy a literární trh nezaniknou, ale procházejí transformací a hledají nové způsoby oslovení čtenářů.",
+        "V podcastu zazněly paralely mezi literárním světem a sci-fi franšízami a vlivem umělé inteligence."
+      ],
+      "tickers": [],
+      "takeaway": "Knižní trh nezaniká, ale prochází hlubokou technologickou a obsahovou transformací pod vlivem digitalizace a audioknih.",
+      "tokens": 91152,
+      "minutes": 60
+    },
+    "error": null,
+    "processed": "2027-01-02T11:22:30.921679+00:00"
+  },
+  {
+    "id": "pod-3a71ad1f409ca33d",
+    "kind": "podcast",
+    "title": "Kecy a politika 298: Nominace Zlatá kozenka 2026",
+    "url": "https://podcasters.spotify.com/pod/show/kecyapolitika/episodes/Kecy-a-politika-298-Nominace-Zlat-kozenka-2026-e3v90t7",
+    "published": "2026-12-28T23:00:00+00:00",
+    "source": "Kecy a politika",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Podcast Kecy a politika představuje nominace na Zlatou kozenku 2026, přičemž výsledky budou vyhlášeny 21. ledna v živém vysílání se čtyřmi diváky. Autoři vtipně i vážně hodnotí uplynulý rok, diskutují o vlivu médií a politiků a představují jednotlivé kategorie a kandidáty. V závěru rozebírají chystanou prezidentskou volbu a vyhlížejí politické události nadcházejícího roku.",
+      "key_points": [
+        "Nominace na Zlatou kozenku 2026 a vyhlášení vítězů 21. ledna v živém streamu.",
+        "Kategorie a nominanti odrážejí politické a společenské dění uplynulého roku.",
+        "Diskuze o roli médií, politických figurách a jejich vlivu na veřejné mínění.",
+        "Hodnocení kandidátů na budoucího prezidenta a politických trendů.",
+        "Pozvání posluchačů k sledování a účasti na dalších projektech."
+      ],
+      "tickers": [],
+      "takeaway": "Závěrečný díl roku přináší přehled nominací na Zlatou kozenku 2026 a s nadhledem hodnotí českou politickou scénu.",
+      "tokens": 114892,
+      "minutes": 76
+    },
+    "error": null,
+    "processed": "2027-01-02T11:22:30.921679+00:00"
+  }
+]

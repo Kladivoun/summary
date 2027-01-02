@@ -1,4 +1,4 @@
-# (c) 2026 KeCl v1.4
+# © 2026 KeCl · v1.5
 name: Kefův sumarizátor
 
 on:
@@ -56,7 +56,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install markdown
+      - run: pip install markdown feedparser lxml trafilatura
       - run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Zpracování
         env:

@@ -170,6 +170,9 @@
   dialog .row { justify-content: flex-end; margin-top: 16px; }
   .src-list { list-style: none; padding: 0; margin: 8px 0; }
   .src-list li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); align-items: center; }
+  .src-list li > span { min-width: 0; overflow-wrap: anywhere; }
+  .src-err { color: #c0392b; font-size: 0.85rem; }
+  html[data-theme="dark"] .src-err { color: #ff8a7a; }
   .toast { position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 8px; font-size: 0.9rem; display: none; z-index: 10; }
   .hidden { display: none !important; }
   .audio-box { margin: 12px 0; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
@@ -215,7 +218,7 @@
       <h2 id="digestTitle"></h2>
       <p class="muted" id="digestMeta"></p>
       <div class="row" id="digestActions" style="margin-bottom: 8px">
-        <button class="btn" id="btnCopyNotebook" type="button" title="Zkopíruje odkazy na videa a článek pro vložení do Gemini Notebooku">📋 Podklady pro Gemini Notebook</button>
+        <button class="btn" id="btnCopyNotebook" type="button" title="Zkopíruje odkazy na zdroje a článek pro vložení do Gemini Notebooku">📋 Podklady pro Gemini Notebook</button>
         <a class="btn" href="https://notebook.google.com/" target="_blank" rel="noopener">🎧 Otevřít Gemini Notebook</a>
         <button class="btn" id="btnRunNow" type="button" title="Zkušební nebo řádný článek">▶ Vytvořit článek teď</button>
         <button class="btn" id="btnFeed" type="button" title="Zkopíruje adresu RSS kanálu pro aplikaci Podcasty">🎙 Podcast do aplikace Podcasty</button>
@@ -229,8 +232,8 @@
 
     <div class="card">
       <div class="row" style="justify-content: space-between">
-        <h2 style="margin:0">Zpracovaná videa</h2>
-        <select id="sourceFilter" aria-label="Filtr kanálu"></select>
+        <h2 style="margin:0">Zpracované zdroje</h2>
+        <select id="sourceFilter" aria-label="Filtr zdroje"></select>
       </div>
       <div id="items"></div>
     </div>
@@ -274,10 +277,10 @@
   <form method="dialog">
     <h2 id="dlgRunTitle">Vytvořit článek teď</h2>
     <label><input type="radio" name="kind" value="trial" checked> <strong>Zkušební</strong>
-      <span class="muted">Na vyzkoušení. Videa z něj zůstanou i pro další řádný článek a nejde do e-mailu ani do aplikace Podcasty.</span></label>
+      <span class="muted">Na vyzkoušení. Zdroje z něj zůstanou i pro další řádný článek a nejde do e-mailu ani do aplikace Podcasty.</span></label>
     <label style="margin-left: 24px"><input type="checkbox" id="runPodcast"> i s podcastem (jen k přehrání na webu)</label>
     <label><input type="radio" name="kind" value="regular"> <strong>Řádný</strong>
-      <span class="muted">Použije videa od posledního řádného článku. Do dalšího už se nedostanou.</span></label>
+      <span class="muted">Použije videa, podcasty a články od posledního řádného článku. Do dalšího už se nedostanou.</span></label>
     <div class="row"><button class="btn" value="">Zrušit</button><button class="btn primary" value="ok">Vytvořit</button></div>
   </form>
 </dialog>
@@ -286,14 +289,14 @@
   <form method="dialog">
     <h2 id="dlgDeleteTitle">Smazat článek?</h2>
     <p id="dlgDeleteText"></p>
-    <label id="returnRow"><input type="checkbox" id="returnVideos" checked> vrátit videa do dalšího článku</label>
+    <label id="returnRow"><input type="checkbox" id="returnVideos" checked> vrátit zdroje do dalšího článku</label>
     <div class="row"><button class="btn" value="" autofocus>Zrušit</button><button class="btn danger" value="ok">Smazat</button></div>
   </form>
 </dialog>
 <div class="toast" id="toast"></div>
 
 <footer class="app-footer">
-  (c) 2026 KeCl v1.4
+  © 2026 KeCl · v1.5
 </footer>
 
 <script>
@@ -358,7 +361,7 @@
 
 <script>
   // === SUMARIZÁTOR LOGIKA ===================================
-  const APP_VERSION = 'v1.4';
+  const APP_VERSION = 'v1.5';
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const WEEKDAYS = ['', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota', 'neděle'];
@@ -453,7 +456,7 @@
 
   async function showDigest(id) {
     digest = await getJSON(`data/digests/${topicId}/${id}.json`);
-    $('digestMeta').textContent = `${digest.trial ? 'ZKUŠEBNÍ ČLÁNEK · ' : ''}Období ${digest.period_from} – ${digest.period_to} · ${digest.count} videí · ${scheduleText(config.topics.find(x => x.id === topicId))}`;
+    $('digestMeta').textContent = `${digest.trial ? 'ZKUŠEBNÍ ČLÁNEK · ' : ''}Období ${digest.period_from} – ${digest.period_to} · zdrojů: ${digest.count} · ${scheduleText(config.topics.find(x => x.id === topicId))}`;
     // název je zvýrazněný nahoře, v textu by byl podruhé
     $('digestTitle').textContent = digest.title;
     $('article').innerHTML = md(digest.markdown.replace(/^\s*# .*\n?/, ''));
@@ -477,7 +480,7 @@
   function feedUrl() { return new URL(`podcast/${topicId}.xml`, location.href).href; }
 
   function renderFilter() {
-    const f = $('sourceFilter'); const cur = f.value; f.innerHTML = '<option value="">Všechny kanály</option>';
+    const f = $('sourceFilter'); const cur = f.value; f.innerHTML = '<option value="">Všechny zdroje</option>';
     [...new Set(items.map(i => i.source))].sort().forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; f.appendChild(o); });
     f.value = cur;
   }
@@ -490,25 +493,35 @@
     return pills.join('');
   }
 
+  // Druh zdroje: starší záznamy bez „kind“ jsou videa
+  const KINDS = {
+    youtube: { icon: '▶️', name: 'Video', open: 'Přehrát na YouTube' },
+    podcast: { icon: '🎙', name: 'Podcast', open: 'Otevřít epizodu' },
+    web: { icon: '📰', name: 'Článek', open: 'Otevřít článek' }
+  };
+  const kindOf = i => KINDS[i.kind] || KINDS.youtube;
+
   function renderItems() {
     const f = $('sourceFilter').value; const box = $('items');
     const list = items.filter(i => !f || i.source === f);
-    if (!list.length) { box.innerHTML = '<p class="muted">Zatím žádná zpracovaná videa.</p>'; return; }
+    if (!list.length) { box.innerHTML = '<p class="muted">Zatím nic zpracovaného.</p>'; return; }
     box.innerHTML = list.map(i => {
       const s = i.summary_data || {};
       const tick = (s.tickers || []).map(t => `<span class="pill" title="${esc(t.note)}">${esc(t.ticker)} · ${esc(t.view)}</span>`).join('');
       const body = i.status === 'ok'
-        ? `<p>${esc(s.summary)}</p>${(s.key_points || []).length ? '<ul>' + s.key_points.map(p => `<li>${esc(p)}</li>`).join('') + '</ul>' : ''}${s.takeaway ? `<p><strong>Odnést si:</strong> ${esc(s.takeaway)}</p>` : ''}<p>${tick}</p>`
-        : `<p class="muted">Video se nepodařilo zpracovat: ${esc(i.error)}</p>`;
-      return `<details class="item"><summary><span class="src">${esc(i.source)}</span> · ${esc(i.title)} <span class="muted">${esc(i.published.slice(0, 10))}</span>${i.status !== 'ok' ? ' <span class="pill err">chyba</span>' : ''} ${usage(i)}</summary>${body}<p><a href="${esc(i.url)}" target="_blank" rel="noopener">Přehrát na YouTube</a></p></details>`;
+        ? `<p>${esc(s.summary)}</p>${(s.key_points || []).length ? '<ul>' + s.key_points.map(p => `<li>${esc(p)}</li>`).join('') + '</ul>' : ''}${s.takeaway ? `<p><strong>Odnést si:</strong> ${esc(s.takeaway)}</p>` : ''}<p>${tick}</p>${s.cut ? `<p class="muted">Shrnuto jen prvních ${s.cut} minut epizody.</p>` : ''}`
+        : `<p class="muted">Obsah se nepodařilo zpracovat: ${esc(i.error)}</p>`;
+      return `<details class="item"><summary><span title="${kindOf(i).name}" role="img" aria-label="${kindOf(i).name}">${kindOf(i).icon}</span> <span class="src">${esc(i.source)}</span> · ${esc(i.title)} <span class="muted">${esc((i.original || i.published).slice(0, 10))}${s.minutes ? ` · ${s.minutes} min` : ''}</span>${i.status !== 'ok' ? ' <span class="pill err">chyba</span>' : ''} ${usage(i)}</summary>${body}<p><a href="${esc(i.url)}" target="_blank" rel="noopener">${kindOf(i).open}</a></p></details>`;
     }).join('');
   }
 
   // --- Podklady pro Gemini Notebook ---
   $('btnCopyNotebook').addEventListener('click', async () => {
     if (!digest) { toast('Zatím není žádný článek.'); return; }
-    const urls = items.filter(i => digest.items.includes(i.id)).map(i => i.url);
-    const text = `ODKAZY NA VIDEA (vlož jako zdroje „YouTube“):\n${urls.join('\n')}\n\nSOUHRNNÝ ČLÁNEK (vlož jako zdroj „Text“):\n\n${digest.markdown}\n\nZADÁNÍ PRO AUDIO PŘEHLED:\nVytvoř česky asi 15minutový podcast, který shrne hlavní témata a zmíněné akcie za období ${digest.period_from} až ${digest.period_to}.`;
+    const used = items.filter(i => digest.items.includes(i.id));
+    // Podcast Notebook z odkazu nenačte, jeho obsah je v souhrnném článku
+    const links = (kind, title) => { const u = used.filter(i => kindOf(i) === KINDS[kind]).map(i => i.url); return u.length ? `${title}:\n${u.join('\n')}\n\n` : ''; };
+    const text = `${links('youtube', 'ODKAZY NA VIDEA (vlož jako zdroje „YouTube“)')}${links('web', 'ODKAZY NA ČLÁNKY (vlož jako zdroje „Web“)')}SOUHRNNÝ ČLÁNEK (vlož jako zdroj „Text“):\n\n${digest.markdown}\n\nZADÁNÍ PRO AUDIO PŘEHLED:\nVytvoř česky asi 15minutový podcast, který shrne hlavní témata a zmíněné akcie za období ${digest.period_from} až ${digest.period_to}.`;
     try { await navigator.clipboard.writeText(text); toast('Zkopírováno. Vlož do Gemini Notebooku.'); }
     catch { toast('Kopírování se nepodařilo.'); }
   });
@@ -744,14 +757,28 @@
   // --- Nastavení ---
   function slug(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'tema'; }
 
-  function parseSource(v) {
-    v = v.trim(); if (!v) return null;
-    let m = v.match(/youtube\.com\/(@[\w.-]+)/) || v.match(/^(@[\w.-]+)$/);
-    if (m) return { type: 'youtube', handle: m[1], name: '', enabled: true };
+  // once = jen tento jeden díl nebo článek. Vrací zdroj, nebo text chyby.
+  function parseSource(v, once) {
+    v = v.trim(); if (!v) return 'Vlož odkaz na zdroj.';
+    let m = v.match(/youtube\.com\/(@[\w.-]+)/) || v.match(/^(@[\w.-]+)$/), yt = null;
+    if (m) yt = { type: 'youtube', handle: m[1], name: '', enabled: true };
     m = v.match(/youtube\.com\/channel\/(UC[\w-]{22})/) || v.match(/^(UC[\w-]{22})$/);
-    if (m) return { type: 'youtube', handle: '', channel_id: m[1], name: '', enabled: true };
-    return null;
+    if (m) yt = { type: 'youtube', handle: '', channel_id: m[1], name: '', enabled: true };
+    if (yt) return once ? 'YouTube kanál jde jen sledovat, ne přidat jednorázově.' : yt;
+    let u; try { u = new URL(v); } catch { return 'Neznámý formát. Vlož celý odkaz i s https:// nebo @handle z YouTube.'; }
+    if (!/^https?:$/.test(u.protocol)) return 'Odkaz musí začínat https://.';
+    if (/(^|\.)(youtube\.com|youtu\.be)$/.test(u.hostname)) return 'Z YouTube vlož odkaz na kanál nebo @handle, ne na video.';
+    if (/(^|\.)spotify\.com$/.test(u.hostname)) return 'Spotify zvuk neposkytuje. Najdi pořad v Apple Podcasts a vlož odkaz odtud.';
+    const apple = /(^|\.)podcasts\.apple\.com$/.test(u.hostname);
+    if (apple && !/\/id\d+/.test(u.pathname)) return 'Vlož odkaz na konkrétní pořad nebo epizodu (v Podcastech: Sdílet → Kopírovat odkaz).';
+    if (apple && once && !u.searchParams.get('i')) return 'Tohle je odkaz na celý pořad. Pro jednu epizodu zkopíruj odkaz přímo u ní.';
+    const src = { type: apple ? 'podcast' : 'web', url: u.href, name: '', enabled: true };
+    if (once) src.single = true;
+    return src;
   }
+  const srcKey = s => s.handle || s.url || s.channel_id;
+  const srcIcon = s => (KINDS[s.type] || KINDS.youtube).icon;
+  const srcNote = s => s.single ? (s.done ? 'jednorázově, zpracováno' : 'jednorázově') : '';
 
   function renderSettings() {
     $('repoInput').value = repoName();
@@ -772,14 +799,16 @@
           <button class="btn danger" data-f="del" type="button">Smazat téma</button>
         </div>
         <ul class="src-list">${t.sources.map((src, si) => `
-          <li><span><label><input type="checkbox" data-src="${si}" ${src.enabled !== false ? 'checked' : ''}> ${esc(src.name || src.handle || src.channel_id)}</label>
-          <span class="muted">${esc(src.handle || src.channel_id)}</span></span>
+          <li><span><label><input type="checkbox" data-src="${si}" ${src.enabled !== false ? 'checked' : ''}> ${srcIcon(src)} ${esc(src.name || srcKey(src))}</label>
+          <span class="muted">${esc([src.name || !src.url ? srcKey(src) : '', srcNote(src)].filter(Boolean).join(' · '))}</span>${src.error ? `<br><span class="src-err">⚠️ ${esc(src.error)}</span>` : ''}</span>
           <button class="btn danger" data-rm="${si}" type="button">Odebrat</button></li>`).join('')}
         </ul>
         <div class="row">
-          <input type="text" data-f="newsrc" placeholder="Odkaz na YouTube kanál nebo @handle" style="flex:1; min-width: 200px">
+          <input type="text" data-f="newsrc" placeholder="Odkaz: YouTube kanál, Apple Podcasts, web nebo článek" aria-label="Odkaz na nový zdroj" style="flex:1; min-width: 200px">
+          <select data-f="once" aria-label="Jak zdroj používat"><option value="">sledovat všechno nové</option><option value="1">jen tento díl / článek</option></select>
           <button class="btn" data-f="addsrc" type="button">＋ Přidat zdroj</button>
-        </div>`;
+        </div>
+        <p class="muted" style="margin-bottom: 0">Nastavení je veřejně čitelné, proto sem nevkládej soukromé RSS adresy pro předplatitele.</p>`;
       const q = f => div.querySelector(`[data-f="${f}"]`);
       q('freq').value = s.frequency; q('weekday').value = String(s.weekday || 7);
       q('weekday').classList.toggle('hidden', s.frequency !== 'weekly');
@@ -792,8 +821,9 @@
       q('email').addEventListener('change', e => { t.email = e.target.checked; });
       q('del').addEventListener('click', () => { if (confirm(`Smazat téma „${t.name}“?`)) { config.topics.splice(ti, 1); renderSettings(); } });
       q('addsrc').addEventListener('click', () => {
-        const src = parseSource(q('newsrc').value);
-        if (!src) { toast('Neznámý formát. Použij odkaz na kanál nebo @handle.'); return; }
+        const src = parseSource(q('newsrc').value, !!q('once').value);
+        if (typeof src === 'string') { toast(src); return; }
+        if (t.sources.some(x => srcKey(x) === srcKey(src) && !!x.single === !!src.single)) { toast('Tenhle zdroj už v tématu je.'); return; }
         t.sources.push(src); renderSettings();
       });
       div.querySelectorAll('[data-src]').forEach(cb => cb.addEventListener('change', e => { t.sources[+e.target.dataset.src].enabled = e.target.checked; }));
@@ -820,9 +850,14 @@
     const st = $('saveStatus'); st.textContent = 'Ukládám…';
     try {
       const { config: remote, sha } = await readConfig();
-      // zachovej ID kanálů, která mezitím doplnilo zpracování
-      const known = {}; remote.topics.forEach(t => t.sources.forEach(s => { if (s.handle && s.channel_id) known[s.handle] = s; }));
-      config.topics.forEach(t => t.sources.forEach(s => { if (!s.channel_id && known[s.handle]) { s.channel_id = known[s.handle].channel_id; s.name = s.name || known[s.handle].name; } }));
+      // zachovej údaje, které mezitím doplnilo zpracování (ID kanálu, adresa RSS, název, hotovo, chyba)
+      const key = (t, s) => `${t.id}|${srcKey(s)}|${!!s.single}`, known = {};
+      remote.topics.forEach(t => t.sources.forEach(s => { known[key(t, s)] = s; }));
+      config.topics.forEach(t => t.sources.forEach(s => {
+        const k = known[key(t, s)]; if (!k) return;
+        ['channel_id', 'feed_url', 'name', 'done'].forEach(f => { if (!s[f] && k[f]) s[f] = k[f]; });
+        if (k.error) s.error = k.error; else delete s.error;
+      }));
       await writeConfig(config, sha);
       st.textContent = 'Uloženo. Web se aktualizuje do pár minut.';
     } catch (e) { st.textContent = e.message; if (e instanceof LoginError) askLogin(e.message); }
