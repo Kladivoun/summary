@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Kefův sumarizátor – Politika</title>
+    <link>https://kladivoun.github.io/summary/kefa_summary_index.html#politika</link>
+    <atom:link href="https://kladivoun.github.io/summary/podcast/politika.xml" rel="self" type="application/rss+xml"/>
+    <language>cs</language>
+    <description>Audio souhrn videí, podcastů a článků k tématu Politika. Generuje Kefův sumarizátor.</description>
+    <itunes:author>Kefův sumarizátor</itunes:author>
+    <itunes:image href="https://kladivoun.github.io/summary/podcast/cover_v2.png"/>
+    <image><url>https://kladivoun.github.io/summary/podcast/cover_v2.png</url><title>Kefův sumarizátor – Politika</title><link>https://kladivoun.github.io/summary/kefa_summary_index.html#politika</link></image>
+    <itunes:category text="Business"><itunes:category text="Investing"/></itunes:category>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <item>
+      <title>Kefův sumarizátor – Politika za konec roku 2026</title>
+      <description>Souhrn videí, podcastů a článků k tématu Politika. Článek: https://kladivoun.github.io/summary/kefa_summary_index.html#politika/2027-01-02-214329</description>
+      <enclosure url="https://kladivoun.github.io/summary/podcast/audio/politika-2027-01-02-214329-p20270102204329.mp3" length="3075386" type="audio/mpeg"/>
+      <guid isPermaLink="false">https://kladivoun.github.io/summary/podcast/audio/politika-2027-01-02-214329-p20270102204329.mp3</guid>
+      <pubDate>Sat, 02 Jan 2027 20:43:29 +0000</pubDate>
+      <itunes:duration>384</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>

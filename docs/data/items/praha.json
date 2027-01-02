@@ -1,5 +1,31 @@
 [
   {
+    "id": "tR7AkKgQn-k",
+    "title": "Zprávy 2. 1. 2027",
+    "url": "https://www.youtube.com/watch?v=tR7AkKgQn-k",
+    "published": "2027-01-02T16:00:38+00:00",
+    "source": "Praha TV",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Reportáž se zaměřuje na nedostupnost vlastního bydlení pro mladé lidi v Praze a pomoc rodičů, kteří jim často přispívají finančně nebo se zaručují za nemovitost. Dále se věnuje vyhlášení architektonické soutěže na proměnu nákladového nádraží Žižkov, které má sloužit jako nové centrum s bydlením, obchody a službami. V Praze 6 funguje regulační holubník na Malovance, který pomáhá humánně regulovat populaci holubů. V ZŠ Mikulova v Praze 11 proběhly přednášky o hygieně a správném mytí rukou, a v Berounském muzeu se koná výstava skleněných vánočních ozdob.",
+      "key_points": [
+        "Třetina rodičů již pomohla dětem s bydlením a dalších 35 % to plánuje v budoucnu.",
+        "Praha vyhlásila architektonickou soutěž na proměnu nákladového nádraží Žižkov, výsledky se očekávají v prosinci 2027.",
+        "V Praze 6 byl spuštěn regulační holubník na Malovance, kde se podařilo vyměnit již 125 vajec.",
+        "V ZŠ Mikulova v Praze 11 proběhly preventivní přednášky o hygieně zaměřené na mytí rukou.",
+        "Berounské muzeum představuje výstavu skleněných vánočních ozdob od českých skláren.",
+        "Pražská turistická karta Prague Visitor Pass si v loňském roce pořídilo zhruba 50 000 návštěvníků.",
+        "Pražská linka důvěry pomáhá lidem v nouzi již 35 let a zaznamenala přes půl milionu kontaktů."
+      ],
+      "tickers": [],
+      "takeaway": "Zajištění vlastního bydlení je pro mladé lidi v Praze náročné a často vyžaduje finanční podporu rodiny, zatímco město rozvíjí nové projekty a preventivní programy.",
+      "tokens": 110132
+    },
+    "error": null,
+    "processed": "2027-01-02T20:43:29.457669+00:00"
+  },
+  {
     "id": "15rWpoALl1U",
     "title": "V Praze 8 běží Sbírka pro dobrou věc: Potrvá do poloviny ledna",
     "url": "https://www.youtube.com/watch?v=15rWpoALl1U",

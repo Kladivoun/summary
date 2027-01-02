@@ -1,5 +1,39 @@
 [
   {
+    "id": "R4eUiF-40c0",
+    "title": "Takhle poznáš firmu, která jen pálí peníze",
+    "url": "https://www.youtube.com/watch?v=R4eUiF-40c0",
+    "published": "2027-01-02T16:38:10+00:00",
+    "source": "OK Highlights",
+    "status": "ok",
+    "attempts": 0,
+    "summary_data": {
+      "summary": "Ve videu autor vysvětluje, jak číst cash flow statement společnosti na příkladu firmy Apple. Ukazuje klíčové složky jako cash flow z provozních aktiv, odpisy, investiční výdaje a free cash flow. Zdůrazňuje, že free cash flow je nejdůležitějším ukazatelem pro valuaci byznysu. Také doporučuje sledovat dlouhodobý růst čistého zisku a provozního cash flow.",
+      "key_points": [
+        "Cash flow statement ukazuje, jak peníze proudí do byznysu a ven.",
+        "První segment tvoří peněžní tok z provozních aktiv (Cash Flow From Operating Activities).",
+        "Odpisy a amortizace se přičítají zpět, protože se nejedná o hotovostní výdaje.",
+        "Free cash flow se vypočítá jako rozdíl provozního cash flow a kapitálových výdajů (CAPEX).",
+        "Provozní cash flow Apple za posledních 12 měsíců dosáhlo 112,2 miliardy dolarů.",
+        "Free cash flow Apple dosáhlo 101,8 miliardy dolarů.",
+        "Rostoucí free cash flow a provozní cash flow jsou silnými signály pro investory.",
+        "Důležité je sledovat růst čistého zisku a free cash flow v horizontu posledních 5 let."
+      ],
+      "tickers": [
+        {
+          "ticker": "AAPL",
+          "company": "Apple",
+          "view": "pozitivní",
+          "note": "Společnost vykazuje rostoucí provozní cash flow i free cash flow, což jsou skvělé signály pro investory."
+        }
+      ],
+      "takeaway": "Free cash flow je klíčovým číslem pro valuaci byznysu, proto je nutné u investičních příležitostí sledovat jeho dlouhodobý růst.",
+      "tokens": 43001
+    },
+    "error": null,
+    "processed": "2027-01-02T20:43:29.457669+00:00"
+  },
+  {
     "id": "40gNCeBwa0A",
     "title": "TOP 10 akcií na rok 2027 🚀 Potenciál až +109 %",
     "url": "https://www.youtube.com/watch?v=40gNCeBwa0A",
